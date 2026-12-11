@@ -1,0 +1,111 @@
+package com.scpkorku.client;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.scpkorku.ModRegistry;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.client.event.RenderGuiOverlayEvent;
+import net.minecraftforge.client.gui.overlay.ForgeGui;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
+import com.scpkorku.ScpKorku;
+import com.scpkorku.scp009.Scp009;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+public final class ClientEvents {
+    /** Vanilla toz kar buzlanma dokusu; kırmızıya boyanarak çizilir. */
+    private static final ResourceLocation FROST_OVERLAY = new ResourceLocation("textures/misc/powder_snow_outline.png");
+
+    private ClientEvents() {}
+
+    private static boolean isInventory(Screen screen) {
+        return screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen;
+    }
+
+    private static boolean feetFrozen(LocalPlayer player) {
+        return player != null && Scp009.stage(player) >= 2;
+    }
+
+    @Mod.EventBusSubscriber(modid = ScpKorku.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static final class ModBus {
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerEntityRenderer(ModRegistry.FROZEN_STATUE.get(), FrozenStatueRenderer::new);
+        }
+    }
+
+    @Mod.EventBusSubscriber(modid = ScpKorku.MODID, value = Dist.CLIENT)
+    public static final class ForgeBus {
+        /** Ayakları donan oyuncu envanterine ulaşamaz. */
+        @SubscribeEvent
+        public static void onScreenOpen(ScreenEvent.Opening event) {
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (isInventory(event.getNewScreen()) && feetFrozen(player)) {
+                event.setCanceled(true);
+                player.displayClientMessage(Component.translatable("message.scpkorku.no_inventory").withStyle(ChatFormatting.DARK_RED), true);
+            }
+        }
+
+        /** SCP-009 enfeksiyonunda ekran kenarındaki buzlanma mavi değil kırmızı olur (normal toz karda mavi kalır). */
+        @SubscribeEvent
+        public static void onOverlayPre(RenderGuiOverlayEvent.Pre event) {
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (player == null || !Scp009.isInfected(player)) return;
+            ResourceLocation id = event.getOverlay().id();
+
+            if (id.equals(VanillaGuiOverlay.FROSTBITE.id())) {
+                float alpha = player.getPercentFrozen();
+                if (alpha <= 0.0F) return;
+                event.setCanceled(true);
+                GuiGraphics g = event.getGuiGraphics();
+                int w = event.getWindow().getGuiScaledWidth();
+                int h = event.getWindow().getGuiScaledHeight();
+                RenderSystem.disableDepthTest();
+                RenderSystem.depthMask(false);
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                g.setColor(1.0F, 0.22F, 0.26F, alpha);
+                g.blit(FROST_OVERLAY, 0, 0, -90, 0.0F, 0.0F, w, h, w, h);
+                g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                RenderSystem.depthMask(true);
+                RenderSystem.enableDepthTest();
+            } else if (id.equals(VanillaGuiOverlay.PLAYER_HEALTH.id()) && player.isFullyFrozen()
+                    && Minecraft.getInstance().gui instanceof ForgeGui gui) {
+                // Vanilla donmuşken mavi buz kalpleri seçer, Forge da çizmeden önce rengi beyaza sıfırlar.
+                // Bu yüzden kalpleri biz çizdiriyoruz: donmayı geçici sıfırlayıp normal kalpleri seçtiriyor,
+                // Forge'un hazırlığından SONRA normalden koyu kırmızıya boyuyoruz.
+                event.setCanceled(true);
+                if (Minecraft.getInstance().options.hideGui || !gui.shouldDrawSurvivalElements()) return;
+                GuiGraphics g = event.getGuiGraphics();
+                int frozen = player.getTicksFrozen();
+                player.setTicksFrozen(0);
+                gui.setupOverlayRenderState(true, false);
+                g.setColor(0.6F, 0.5F, 0.5F, 1.0F);
+                gui.renderHealth(event.getWindow().getGuiScaledWidth(), event.getWindow().getGuiScaledHeight(), g);
+                g.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                player.setTicksFrozen(frozen);
+            }
+        }
+
+        /** Envanter açıkken ayaklar donarsa envanter kapanır. */
+        @SubscribeEvent
+        public static void onClientTick(TickEvent.ClientTickEvent event) {
+            if (event.phase != TickEvent.Phase.END) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (isInventory(mc.screen) && feetFrozen(mc.player)) {
+                mc.setScreen(null);
+            }
+        }
+    }
+}

@@ -1,0 +1,57 @@
+# SCP Korku Modu
+
+Kullanıcıyla birlikte yapılan bir Minecraft SCP korku modu. Kullanıcı SCP'leri tarif eder, Claude tasarlayıp kodlar.
+Kullanıcıyla **Türkçe** konuş.
+
+## Kullanıcının tercihleri (önemli)
+- **Kodu sıfırdan yazma.** Değişiklik istenince mevcut kodu düzenle.
+- SCP'yi **kullanıcının tarifine göre** yap. Tarif eksikse kanona yakın bir öneri sun, ama karar kullanıcının.
+- **Tedavi yok:** "Kapana her türlü ölüm var." Serum, ilaç ya da iyileşme ekleme.
+- Önlem ve eşyalar **çok abartılmasın**. SCP-009'da tek gerçek önlem Soğutucu.
+- Korku atmosferi önemli: mesajlar, sesler, parçacıklar, ölüm sahnesi (ör. donmuş heykel).
+- Kullanıcı test oyununda (runClient) dener, sonra küçük düzeltmeler ister.
+
+## Proje
+- Kod `scp-korku/` klasöründe. Sürümler: **Forge 1.20.1 (47.4.0)**, official mappings, Java 17.
+- Mod kimliği `scpkorku`, Java paketi `com.scpkorku`.
+- Bütün kayıtlar (blok, eşya, efekt, varlık, feature, sekme) `ModRegistry.java` içinde.
+- Her SCP kendi paketinde: `com.scpkorku.scp009`, sıradakiler `com.scpkorku.scpXXX`.
+- İstemci kodu (renderer, HUD, ekran olayları) `com.scpkorku.client` içinde.
+- SCP içerikleri CC BY-SA 3.0. Mod lisansı ve `mods.toml` credits satırı buna göre; yeni SCP eklenince credits'i güncelle.
+
+## Derleme ve test
+- JDK 17 kurulum gerektirmeyen zip olarak şurada: `%LOCALAPPDATA%\Programs\MicrosoftJDK17\jdk-17.0.21.1+2`. `%USERPROFILE%\.gradle\gradle.properties` içindeki `org.gradle.java.home` bunu gösteriyor. Depo herkese açık olduğu için bu yolu projedeki `gradle.properties`'e yazma.
+- `scp-korku` klasöründe:
+  - Derleme: `.\gradlew.bat build --console=plain`. Çıktı `build/libs/scpkorku-<sürüm>.jar`.
+  - Test oyunu: `.\gradlew.bat runClient --console=plain`. Arka planda başlat; yüklendiğini `run/logs/latest.log` içindeki "Sound engine started" satırından anla.
+  - Kontrol: hata için `run/logs/latest.log` ve `run/crash-reports/`. Kullanıcının oyunda ne yaptığı `[CHAT]` satırlarında görünür.
+- Forge kaynak kodu API'leri doğrulamak için: `%USERPROFILE%\.gradle\caches\forge_gradle\maven_downloader\net\minecraftforge\forge\1.20.1-47.4.0\forge-1.20.1-47.4.0-sources.jar`.
+
+## Dokular ve JSON
+- PNG dokular, modeller, blockstate'ler, tarifler, loot table'lar, etiketler ve worldgen JSON'ları `tools/generate_assets.py` ile üretilir (saf Python, Pillow gerekmez). Elle düzenleme; betiği düzenleyip `python tools/generate_assets.py` çalıştır.
+- Dil dosyaları elle yazılır: `assets/scpkorku/lang/tr_tr.json` ve `en_us.json`. İkisini de güncelle.
+- Vanilla dokuları kopyalama; gerekiyorsa vanilla dokuyu oyun içinde boyayarak kullan.
+
+## SCP-009 (Kırmızı Buz), bitti
+- **Kırmızı Buz bloğu:**
+  - Soğukta sabittir. Sıcakta buharlaşır: ateş, lav ya da kamp ateşi yanında hemen, ılık biyomda yavaş yavaş. Buharlaşınca zehirli kırmızı buhar bırakır.
+  - Suya değince suyu kırmızı buza çevirir.
+  - Kırılınca ya da patlayınca buhar bırakır.
+  - Üstüne basan enfekte olur; koruyucu çizme bunu engeller.
+- **Sarkıt:** Bir bloğun altından sarkar. Değen herkes enfekte olur, hiçbir ekipman korumaz.
+- **Soğutucu:** Yerleştirilince önü oyuncuya döner, önündeki pervane döner (animasyonlu doku). 5 blok içindeki SCP-009 yayılmaz ve buharlaşmaz.
+- **Buhar:** Etiketli bir AreaEffectCloud. İçindeki canlıları `Scp009Events.onLivingTick` enfekte eder; gaz maskesi engeller.
+- **Enfeksiyon:** 1 dakika sürer, tedavisi yok, süt de işe yaramaz.
+  - Yürüme hızı yavaş yavaş sıfıra iner.
+  - 20. saniyede ayaklar donar: zıplanamaz, envanter açılamaz.
+  - Sonunda ölüm.
+  - Ekrandaki buzlanma ve donmuş kalpler kırmızıdır (normal toz karda mavi kalır).
+- **Ölüm:** Ölen oyuncunun yerinde `FrozenStatueEntity` kalır. Oyuncunun kendi skini kırmızıya boyanmış ve üstü buz kabuklu; kaçmaya çalışır pozda, bir kolu ileri uzanmış. Dokunan enfekte olur, vurulunca parçalanıp buhar bırakır. Diğer canlıların yerinde blok kalır.
+- **Doğal oluşum:** Yalnızca kar ve buzul biyomlarında, mağara girişlerinde (`RedIceFeature`). Komutla denemek için: `/place feature scpkorku:red_ice_patch`.
+- **Diğer eşyalar:** Gaz maskesi, koruyucu çizme, numune kabı (bloğu güvenle taşımak için).
+- **Oyun kuralı:** `/gamerule scp009Spread false` yayılmayı kapatır.
+
+## Öğrenilen tuzaklar
+- Forge `setupOverlayRenderState` HUD çizmeden önce shader rengini beyaza sıfırlar. HUD öğesini boyamak için Pre olayını iptal et, hazırlığı kendin yap, rengi ondan sonra ayarla ve çizimi çağır (bkz. `ClientEvents`).
+- Efekt tick'i (`applyEffectTick`) içinden başka efekt ekleme; aktif efekt listesi o sırada dolaşılıyor. Yavaşlatmayı attribute modifier ile yap.
+- AreaEffectCloud'un efekt kopyalama davranışına güvenme; bulutu etiketle ve etkisini kendin uygula.

@@ -1,0 +1,32 @@
+{
+  "itemGroup.scpkorku": "SCP Vakfı",
+  "block.scpkorku.red_ice": "SCP-009 (Kırmızı Buz)",
+  "item.scpkorku.gas_mask": "Gaz Maskesi",
+  "item.scpkorku.hazmat_boots": "Koruyucu Çizme",
+  "item.scpkorku.sample_container": "Numune Kabı",
+  "item.scpkorku.filled_sample_container": "Numune Kabı (SCP-009)",
+  "block.scpkorku.red_ice_icicle": "SCP-009 Sarkıtı",
+  "block.scpkorku.cooler": "Soğutucu",
+  "entity.scpkorku.frozen_statue": "Donmuş Beden",
+  "effect.scpkorku.red_ice_infection": "SCP-009 Enfeksiyonu",
+
+  "tooltip.scpkorku.red_ice": "Soğukta sabittir, suya değince yayılır. Isınınca buharlaşır.",
+  "tooltip.scpkorku.red_ice_icicle": "Değen donar. Hiçbir ekipman korumaz.",
+  "tooltip.scpkorku.cooler": "5 blok içindeki SCP-009'u sabit tutar: yayılmaz, buharlaşmaz.",
+  "tooltip.scpkorku.gas_mask": "SCP-009 buharını solumanı engeller.",
+  "tooltip.scpkorku.hazmat_boots": "Kırmızı Buz'un üstünde yürürken teması engeller.",
+  "tooltip.scpkorku.sample_container": "Kırmızı Buz'a sağ tıkla: buhar çıkarmadan güvenle kaba al.",
+  "tooltip.scpkorku.filled_sample_container": "Sağ tıkla: numuneyi yere bırak. Suya ve sıcağa yaklaştırma!",
+
+  "message.scpkorku.infected": "Damarlarında tuhaf bir soğukluk hissediyorsun...",
+  "message.scpkorku.stage2": "Ayakların dondu. Zıplayamıyor, çantana uzanamıyorsun.",
+  "message.scpkorku.stage3": "Vücudun içten içe kırmızı buza dönüşüyor...",
+  "message.scpkorku.no_inventory": "Donmuş bedenin çantana uzanamıyor...",
+  "message.scpkorku.contained": "SCP-009 numunesi güvenle kaba alındı.",
+  "message.scpkorku.released": "SCP-009 kaptan çıkarıldı!",
+
+  "death.attack.scpkorku.red_ice": "%1$s içten içe donarak kırmızı buza dönüştü",
+  "death.attack.scpkorku.red_ice.player": "%1$s, %2$s ile savaşırken içten içe donarak kırmızı buza dönüştü",
+
+  "gamerule.scp009Spread": "SCP-009 suya yayılsın"
+}

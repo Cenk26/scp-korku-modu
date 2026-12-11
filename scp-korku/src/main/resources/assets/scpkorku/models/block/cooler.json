@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "scpkorku:block/cooler_top",
+    "front": "scpkorku:block/cooler_front",
+    "side": "scpkorku:block/cooler_side"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "itemGroup.scpkorku": "SCP Foundation",
+  "block.scpkorku.red_ice": "SCP-009 (Red Ice)",
+  "item.scpkorku.gas_mask": "Gas Mask",
+  "item.scpkorku.hazmat_boots": "Hazmat Boots",
+  "item.scpkorku.sample_container": "Sample Container",
+  "item.scpkorku.filled_sample_container": "Sample Container (SCP-009)",
+  "block.scpkorku.red_ice_icicle": "SCP-009 Icicle",
+  "block.scpkorku.cooler": "Cooler",
+  "entity.scpkorku.frozen_statue": "Frozen Body",
+  "effect.scpkorku.red_ice_infection": "SCP-009 Infection",
+
+  "tooltip.scpkorku.red_ice": "Stable in the cold, spreads into water. Evaporates when warmed.",
+  "tooltip.scpkorku.red_ice_icicle": "Whoever touches it freezes. No gear protects you.",
+  "tooltip.scpkorku.cooler": "Keeps SCP-009 within 5 blocks stable: no spreading, no evaporation.",
+  "tooltip.scpkorku.gas_mask": "Stops you from inhaling SCP-009 vapor.",
+  "tooltip.scpkorku.hazmat_boots": "Prevents contact when walking on Red Ice.",
+  "tooltip.scpkorku.sample_container": "Right-click Red Ice to contain it safely, without vapor.",
+  "tooltip.scpkorku.filled_sample_container": "Right-click to release the sample. Keep away from water and heat!",
+
+  "message.scpkorku.infected": "You feel a strange cold in your veins...",
+  "message.scpkorku.stage2": "Your feet are frozen. You can't jump or reach your bag.",
+  "message.scpkorku.stage3": "Your body is turning into red ice from the inside...",
+  "message.scpkorku.no_inventory": "Your frozen body can't reach your bag...",
+  "message.scpkorku.contained": "SCP-009 sample safely contained.",
+  "message.scpkorku.released": "SCP-009 released from the container!",
+
+  "death.attack.scpkorku.red_ice": "%1$s froze from the inside and turned into red ice",
+  "death.attack.scpkorku.red_ice.player": "%1$s froze from the inside and turned into red ice while fighting %2$s",
+
+  "gamerule.scp009Spread": "SCP-009 spreads into water"
+}

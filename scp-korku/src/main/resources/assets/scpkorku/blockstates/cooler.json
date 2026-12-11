@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/cooler"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/cooler",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/cooler",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/cooler",
+      "y": 270
+    }
+  }
+}

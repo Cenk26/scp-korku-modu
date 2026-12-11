@@ -1,0 +1,9 @@
+{
+  "feature": "scpkorku:red_ice_patch",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 6
+    }
+  ]
+}

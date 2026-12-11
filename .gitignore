@@ -1,0 +1,12 @@
+# Günlük dosyaları
+*.log
+
+# Claude Code kişisel ayarları
+.claude/settings.local.json
+
+# Python
+__pycache__/
+
+# İşletim sistemi
+Thumbs.db
+desktop.ini
