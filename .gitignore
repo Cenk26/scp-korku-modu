@@ -10,3 +10,6 @@ __pycache__/
 # İşletim sistemi
 Thumbs.db
 desktop.ini
+
+# Seçilmeyen müzik denemeleri (tools/GenerateSounds.java yeniden üretir)
+muzik-secenekleri/

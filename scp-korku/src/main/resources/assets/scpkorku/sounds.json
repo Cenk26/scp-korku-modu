@@ -1,0 +1,27 @@
+{
+  "dossier.music": { "sounds": [{ "name": "scpkorku:dossier/music", "stream": true }] },
+  "dossier.light_hum": { "sounds": ["scpkorku:dossier/light_hum"] },
+  "dossier.light_on": { "sounds": ["scpkorku:dossier/light_on"] },
+  "dossier.light_off": { "sounds": ["scpkorku:dossier/light_off"] },
+  "dossier.light_flicker": {
+    "sounds": [
+      "scpkorku:dossier/light_flicker1",
+      "scpkorku:dossier/light_flicker2",
+      "scpkorku:dossier/light_flicker3",
+      "scpkorku:dossier/light_flicker4"
+    ]
+  },
+  "dossier.folder_throw": { "sounds": ["scpkorku:dossier/folder_throw"] },
+  "dossier.folder_land": { "sounds": ["scpkorku:dossier/folder_land"] },
+  "dossier.folder_cover": { "sounds": ["scpkorku:dossier/folder_cover"] },
+  "dossier.page_turn": {
+    "sounds": [
+      "scpkorku:dossier/page_turn1",
+      "scpkorku:dossier/page_turn2",
+      "scpkorku:dossier/page_turn3",
+      "scpkorku:dossier/page_turn4"
+    ]
+  },
+  "dossier.stamp": { "sounds": ["scpkorku:dossier/stamp"] },
+  "dossier.typewriter_key": { "sounds": ["scpkorku:dossier/typewriter_key"] }
+}

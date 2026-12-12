@@ -28,14 +28,21 @@ Kullanıcıyla **Türkçe** konuş.
 - Forge kaynak kodu API'leri doğrulamak için: `%USERPROFILE%\.gradle\caches\forge_gradle\maven_downloader\net\minecraftforge\forge\1.20.1-47.4.0\forge-1.20.1-47.4.0-sources.jar`.
 
 ## Dokular ve JSON
-- PNG dokular, modeller, blockstate'ler, tarifler, loot table'lar, etiketler ve worldgen JSON'ları `tools/generate_assets.py` ile üretilir (saf Python, Pillow gerekmez). Elle düzenleme; betiği düzenleyip `python tools/generate_assets.py` çalıştır.
+- PNG dokular, modeller, blockstate'ler, tarifler, loot table'lar, etiketler ve worldgen JSON'ları `tools/generate_assets.py` ile üretilir (saf Python, Pillow gerekmez). Elle düzenleme; betiği düzenleyip `py tools/generate_assets.py` çalıştır (bu bilgisayarda `python` komutu yok).
 - Dil dosyaları elle yazılır: `assets/scpkorku/lang/tr_tr.json` ve `en_us.json`. İkisini de güncelle.
 - Vanilla dokuları kopyalama; gerekiyorsa vanilla dokuyu oyun içinde boyayarak kullan.
 
 ## Ölüm ekranı (dosya masası)
-- `client/DossierDeathScreen`: vanilla ölüm ekranının yerine açılır. Soluk, arada titreyen lamba altında masa; üstte SCP bilgileri ve gerçek fotoğraf, en altta yeniden doğma düğmeleri. Düğme davranışı vanilla'dan gelir.
-- Öldüren SCP'nin dosyası açılır ve "ÖLÜM SEBEBİ" damgası basılır; başka ölümlerde rastgele bir dosya gelir. Birden fazla SCP olunca dosyalar üstteki sekmelerden değiştirilir.
-- **Yeni SCP eklenince:** `ScpDossier.ALL` listesine satır, iki dil dosyasına `dossier.scpkorku.<id>.*` metinleri (kısa tut, 854x480 pencerede sığmalı), `tools/prepare_photo.ps1 -Source ... -Id <id>` ile fotoğraf.
+- `client/DossierDeathScreen`: vanilla ölüm ekranının yerine açılır. Neredeyse siyah bir masada açılı (perspektifli) duran gerçekçi dosya; solda fotoğraflar, sağda SCP bilgileri, en altta yeniden doğma düğmeleri. Düğme davranışı vanilla'dan gelir.
+- **Kullanıcının kararları:** Lamba ya da fener görünmez, yalnızca ışığı var. Büyüteç, kalem, mektup ve skor yok. Yazılar daktilo (Courier Prime). Minecraft görünümünden ve seslerinden uzak, gerçekçi olacak.
+- **Açılış:** Kapalı dosya masaya fırlar (kapakta "SCP CONTAINMENT BREACH"), kapak açılır, üç sayfa çevrilir, SCP dosyası ortaya çıkar (`drawOpening`, süreler `THROW` ... `STAMP_LAND` sabitleri). Tıklama ya da boşluk geçer.
+- **Sesler:** Minecraft müziği ekran boyunca susar. Işık yanarken tiz uğultu (`DossierLoop`) duyulur, parlaklıkla birlikte kısılır. Sesler `DossierSounds` + `sounds.json`; hepsini `tools/GenerateSounds.java` hesaplayarak üretir (kullanımı dosyanın başında), `OggWriter.java` .ogg yazar.
+- **Müzik:** Kullanıcı "Boş koridor"u seçti (`sounds/dossier/music.ogg`, kesintisiz döner). Dosya masaya düşünce yavaşça yükselir, ışık sönünce kısılır; oyunun Müzik ses ayarına bağlıdır. Ses dengesini kullanıcı dinleyip onayladı (uğultu 0.09, müzik 0.6); açılış, müzik ve karartma sıklığı da beğenildi, istenmeden değiştirme. Seçilmeyen üç parça `muzik-secenekleri/` klasöründe.
+- Işık ara sıra titrer, bazen 2-3 saniye tamamen söner.
+- Öldüren SCP'nin dosyası açılır ve "ÖLÜM SEBEBİ" damgası basılır; başka ölümlerde rastgele bir dosya gelir. Birden fazla SCP olunca dosyanın üstünde sekmeler çıkar.
+- Dosya önce düz olarak bir dokuya çizilir, sonra açılı yatırılır. Konumlar "dosya birimi"yle verilir; fare `toBoard` ile bu birime çevrilir.
+- Görseller: masa, dosya, kapak, sayfalar, sekme ve ataç `tools/render_dossier.ps1` (`dossier_scene.html`'i Edge ile PNG yapar); ışık, gölge ve yazı tipi JSON'ları `generate_assets.py`. Bakış açısı değişirse hem HTML hem `setupPerspective` değişmeli.
+- **Yeni SCP eklenince:** `ScpDossier.ALL` listesine satır (fotoğraf sayısı 1-3), iki dil dosyasına `dossier.scpkorku.<id>.*` metinleri (kısa tut), `tools/prepare_photo.ps1 -Source ... -Id <id>` ile fotoğraf (ekler için `<id>_2`, `<id>_3`).
 - Fotoğrafın lisansı CC BY-SA 3.0 ile uyumlu olmalı (SCP wiki sayfasının altındaki License Box'a bak). Kaynağını `PHOTO_CREDITS.md` ve `mods.toml` credits'e yaz.
 
 ## SCP-009 (Kırmızı Buz), bitti
