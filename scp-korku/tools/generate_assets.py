@@ -298,6 +298,29 @@ def armor_layer_1():
     return px
 
 
+# ---------------------------------------------------------------- SCP-575 kemik kalıntısı
+def bone_remains(seed=575):
+    """Yerde ince katman: ezilmiş kemik tozu, birkaç kemik ve diş kırıntısı. Arası saydam."""
+    rnd = random.Random(seed)
+    px = blank(16, 16)
+    for y in range(16):
+        for x in range(16):
+            if rnd.random() < 0.42:
+                v = rnd.randint(150, 214)
+                px[y][x] = (v + 12, v + 6, v - 10, rnd.randint(150, 235))
+    shards = [((3, 4), (6, 5)), ((10, 2), (12, 4)), ((8, 11), (12, 10)), ((2, 12), (4, 13))]
+    for (x0, y0), (x1, y1) in shards:  # kemik parçaları
+        steps = max(abs(x1 - x0), abs(y1 - y0))
+        for i in range(steps + 1):
+            x = x0 + round((x1 - x0) * i / steps)
+            y = y0 + round((y1 - y0) * i / steps)
+            px[y][x] = (232, 224, 198, 255)
+        px[y1][x1] = (196, 186, 160, 255)
+    for (x, y) in ((13, 13), (6, 9), (14, 7)):  # dişler
+        px[y][x] = (244, 240, 226, 255)
+    return px
+
+
 # ---------------------------------------------------------------- Ölüm ekranı (dosya masası)
 # Masa, dosya, sekme ve ataç: tools/render_dossier.ps1. Fotoğraflar: tools/prepare_photo.ps1.
 LIGHT_STOPS = [(0.0, (255, 238, 208)), (0.30, (226, 190, 142)), (0.56, (126, 90, 54)),
@@ -357,6 +380,7 @@ def main():
     write_png(os.path.join(tex, "mob_effect", "red_ice_infection.png"), 18, 18, snowflake_icon())
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_1.png"), 64, 32, armor_layer_1())
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_2.png"), 64, 32, blank(64, 32))
+    write_png(os.path.join(tex, "block", "bone_remains.png"), 16, 16, bone_remains())
 
     # ölüm ekranı (diğer görselleri render_dossier.ps1 ve prepare_photo.ps1 hazırlar)
     gui = os.path.join(tex, "gui", "dossier")
@@ -406,6 +430,8 @@ def main():
     # hasar türü + ölüm mesajı
     write_json(os.path.join(d, "damage_type", "red_ice.json"),
                {"exhaustion": 0.0, "message_id": "scpkorku.red_ice", "scaling": "never", "effects": "freezing"})
+    write_json(os.path.join(d, "damage_type", "predatory_darkness.json"),
+               {"exhaustion": 0.1, "message_id": "scpkorku.predatory_darkness", "scaling": "never"})
     for tag in ("bypasses_armor", "no_knockback"):
         write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", tag + ".json"),
                    {"replace": False, "values": ["scpkorku:red_ice"]})
@@ -447,7 +473,41 @@ def main():
                    "minecraft:snowy_slopes", "minecraft:grove", "minecraft:frozen_peaks",
                    "minecraft:jagged_peaks", "minecraft:frozen_river", "minecraft:snowy_beach"],
         "features": "scpkorku:red_ice_patch", "step": "top_layer_modification"})
+    scp575(d)
     print("ok")
+
+
+def scp575(d):
+    """SCP-575 (Yırtıcı Karanlık): kemik kalıntısı bloğu, yapı ve ışık etiketleri."""
+    write_json(os.path.join(ASSETS, "blockstates", "bone_remains.json"), {"variants": {"": {"model": "scpkorku:block/bone_remains"}}})
+    write_json(os.path.join(ASSETS, "models", "block", "bone_remains.json"), {
+        "parent": "minecraft:block/carpet", "render_type": "minecraft:cutout",
+        "textures": {"wool": "scpkorku:block/bone_remains", "particle": "scpkorku:block/bone_remains"}})
+    write_json(os.path.join(ASSETS, "models", "item", "bone_remains.json"), {"parent": "scpkorku:block/bone_remains"})
+    write_json(os.path.join(d, "loot_tables", "blocks", "bone_remains.json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:bone_meal"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    # üstüne basınca kendi sesi (çatırtı) çıksın
+    write_json(os.path.join(DATA, "minecraft", "tags", "blocks", "inside_step_sound_blocks.json"),
+               {"replace": False, "values": ["scpkorku:bone_remains"]})
+
+    # Sesler (scp575.*) elle yazılan sounds.json'da: vanilla ses olaylarına bağlanır, altyazıları kendine özgü.
+
+    # Ortaya çıktığı yapılar: insan yapıları. Maden ocakları bilerek dışarıda (çok yaygın).
+    opt = lambda i: {"id": i, "required": False}
+    write_json(os.path.join(d, "tags", "worldgen", "structure", "scp575_haunts.json"), {"replace": False, "values": [
+        opt("#minecraft:village"), opt("minecraft:mansion"), opt("minecraft:stronghold"), opt("minecraft:ancient_city"),
+        opt("minecraft:igloo"), opt("minecraft:pillager_outpost"), opt("minecraft:trail_ruins"),
+        opt("minecraft:desert_pyramid"), opt("minecraft:jungle_pyramid"), opt("minecraft:swamp_hut")]})
+    # Kenardan söndürdüğü ışıklar: zayıflar hep söner, güçlüler her denemede %25
+    write_json(os.path.join(d, "tags", "blocks", "scp575_weak_lights.json"), {"replace": False, "values": [
+        "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
+        "#minecraft:candles", "minecraft:campfire", "minecraft:soul_campfire", "minecraft:jack_o_lantern"]})
+    write_json(os.path.join(d, "tags", "blocks", "scp575_strong_lights.json"), {"replace": False, "values": [
+        "minecraft:lantern", "minecraft:soul_lantern", "minecraft:glowstone", "minecraft:sea_lantern",
+        "minecraft:shroomlight", "minecraft:ochre_froglight", "minecraft:verdant_froglight",
+        "minecraft:pearlescent_froglight"]})
 
 
 if __name__ == "__main__":

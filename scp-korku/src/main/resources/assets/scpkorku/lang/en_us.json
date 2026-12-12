@@ -9,6 +9,8 @@
   "block.scpkorku.cooler": "Cooler",
   "entity.scpkorku.frozen_statue": "Frozen Body",
   "effect.scpkorku.red_ice_infection": "SCP-009 Infection",
+  "block.scpkorku.bone_remains": "Bone Remains",
+  "effect.scpkorku.predatory_darkness": "Predatory Darkness",
 
   "tooltip.scpkorku.red_ice": "Stable in the cold, spreads into water. Evaporates when warmed.",
   "tooltip.scpkorku.red_ice_icicle": "Whoever touches it freezes. No gear protects you.",
@@ -17,6 +19,7 @@
   "tooltip.scpkorku.hazmat_boots": "Prevents contact when walking on Red Ice.",
   "tooltip.scpkorku.sample_container": "Right-click Red Ice to contain it safely, without vapor.",
   "tooltip.scpkorku.filled_sample_container": "Right-click to release the sample. Keep away from water and heat!",
+  "tooltip.scpkorku.bone_remains": "Crushed bone and tooth dust. Something has been feeding here in the dark.",
 
   "message.scpkorku.infected": "You feel a strange cold in your veins...",
   "message.scpkorku.stage2": "Your feet are frozen. You can't jump or reach your bag.",
@@ -24,9 +27,22 @@
   "message.scpkorku.no_inventory": "Your frozen body can't reach your bag...",
   "message.scpkorku.contained": "SCP-009 sample safely contained.",
   "message.scpkorku.released": "SCP-009 released from the container!",
+  "message.scpkorku.darkness_falls": "The darkness around you thickens...",
+
+  "subtitles.scpkorku.scp575.step": "Something moves in the dark",
+  "subtitles.scpkorku.scp575.drag": "Something drags",
+  "subtitles.scpkorku.scp575.crunch": "Bone crunches",
+  "subtitles.scpkorku.scp575.presence": "The darkness breathes",
+  "subtitles.scpkorku.scp575.strike": "A blow from the dark",
+  "subtitles.scpkorku.scp575.hit": "You hit something",
+  "subtitles.scpkorku.scp575.growl": "Something growls in the dark",
+  "subtitles.scpkorku.scp575.heartbeat": "Your heart pounds",
+  "subtitles.scpkorku.scp575.scream": "The darkness shrieks and scatters",
 
   "death.attack.scpkorku.red_ice": "%1$s froze from the inside and turned into red ice",
   "death.attack.scpkorku.red_ice.player": "%1$s froze from the inside and turned into red ice while fighting %2$s",
+  "death.attack.scpkorku.predatory_darkness": "%1$s was crushed and torn apart in the dark",
+  "death.attack.scpkorku.predatory_darkness.player": "%1$s was crushed and torn apart in the dark while fighting %2$s",
 
   "dossier.scpkorku.stamp": "DECEASED",
   "dossier.scpkorku.responsible": "CAUSE OF DEATH",
@@ -43,5 +59,12 @@
   "dossier.scpkorku.scp009.containment": "Keep away from water and heat. Only a running Cooler keeps it stable.",
   "dossier.scpkorku.scp009.effect": "Touch it or breathe its vapor and you freeze from within. Feet in 20 seconds, whole body in 1 minute. No cure.",
 
-  "gamerule.scp009Spread": "SCP-009 spreads into water"
+  "dossier.scpkorku.scp575.name": "Predatory Darkness",
+  "dossier.scpkorku.scp575.class": "Keter",
+  "dossier.scpkorku.scp575.description": "Amorphous black matter that forms on its own in total darkness. Dissipates in light.",
+  "dossier.scpkorku.scp575.containment": "Keep lit at all times. It cannot touch calcium; its cell is lined with calcium.",
+  "dossier.scpkorku.scp575.effect": "Crushes, tears and absorbs anything in the dark. Only bones and bone dust remain.",
+
+  "gamerule.scp009Spread": "SCP-009 spreads into water",
+  "gamerule.scp575Hunt": "SCP-575 hunts those in the dark"
 }

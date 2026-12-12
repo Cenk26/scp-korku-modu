@@ -9,6 +9,8 @@
   "block.scpkorku.cooler": "Soğutucu",
   "entity.scpkorku.frozen_statue": "Donmuş Beden",
   "effect.scpkorku.red_ice_infection": "SCP-009 Enfeksiyonu",
+  "block.scpkorku.bone_remains": "Kemik Kalıntısı",
+  "effect.scpkorku.predatory_darkness": "Yırtıcı Karanlık",
 
   "tooltip.scpkorku.red_ice": "Soğukta sabittir, suya değince yayılır. Isınınca buharlaşır.",
   "tooltip.scpkorku.red_ice_icicle": "Değen donar. Hiçbir ekipman korumaz.",
@@ -17,6 +19,7 @@
   "tooltip.scpkorku.hazmat_boots": "Kırmızı Buz'un üstünde yürürken teması engeller.",
   "tooltip.scpkorku.sample_container": "Kırmızı Buz'a sağ tıkla: buhar çıkarmadan güvenle kaba al.",
   "tooltip.scpkorku.filled_sample_container": "Sağ tıkla: numuneyi yere bırak. Suya ve sıcağa yaklaştırma!",
+  "tooltip.scpkorku.bone_remains": "Ezilmiş kemik ve diş tozu. Karanlıkta bir şey burada beslenmiş.",
 
   "message.scpkorku.infected": "Damarlarında tuhaf bir soğukluk hissediyorsun...",
   "message.scpkorku.stage2": "Ayakların dondu. Zıplayamıyor, çantana uzanamıyorsun.",
@@ -24,9 +27,22 @@
   "message.scpkorku.no_inventory": "Donmuş bedenin çantana uzanamıyor...",
   "message.scpkorku.contained": "SCP-009 numunesi güvenle kaba alındı.",
   "message.scpkorku.released": "SCP-009 kaptan çıkarıldı!",
+  "message.scpkorku.darkness_falls": "Etrafındaki karanlık koyulaşıyor...",
+
+  "subtitles.scpkorku.scp575.step": "Karanlıkta bir şey kıpırdıyor",
+  "subtitles.scpkorku.scp575.drag": "Bir şey sürükleniyor",
+  "subtitles.scpkorku.scp575.crunch": "Kemik çatırdıyor",
+  "subtitles.scpkorku.scp575.presence": "Karanlık nefes alıyor",
+  "subtitles.scpkorku.scp575.strike": "Karanlıktan bir darbe",
+  "subtitles.scpkorku.scp575.hit": "Bir şeye çarptın",
+  "subtitles.scpkorku.scp575.growl": "Karanlıkta bir şey hırlıyor",
+  "subtitles.scpkorku.scp575.heartbeat": "Kalbin hızla atıyor",
+  "subtitles.scpkorku.scp575.scream": "Karanlık çığlık atarak dağılıyor",
 
   "death.attack.scpkorku.red_ice": "%1$s içten içe donarak kırmızı buza dönüştü",
   "death.attack.scpkorku.red_ice.player": "%1$s, %2$s ile savaşırken içten içe donarak kırmızı buza dönüştü",
+  "death.attack.scpkorku.predatory_darkness": "%1$s karanlığın içinde ezilip parçalandı",
+  "death.attack.scpkorku.predatory_darkness.player": "%1$s, %2$s ile savaşırken karanlığın içinde ezilip parçalandı",
 
   "dossier.scpkorku.stamp": "ÖLDÜ",
   "dossier.scpkorku.responsible": "ÖLÜM SEBEBİ",
@@ -43,5 +59,12 @@
   "dossier.scpkorku.scp009.containment": "Sudan ve ısıdan uzak tutulur. Onu yalnızca çalışan bir Soğutucu sabit tutar.",
   "dossier.scpkorku.scp009.effect": "Değen ya da buharını soluyan içten donar. 20 saniyede ayaklar, 1 dakikada beden buza döner. Tedavisi yok.",
 
-  "gamerule.scp009Spread": "SCP-009 suya yayılsın"
+  "dossier.scpkorku.scp575.name": "Yırtıcı Karanlık",
+  "dossier.scpkorku.scp575.class": "Keter",
+  "dossier.scpkorku.scp575.description": "Tamamen karanlık yerlerde kendiliğinden oluşan, şekilsiz kara bir madde. Işıkta dağılır.",
+  "dossier.scpkorku.scp575.containment": "Sürekli aydınlatılır. Kalsiyuma dokunamaz; hücresi kalsiyumla kaplanır.",
+  "dossier.scpkorku.scp575.effect": "Karanlıktaki canlıyı ezer, parçalar, içine alır. Geriye yalnızca kemik ve kemik tozu kalır.",
+
+  "gamerule.scp009Spread": "SCP-009 suya yayılsın",
+  "gamerule.scp575Hunt": "SCP-575 karanlıktakilerin peşine düşsün"
 }

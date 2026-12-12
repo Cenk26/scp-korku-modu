@@ -1,5 +1,6 @@
 package com.scpkorku;
 
+import com.scpkorku.scp575.Scp575Network;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -9,5 +10,6 @@ public class ScpKorku {
 
     public ScpKorku() {
         ModRegistry.register(FMLJavaModLoadingContext.get().getModEventBus());
+        Scp575Network.register();
     }
 }
