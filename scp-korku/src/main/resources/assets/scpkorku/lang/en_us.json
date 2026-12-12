@@ -28,5 +28,22 @@
   "death.attack.scpkorku.red_ice": "%1$s froze from the inside and turned into red ice",
   "death.attack.scpkorku.red_ice.player": "%1$s froze from the inside and turned into red ice while fighting %2$s",
 
+  "dossier.scpkorku.stamp": "DECEASED",
+  "dossier.scpkorku.responsible": "CAUSE OF DEATH",
+  "dossier.scpkorku.field.victim": "Victim:",
+  "dossier.scpkorku.field.cause": "Cause:",
+  "dossier.scpkorku.field.score": "Score:",
+  "dossier.scpkorku.field.class": "Object class:",
+  "dossier.scpkorku.field.description": "Description:",
+  "dossier.scpkorku.field.containment": "Containment:",
+  "dossier.scpkorku.field.effect": "Effect:",
+
+  "dossier.scpkorku.scp009.name": "Red Ice",
+  "dossier.scpkorku.scp009.class": "Euclid",
+  "dossier.scpkorku.scp009.caption": "Exhibit 009-A, ████, Alaska",
+  "dossier.scpkorku.scp009.description": "Red ice that turns any water it touches into itself. Becomes toxic red vapor when warmed.",
+  "dossier.scpkorku.scp009.containment": "Keep away from water and heat. Only a running Cooler keeps it stable.",
+  "dossier.scpkorku.scp009.effect": "Touch it or breathe its vapor and you freeze from within. Feet in 20 seconds, whole body in 1 minute. No cure.",
+
   "gamerule.scp009Spread": "SCP-009 spreads into water"
 }

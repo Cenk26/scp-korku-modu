@@ -11,6 +11,7 @@ import com.scpkorku.ScpKorku;
 import com.scpkorku.scp009.Scp009;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.DeathScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
@@ -22,6 +23,7 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 public final class ClientEvents {
     /** Vanilla toz kar buzlanma dokusu; kırmızıya boyanarak çizilir. */
@@ -55,6 +57,17 @@ public final class ClientEvents {
                 event.setCanceled(true);
                 player.displayClientMessage(Component.translatable("message.scpkorku.no_inventory").withStyle(ChatFormatting.DARK_RED), true);
             }
+        }
+
+        /** Vanilla ölüm ekranının yerine SCP dosyalarının durduğu masa açılır. */
+        @SubscribeEvent
+        public static void onDeathScreenOpen(ScreenEvent.Opening event) {
+            if (event.getNewScreen() == null || event.getNewScreen().getClass() != DeathScreen.class) return;
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null) return;
+            Component cause = ObfuscationReflectionHelper.getPrivateValue(
+                    DeathScreen.class, (DeathScreen) event.getNewScreen(), "f_95907_"); // causeOfDeath
+            event.setNewScreen(new DossierDeathScreen(cause, mc.level.getLevelData().isHardcore()));
         }
 
         /** SCP-009 enfeksiyonunda ekran kenarındaki buzlanma mavi değil kırmızı olur (normal toz karda mavi kalır). */

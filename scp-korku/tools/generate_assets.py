@@ -298,6 +298,156 @@ def armor_layer_1():
     return px
 
 
+# ---------------------------------------------------------------- Ölüm ekranı (dosya masası)
+def clamp(v):
+    return max(0, min(255, int(v)))
+
+
+def tile_noise(size, cell_x, cell_y, rnd):
+    """Kenarları birleşen yumuşak gürültü, 0..1."""
+    cols, rows = size // cell_x, size // cell_y
+    grid = [[rnd.random() for _ in range(cols)] for _ in range(rows)]
+    out = []
+    for y in range(size):
+        gy, fy = divmod(y / cell_y, 1)
+        fy = fy * fy * (3 - 2 * fy)
+        a, b = grid[int(gy) % rows], grid[(int(gy) + 1) % rows]
+        row = []
+        for x in range(size):
+            gx, fx = divmod(x / cell_x, 1)
+            fx = fx * fx * (3 - 2 * fx)
+            i, j = int(gx) % cols, (int(gx) + 1) % cols
+            row.append((a[i] * (1 - fx) + a[j] * fx) * (1 - fy) + (b[i] * (1 - fx) + b[j] * fx) * fy)
+        out.append(row)
+    return out
+
+
+def desk(size=256, plank=32):
+    """Eski, koyu ahşap sorgu masası. Döşenebilir."""
+    rnd = random.Random(173)
+    broad, grain = tile_noise(size, 64, 4, rnd), tile_noise(size, 32, 1, rnd)
+    shade = [rnd.uniform(-9, 9) for _ in range(size // plank)]
+    joint = [rnd.randrange(size) for _ in range(size // plank)]
+    px = blank(size, size)
+    for y in range(size):
+        p, ly = divmod(y, plank)
+        for x in range(size):
+            v = 58 + shade[p] + (broad[y][x] - 0.5) * 26 + (grain[y][x] - 0.5) * 16
+            if ly == 0 or x == joint[p]:
+                v *= 0.45
+            elif ly == 1:
+                v *= 1.15
+            px[y][x] = (clamp(v * 1.22), clamp(v * 0.82), clamp(v * 0.56), 255)
+    for _ in range(26):  # çizikler
+        x, y = rnd.randrange(size), rnd.randrange(size)
+        for _ in range(rnd.randrange(6, 26)):
+            r, g, b, a = px[y][x]
+            px[y][x] = (clamp(r * 1.3), clamp(g * 1.3), clamp(b * 1.3), a)
+            x = (x + 1) % size
+            y = (y + (1 if rnd.random() < 0.25 else 0)) % size
+    return px
+
+
+def paper(base, stain, seed, size=128):
+    """Hafif lekeli kağıt/karton. Döşenebilir."""
+    rnd = random.Random(seed)
+    cloud, fiber = tile_noise(size, 32, 32, rnd), tile_noise(size, 4, 2, rnd)
+    px = blank(size, size)
+    for y in range(size):
+        for x in range(size):
+            t = max(0.0, cloud[y][x] - 0.45) * 0.9
+            n = (fiber[y][x] - 0.5) * 10 + rnd.uniform(-2, 2)
+            px[y][x] = tuple(clamp(base[i] * (1 - t) + stain[i] * t + n) for i in range(3)) + (255,)
+    return px
+
+
+def light_pool(size=256):
+    """Lambanın masaya düşen soluk ışığı: ortada hafif sarı, kenarlara doğru karanlık."""
+    rnd = random.Random(1)
+    px = blank(size, size)
+    for y in range(size):
+        for x in range(size):
+            dx, dy = (x / (size - 1) - 0.5) / 0.56, (y / (size - 1) - 0.48) / 0.72
+            d = (dx * dx + dy * dy) ** 0.5
+            s = max(0.0, min(1.0, (d - 0.30) / 0.78))
+            dark = 0.10 + 0.87 * (s * s * (3 - 2 * s))
+            warm = 0.13 * max(0.0, 1 - d)
+            a = 1 - (1 - warm) * (1 - dark)
+            k = warm * (1 - dark) / a
+            px[y][x] = (clamp(255 * k), clamp(196 * k), clamp(112 * k), clamp(a * 255 + rnd.random()))
+    return px
+
+
+def lamp():
+    """Masanın üstünde sarkan sac lamba, alt şeridi ampul ışığı. 64x32."""
+    px = blank(64, 32)
+    for y in range(0, 10):  # kablo
+        px[y][31] = px[y][32] = (16, 16, 18, 255)
+    for y in range(8, 24):  # başlık
+        half = 5 if y < 12 else 5 + (y - 11) * 2
+        for x in range(32 - half, 32 + half):
+            t = (x - (32 - half)) / (2 * half)
+            v = 1.35 - abs(t - 0.32) * 1.5
+            edge = y == 23 or x in (32 - half, 31 + half)
+            px[y][x] = (clamp(30 * v), clamp(52 * v), clamp(44 * v), 255) if not edge else (14, 22, 20, 255)
+    return px
+
+
+def lamp_glow():
+    """Lamba yanarken başlığın altında görünen ampul ve ışıltı. 64x32."""
+    px = blank(64, 32)
+    for y in range(22, 32):
+        for x in range(64):
+            d = (((x - 31.5) / 24) ** 2 + ((y - 23) / 8.5) ** 2) ** 0.5
+            if d < 1:
+                px[y][x] = (255, 224, 150, clamp(200 * (1 - d) ** 1.4))
+    for y in range(24, 28):
+        for x in range(28, 36):
+            if not (y == 27 and x in (28, 35)):
+                px[y][x] = (255, 246, 214, 255)
+    return px
+
+
+def coffee_ring(size=48):
+    rnd = random.Random(44)
+    noise = tile_noise(size, 8, 8, rnd)
+    px = blank(size, size)
+    for y in range(size):
+        for x in range(size):
+            d = ((x - 23.5) ** 2 + (y - 23.5) ** 2) ** 0.5
+            ring = max(0.0, 1 - abs(d - 19) / 2.2)
+            if ring > 0:
+                px[y][x] = (58, 32, 14, clamp(95 * ring * (0.35 + noise[y][x])))
+            elif d < 19:
+                px[y][x] = (58, 32, 14, 14)
+    return px
+
+
+PAPER_CLIP = [
+    "..ssss..",
+    ".sS..Ss.",
+    "sS....Ss",
+    "s......s",
+    "s..ss..s",
+    "s.sS.s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s.s",
+    "s.s..s..",
+    "s.s..s..",
+    "s.s..s..",
+    "s.Ss.s..",
+    "Ss..sS..",
+    ".ssss...",
+]
+PAPER_CLIP_PAL = {"s": (150, 154, 162, 255), "S": (206, 210, 218, 255)}
+
+
 # ---------------------------------------------------------------- JSON
 def write_json(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -322,6 +472,17 @@ def main():
     write_png(os.path.join(tex, "mob_effect", "red_ice_infection.png"), 18, 18, snowflake_icon())
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_1.png"), 64, 32, armor_layer_1())
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_2.png"), 64, 32, blank(64, 32))
+
+    # ölüm ekranı (photo_*.png dosyalarını tools/prepare_photo.ps1 hazırlar)
+    gui = os.path.join(tex, "gui", "dossier")
+    write_png(os.path.join(gui, "desk.png"), 256, 256, desk())
+    write_png(os.path.join(gui, "paper.png"), 128, 128, paper((222, 212, 186), (176, 150, 104), 5))
+    write_png(os.path.join(gui, "folder.png"), 128, 128, paper((176, 142, 88), (128, 94, 50), 6))
+    write_png(os.path.join(gui, "light.png"), 256, 256, light_pool())
+    write_png(os.path.join(gui, "lamp.png"), 64, 32, lamp())
+    write_png(os.path.join(gui, "lamp_glow.png"), 64, 32, lamp_glow())
+    write_png(os.path.join(gui, "coffee_ring.png"), 48, 48, coffee_ring())
+    write_png(os.path.join(gui, "paper_clip.png"), 8, 20, from_grid(PAPER_CLIP, PAPER_CLIP_PAL))
 
     # blok modeli
     write_json(os.path.join(ASSETS, "blockstates", "red_ice.json"), {"variants": {"": {"model": "scpkorku:block/red_ice"}}})

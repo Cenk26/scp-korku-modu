@@ -32,6 +32,12 @@ Kullanıcıyla **Türkçe** konuş.
 - Dil dosyaları elle yazılır: `assets/scpkorku/lang/tr_tr.json` ve `en_us.json`. İkisini de güncelle.
 - Vanilla dokuları kopyalama; gerekiyorsa vanilla dokuyu oyun içinde boyayarak kullan.
 
+## Ölüm ekranı (dosya masası)
+- `client/DossierDeathScreen`: vanilla ölüm ekranının yerine açılır. Soluk, arada titreyen lamba altında masa; üstte SCP bilgileri ve gerçek fotoğraf, en altta yeniden doğma düğmeleri. Düğme davranışı vanilla'dan gelir.
+- Öldüren SCP'nin dosyası açılır ve "ÖLÜM SEBEBİ" damgası basılır; başka ölümlerde rastgele bir dosya gelir. Birden fazla SCP olunca dosyalar üstteki sekmelerden değiştirilir.
+- **Yeni SCP eklenince:** `ScpDossier.ALL` listesine satır, iki dil dosyasına `dossier.scpkorku.<id>.*` metinleri (kısa tut, 854x480 pencerede sığmalı), `tools/prepare_photo.ps1 -Source ... -Id <id>` ile fotoğraf.
+- Fotoğrafın lisansı CC BY-SA 3.0 ile uyumlu olmalı (SCP wiki sayfasının altındaki License Box'a bak). Kaynağını `PHOTO_CREDITS.md` ve `mods.toml` credits'e yaz.
+
 ## SCP-009 (Kırmızı Buz), bitti
 - **Kırmızı Buz bloğu:**
   - Soğukta sabittir. Sıcakta buharlaşır: ateş, lav ya da kamp ateşi yanında hemen, ılık biyomda yavaş yavaş. Buharlaşınca zehirli kırmızı buhar bırakır.

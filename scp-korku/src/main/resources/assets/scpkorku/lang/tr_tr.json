@@ -28,5 +28,22 @@
   "death.attack.scpkorku.red_ice": "%1$s içten içe donarak kırmızı buza dönüştü",
   "death.attack.scpkorku.red_ice.player": "%1$s, %2$s ile savaşırken içten içe donarak kırmızı buza dönüştü",
 
+  "dossier.scpkorku.stamp": "ÖLDÜ",
+  "dossier.scpkorku.responsible": "ÖLÜM SEBEBİ",
+  "dossier.scpkorku.field.victim": "Kurban:",
+  "dossier.scpkorku.field.cause": "Ölüm nedeni:",
+  "dossier.scpkorku.field.score": "Skor:",
+  "dossier.scpkorku.field.class": "Nesne sınıfı:",
+  "dossier.scpkorku.field.description": "Tanım:",
+  "dossier.scpkorku.field.containment": "Saklama:",
+  "dossier.scpkorku.field.effect": "Etkisi:",
+
+  "dossier.scpkorku.scp009.name": "Kırmızı Buz",
+  "dossier.scpkorku.scp009.class": "Euclid",
+  "dossier.scpkorku.scp009.caption": "Kanıt 009-A, ████, Alaska",
+  "dossier.scpkorku.scp009.description": "Değdiği suyu kendine benzeten kırmızı buz. Isınınca zehirli kırmızı buhara dönüşür.",
+  "dossier.scpkorku.scp009.containment": "Sudan ve ısıdan uzak tutulur. Onu yalnızca çalışan bir Soğutucu sabit tutar.",
+  "dossier.scpkorku.scp009.effect": "Değen ya da buharını soluyan içten donar. 20 saniyede ayaklar, 1 dakikada beden buza döner. Tedavisi yok.",
+
   "gamerule.scp009Spread": "SCP-009 suya yayılsın"
 }
