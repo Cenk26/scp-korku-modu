@@ -299,26 +299,80 @@ def armor_layer_1():
 
 
 # ---------------------------------------------------------------- SCP-575 kemik kalıntısı
-def bone_remains(seed=575):
-    """Yerde ince katman: ezilmiş kemik tozu, birkaç kemik ve diş kırıntısı. Arası saydam."""
-    rnd = random.Random(seed)
+BONE_HI, BONE, BONE_SH = (246, 240, 222, 255), (224, 214, 188, 255), (182, 168, 138, 255)
+BONE_LINE, BONE_BREAK = (84, 72, 56, 255), (150, 126, 94, 255)
+
+
+def bone_remains():
+    """Yere saçılmış kemik parçaları: kırık bir uzun kemik, parmak kemiği, eklem topuzu, kıymıklar. Arası saydam.
+    Cutout ile çizilir: yarı saydam piksel yok. Alt satır boş kalır (halı modelinin kenarları görünmesin).
+    # = kemik (dış çizgi ve gölge kendiliğinden), x = kırık uç / delik, , ve : = çizgisiz kırıntı."""
+    grid = [
+        "................",
+        "..#.#......##...",
+        ".####.....####..",
+        "..###......##...",
+        "...###.....##...",
+        "....##....####..",
+        ".....##.........",
+        "......##........",
+        ".......##.....,.",
+        "........#x......",
+        ".,...:...x......",
+        ".....##....##...",
+        "..####....#x##..",
+        ".##....#...##...",
+        "................",
+        "................",
+    ]
+    filled = lambda x, y: 0 <= x < 16 and 0 <= y < 16 and grid[y][x] in "#x"
     px = blank(16, 16)
     for y in range(16):
         for x in range(16):
-            if rnd.random() < 0.42:
-                v = rnd.randint(150, 214)
-                px[y][x] = (v + 12, v + 6, v - 10, rnd.randint(150, 235))
-    shards = [((3, 4), (6, 5)), ((10, 2), (12, 4)), ((8, 11), (12, 10)), ((2, 12), (4, 13))]
-    for (x0, y0), (x1, y1) in shards:  # kemik parçaları
-        steps = max(abs(x1 - x0), abs(y1 - y0))
-        for i in range(steps + 1):
-            x = x0 + round((x1 - x0) * i / steps)
-            y = y0 + round((y1 - y0) * i / steps)
-            px[y][x] = (232, 224, 198, 255)
-        px[y1][x1] = (196, 186, 160, 255)
-    for (x, y) in ((13, 13), (6, 9), (14, 7)):  # dişler
-        px[y][x] = (244, 240, 226, 255)
+            ch = grid[y][x]
+            if ch == "#":  # ışık üstten: üst kenar parlak, alt kenar gölgeli; dikey parçada sol/sağ
+                up, dn, lf, rt = (not filled(x, y - 1), not filled(x, y + 1), not filled(x - 1, y), not filled(x + 1, y))
+                px[y][x] = (BONE_HI if up and not dn else BONE_SH if dn and not up else
+                            BONE_HI if lf and not rt else BONE_SH if rt and not lf else BONE)
+            elif ch == "x":
+                px[y][x] = BONE_BREAK
+            elif ch in ",:":
+                px[y][x] = BONE_SH if ch == "," else BONE_HI
+            elif any(filled(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                px[y][x] = BONE_LINE
     return px
+
+
+# ---------------------------------------------------------------- SCP-575 kalsiyum sıvası
+def calcium_plaster(seed=576):
+    """Kireç beyazı sıva: tebeşirimsi, hafif dalgalı lekeler; yay çizen mala izleri ve seyrek gri benekler.
+    Kalsitten sıcak ve daha aydınlık (gri lekeleri yok), kemik bloğundan beyaz (sarı oluğu yok). Döşenince birleşir."""
+    rnd = random.Random(seed)
+    noise = [[rnd.uniform(-1, 1) for _ in range(16)] for _ in range(16)]
+    val = [[0.0] * 16 for _ in range(16)]
+    for y in range(16):  # yumuşak lekeler: gürültünün kenarları saran bulanığı
+        for x in range(16):
+            val[y][x] = 10 * sum(noise[(y + j) % 16][(x + i) % 16] for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9
+            val[y][x] += rnd.uniform(-2.5, 2.5)
+    # mala izleri: hafif yay çizen sürtmeler; üstü parlak, alt kenarı ince gölge (döşeyince taşar, sarar)
+    for (x0, length, y0, bend) in ((0, 12, 4, 2.0), (7, 12, 10, -2.0), (-4, 8, 14, 1.0)):
+        for i in range(length):
+            f = (i / (length - 1)) * 2 - 1
+            x, y = (x0 + i) % 16, int(round(y0 + bend * (f * f - 1)))
+            edge = 0.5 if i in (0, length - 1) else 1.0  # uçlarda solar
+            val[(y - 1) % 16][x] += 6 * edge
+            val[y % 16][x] += 10 * edge
+            val[(y + 1) % 16][x] -= 19 * edge
+            val[(y + 2) % 16][x] -= 5 * edge
+    for _ in range(10):  # gri benekler
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        val[y][x] -= rnd.choice((16, 20, 26))
+    for _ in range(3):  # küçük gözenek
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        val[y][x] -= 40
+    clamp = lambda v: max(0, min(255, int(v)))
+    return [[(clamp(233 + val[y][x]), clamp(230 + val[y][x]), clamp(221 + val[y][x] * 1.05), 255)
+             for x in range(16)] for y in range(16)]
 
 
 # ---------------------------------------------------------------- Ölüm ekranı (dosya masası)
@@ -381,6 +435,7 @@ def main():
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_1.png"), 64, 32, armor_layer_1())
     write_png(os.path.join(tex, "models", "armor", "hazmat_layer_2.png"), 64, 32, blank(64, 32))
     write_png(os.path.join(tex, "block", "bone_remains.png"), 16, 16, bone_remains())
+    write_png(os.path.join(tex, "block", "calcium_plaster.png"), 16, 16, calcium_plaster())
 
     # ölüm ekranı (diğer görselleri render_dossier.ps1 ve prepare_photo.ps1 hazırlar)
     gui = os.path.join(tex, "gui", "dossier")
@@ -426,7 +481,7 @@ def main():
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "scpkorku:cooler"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
     write_json(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "pickaxe.json"),
-               {"replace": False, "values": ["scpkorku:cooler"]})
+               {"replace": False, "values": ["scpkorku:cooler", "scpkorku:calcium_plaster"]})
     # hasar türü + ölüm mesajı
     write_json(os.path.join(d, "damage_type", "red_ice.json"),
                {"exhaustion": 0.0, "message_id": "scpkorku.red_ice", "scaling": "never", "effects": "freezing"})
@@ -478,8 +533,11 @@ def main():
 
 
 def scp575(d):
-    """SCP-575 (Yırtıcı Karanlık): kemik kalıntısı bloğu, yapı ve ışık etiketleri."""
-    write_json(os.path.join(ASSETS, "blockstates", "bone_remains.json"), {"variants": {"": {"model": "scpkorku:block/bone_remains"}}})
+    """SCP-575 (Yırtıcı Karanlık): kemik kalıntısı ve kalsiyum sıvası blokları, yapı ve ışık etiketleri."""
+    # rastgele döndürülür: yan yana birikince aynı kemik deseni tekrar etmesin
+    write_json(os.path.join(ASSETS, "blockstates", "bone_remains.json"), {"variants": {"": [
+        {"model": "scpkorku:block/bone_remains", "y": rot} if rot else {"model": "scpkorku:block/bone_remains"}
+        for rot in (0, 90, 180, 270)]}})
     write_json(os.path.join(ASSETS, "models", "block", "bone_remains.json"), {
         "parent": "minecraft:block/carpet", "render_type": "minecraft:cutout",
         "textures": {"wool": "scpkorku:block/bone_remains", "particle": "scpkorku:block/bone_remains"}})
@@ -488,6 +546,21 @@ def scp575(d):
         "type": "minecraft:block",
         "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:bone_meal"}],
                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    # kalsiyum sıvası: ucuz kalsiyum bloğu (bir kemik -> 3 kemik tozu -> 24 blok)
+    write_json(os.path.join(ASSETS, "blockstates", "calcium_plaster.json"), {"variants": {"": {"model": "scpkorku:block/calcium_plaster"}}})
+    write_json(os.path.join(ASSETS, "models", "block", "calcium_plaster.json"), {
+        "parent": "minecraft:block/cube_all", "textures": {"all": "scpkorku:block/calcium_plaster"}})
+    write_json(os.path.join(ASSETS, "models", "item", "calcium_plaster.json"), {"parent": "scpkorku:block/calcium_plaster"})
+    write_json(os.path.join(d, "loot_tables", "blocks", "calcium_plaster.json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "scpkorku:calcium_plaster"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    for name, filler in (("calcium_plaster", "minecraft:gravel"), ("calcium_plaster_from_cobblestone", "minecraft:cobblestone")):
+        write_json(os.path.join(d, "recipes", name + ".json"), {
+            "type": "minecraft:crafting_shaped", "category": "building", "group": "scpkorku:calcium_plaster",
+            "pattern": ["FFF", "FBF", "FFF"],
+            "key": {"F": {"item": filler}, "B": {"item": "minecraft:bone_meal"}},
+            "result": {"item": "scpkorku:calcium_plaster", "count": 8}})
     # üstüne basınca kendi sesi (çatırtı) çıksın
     write_json(os.path.join(DATA, "minecraft", "tags", "blocks", "inside_step_sound_blocks.json"),
                {"replace": False, "values": ["scpkorku:bone_remains"]})
@@ -500,6 +573,9 @@ def scp575(d):
         opt("#minecraft:village"), opt("minecraft:mansion"), opt("minecraft:stronghold"), opt("minecraft:ancient_city"),
         opt("minecraft:igloo"), opt("minecraft:pillager_outpost"), opt("minecraft:trail_ruins"),
         opt("minecraft:desert_pyramid"), opt("minecraft:jungle_pyramid"), opt("minecraft:swamp_hut")]})
+    # Kalsiyum: karanlık içinden geçemez, kapanın duvarı olur
+    write_json(os.path.join(d, "tags", "blocks", "scp575_calcium.json"), {"replace": False, "values": [
+        "minecraft:bone_block", "minecraft:calcite", "scpkorku:calcium_plaster"]})
     # Kenardan söndürdüğü ışıklar: zayıflar hep söner, güçlüler her denemede %25
     write_json(os.path.join(d, "tags", "blocks", "scp575_weak_lights.json"), {"replace": False, "values": [
         "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",

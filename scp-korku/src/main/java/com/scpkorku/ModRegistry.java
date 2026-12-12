@@ -32,7 +32,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -94,6 +97,12 @@ public final class ModRegistry {
     public static final RegistryObject<Block> BONE_REMAINS = BLOCKS.register("bone_remains", BoneRemainsBlock::new);
     public static final RegistryObject<Item> BONE_REMAINS_ITEM = ITEMS.register("bone_remains",
             () -> tooltipBlockItem(BONE_REMAINS.get(), Rarity.COMMON, "tooltip.scpkorku.bone_remains", ChatFormatting.GRAY));
+    /** Kalsiyum sıvası: kemik tozuyla yapılan ucuz kalsiyum bloğu. SCP-575 içinden geçemez (scp575_calcium etiketi). */
+    public static final RegistryObject<Block> CALCIUM_PLASTER = BLOCKS.register("calcium_plaster",
+            () -> new Block(Block.Properties.of().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE)));
+    public static final RegistryObject<Item> CALCIUM_PLASTER_ITEM = ITEMS.register("calcium_plaster",
+            () -> tooltipBlockItem(CALCIUM_PLASTER.get(), Rarity.COMMON, "tooltip.scpkorku.calcium_plaster", ChatFormatting.GRAY));
 
     public static final RegistryObject<MobEffect> PREDATORY_DARKNESS = EFFECTS.register("predatory_darkness", PredatoryDarknessEffect::new);
 
@@ -111,6 +120,9 @@ public final class ModRegistry {
     public static final RegistryObject<SoundEvent> SCP575_HEARTBEAT = sound("scp575.heartbeat");
     /** Açık lisanslı (CC0) sesler; kaynakları PHOTO_CREDITS.md'de. */
     public static final RegistryObject<SoundEvent> SCP575_SCREAM = sound("scp575.scream");
+    /** Kalsiyum kapanında yakalanıp yok olurken. */
+    public static final RegistryObject<SoundEvent> SCP575_CONTAINED = sound("scp575.contained");
+    public static final RegistryObject<SoundEvent> SCP575_THRASH = sound("scp575.thrash");
     public static final RegistryObject<SoundEvent> SCP575_DRONE = sound("scp575.drone");
 
     /** /gamerule scp575Hunt false  ->  SCP-575 kimsenin peşine düşmez. */
@@ -129,6 +141,7 @@ public final class ModRegistry {
                 out.accept(GAS_MASK.get());
                 out.accept(HAZMAT_BOOTS.get());
                 out.accept(BONE_REMAINS_ITEM.get());
+                out.accept(CALCIUM_PLASTER_ITEM.get());
             })
             .build());
 

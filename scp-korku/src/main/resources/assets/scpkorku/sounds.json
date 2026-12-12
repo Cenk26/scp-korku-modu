@@ -85,5 +85,18 @@
       "scpkorku:scp575/scream2"
     ]
   },
-  "scp575.drone": { "sounds": [{ "name": "scpkorku:scp575/drone", "stream": true }] }
+  "scp575.thrash": {
+    "subtitle": "subtitles.scpkorku.scp575.thrash",
+    "sounds": [
+      {"name": "minecraft:entity.zombie.attack_wooden_door", "type": "event", "pitch": 0.55},
+      {"name": "minecraft:entity.zombie.attack_iron_door", "type": "event", "pitch": 0.5, "volume": 0.8},
+      {"name": "minecraft:entity.warden.attack_impact", "type": "event", "pitch": 0.6}
+    ]
+  },
+  "scp575.contained": {
+    "subtitle": "subtitles.scpkorku.scp575.contained",
+    "sounds": ["scpkorku:scp575/scream1", "scpkorku:scp575/scream2"]
+  },
+  "scp575.drone": { "sounds": [{ "name": "scpkorku:scp575/drone", "stream": true }] },
+  "scp575.awaken": { "sounds": [{ "name": "scpkorku:scp575/awaken", "stream": true }] }
 }

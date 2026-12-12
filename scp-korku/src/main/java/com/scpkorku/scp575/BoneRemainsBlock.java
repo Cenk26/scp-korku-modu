@@ -86,7 +86,7 @@ public class BoneRemainsBlock extends Block {
             if (dx * dx + dz * dz < 25) continue;
             BlockPos pos = player.blockPosition().offset(dx, r.nextInt(5) - 2, dz);
             for (int k = 0; k < 4 && !canPlaceAt(level, pos); k++) pos = pos.below();
-            if (!canPlaceAt(level, pos) || Scp575.light(level, pos) > 0 || !Scp575.inHaunt(level, pos)) continue;
+            if (!canPlaceAt(level, pos) || Scp575.light(level, pos) > 0 || !CalciumTrap.inLiveHaunt(level, pos)) continue; // kapanda yakalandığı yapıda yuva büyümez
             if (countNear(level, pos, 3, 2) >= 5 || countNear(level, pos, 8, 3) >= 20) continue;
             place(level, pos);
             return;
