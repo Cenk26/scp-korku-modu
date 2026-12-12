@@ -64,6 +64,23 @@ Kullanıcıyla **Türkçe** konuş.
 - **Diğer eşyalar:** Gaz maskesi, koruyucu çizme, numune kabı (bloğu güvenle taşımak için).
 - **Oyun kuralı:** `/gamerule scp009Spread false` yayılmayı kapatır.
 
+## SCP-575 (Yırtıcı Karanlık)
+- **Asıl mekanik:** Orada bir şey olup olmadığının net anlaşılamaması. Oyunda **gerçek bir yaratık yok** (kullanıcının kararı). Sunucu oyuncu başına görünmez bir nokta tutar (`scp575.Stalker`); sesler, darbeler ve geri tepme hep o noktadan gelir. Oyuncu bunun "yalnızca bir efekt" olduğunu anlamamalı.
+- **Nerede:** `scpkorku:scp575_haunts` yapılarının (köy, malikâne, kale, antik şehir, iglo...) zifiri karanlık yerlerinde. Maden ocakları bilerek yok (çok yaygın). Işık seviyesi 2 ve altı karanlık sayılır (`Scp575.DARK_MAX`).
+- **Aşamalar (kullanıcının son kararı, 05:35):** Karanlıkta 1,5 sn kalınca fark eder. Yarım sn yalnız sesler, 2. saniyede karanlık çöker. Sonra **15-20 sn oyuncuyla oynar**: 3-6 blok çevresinde dolaşıp ayak sesi verir, 2,5-5 sn'de bir ışık söndürür, arada üstüne koşar gibi gelip son anda vazgeçer; vurmaz. Ardından hırlar ve 2 sn sonra av başlar. Av başta ılımlı: koşan oyuncudan yavaş (3,4 blok/sn), 2,5-4,5 sn'de bir 1,5 kalp, vurunca karanlığa çekilip dolaşır. **Kızışma:** av süresince (ışıkta beklerken de) 90 sn'de tam kızışır: 6,4 blok/sn, ~1 sn'de bir 2,5 kalp, daha güçlü geri tepme, daha sık hırıltı. Yuvada 10+ kemik kalıntısı varsa her darbe +1 kalp. Işığı bırakınca 0,75 sn içinde gelir.
+- **Karanlık:** `client.DarknessFog`. Efekt varken ve oyuncu karanlıktayken 2,5 blok ötesi simsiyah sis; ışık seviyesinden bağımsız. Ana elde ışık tutan 6 blok görür; aydınlığa yaklaştıkça sis açılır.
+- **Gizli efekt:** `PredatoryDarknessEffect` yalnız istemciye "karanlık çöktü" der. Simgesi envanterde ve ekranda görünmez, süt silmez.
+- **Işık (kullanıcının kararı):** Ana elde ışık (ışık değeri 10 ve üstü bir blok eşyası) tutana saldırmaz; sol el sayılmaz. Işığı bıraktığı an saldırabilir. Yere konan ışık çevresini korur, ama karanlık ışığın kenarından yer: 5-17 sn'de bir noktaya en yakın ışığı söndürür. Meşale, mum, kamp ateşi hep söner (`scp575_weak_lights`); fener, ışıltı taşı gibi güçlüler her denemede %25 (`scp575_strong_lights`).
+- **Kaçış (kullanıcının kararı):** Av **gün ışığına çıkana kadar** bitmez (gündüz, gökyüzü görünen yer). Fark etmek yapı içinde olur ama peşine düştü mü dışarıya da izler; ışık kaynağı olmayan yerde ay ışığı korumaz (`Scp575.isShadow`, açık hava gece ışığı 4). Aydınlıkta ve ışık tutarken saldırmaz, ışığın kenarında dolaşıp ışıkları söndürür. "Tedavi yok" kuralının "kaçış da yok" diye okunması reddedildi: ışık korur, gün ışığı kurtarır.
+- **Kalsiyum (kanon):** Kemik bloklarının içinden geçemez, kemik bloğunun arkasındakine vuramaz.
+- **Karanlığa vurmak:** Sesin geldiği yöne vurursa (boşluğa: `Scp575Network` paketi, bloğa: sunucu olayı) "bir şeye çarptın" sesi çıkar, karanlık 1,5-2,5 sn geri çekilir.
+- **Yuva:** Bu yapılarda oyuncunun görmediği zifiri karanlık köşelere yavaş yavaş Kemik Kalıntısı birikir (uyarı işareti; üstüne basınca çatırdar). Yakındaki mob'ları da yer; ölen canlıdan yalnız kemik ve kemik kalıntısı kalır (oyuncu eşyalarına dokunulmaz).
+- **Sesler:** `sounds.json`'daki `scp575.*` girdileri elle yazılır (üretici betik bu dosyaya dokunmaz, ölüm ekranı sesleri de orada); vanilla ses olaylarına bağlanır (dosya kopyalanmaz), altyazıları kendine özgü. Ayak sesleri noktanın altındaki zeminin kendi basma sesi, kalın; avlanırken sıklaşır. Mağara uğultusu (`ambient.cave`) yalnızca ilk aşamada ve seyrek (kullanıcı azaltılmasını istedi). Avlanırken hırıltı.
+- **Ambiyans:** `client.DarknessAmbience`. Efektin gücü tehlikeyi taşır (0 karanlık çöktü, 1 avlanıyor, 2 dört bloktan yakın). Kafanın içinde döngüdeki uğultu tehlikeyle yükselir; avlanırken kalp atışı, yaklaşınca hızlanır.
+- **Işık konunca:** Yanına (10 blok) ışık konursa sönen bir çığlık atar, yerinde kara mürekkep dumanı savrulur, 2-3 sn uzaklaşır (6 sn bekleme). Çığlık ve uğultu açık lisanslı (CC0) dosyalar: `assets/scpkorku/sounds/scp575/`, kaynakları `PHOTO_CREDITS.md`'de.
+- **Zorluk (kullanıcının kararı):** Huzurlu dahil her zorlukta can alır; hasar zorlukla ölçeklenmez.
+- **Oyun kuralı:** `/gamerule scp575Hunt false` kapatır.
+
 ## Öğrenilen tuzaklar
 - Forge `setupOverlayRenderState` HUD çizmeden önce shader rengini beyaza sıfırlar. HUD öğesini boyamak için Pre olayını iptal et, hazırlığı kendin yap, rengi ondan sonra ayarla ve çizimi çağır (bkz. `ClientEvents`).
 - Efekt tick'i (`applyEffectTick`) içinden başka efekt ekleme; aktif efekt listesi o sırada dolaşılıyor. Yavaşlatmayı attribute modifier ile yap.

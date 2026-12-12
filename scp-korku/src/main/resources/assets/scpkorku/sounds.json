@@ -23,5 +23,67 @@
     ]
   },
   "dossier.stamp": { "sounds": ["scpkorku:dossier/stamp"] },
-  "dossier.typewriter_key": { "sounds": ["scpkorku:dossier/typewriter_key"] }
+  "dossier.typewriter_key": { "sounds": ["scpkorku:dossier/typewriter_key"] },
+  "scp575.step": {
+    "subtitle": "subtitles.scpkorku.scp575.step",
+    "sounds": [
+      { "name": "minecraft:block.mud.step", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:block.sculk.step", "type": "event", "pitch": 0.6 }
+    ]
+  },
+  "scp575.drag": {
+    "subtitle": "subtitles.scpkorku.scp575.drag",
+    "sounds": [
+      { "name": "minecraft:block.honey_block.slide", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:block.sculk.spread", "type": "event", "pitch": 0.6 }
+    ]
+  },
+  "scp575.crunch": {
+    "subtitle": "subtitles.scpkorku.scp575.crunch",
+    "sounds": [
+      { "name": "minecraft:block.bone_block.break", "type": "event", "pitch": 0.6 },
+      { "name": "minecraft:block.bone_block.hit", "type": "event", "pitch": 0.5 }
+    ]
+  },
+  "scp575.presence": {
+    "subtitle": "subtitles.scpkorku.scp575.presence",
+    "sounds": [
+      { "name": "minecraft:ambient.cave", "type": "event", "pitch": 0.8, "volume": 0.8 }
+    ]
+  },
+  "scp575.strike": {
+    "subtitle": "subtitles.scpkorku.scp575.strike",
+    "sounds": [
+      { "name": "minecraft:entity.player.attack.strong", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:entity.player.attack.knockback", "type": "event", "pitch": 0.6 }
+    ]
+  },
+  "scp575.hit": {
+    "subtitle": "subtitles.scpkorku.scp575.hit",
+    "sounds": [
+      { "name": "minecraft:entity.slime.squish", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:block.slime_block.hit", "type": "event", "pitch": 0.5 }
+    ]
+  },
+  "scp575.growl": {
+    "subtitle": "subtitles.scpkorku.scp575.growl",
+    "sounds": [
+      { "name": "minecraft:entity.zoglin.angry", "type": "event", "pitch": 0.45 },
+      { "name": "minecraft:entity.ravager.ambient", "type": "event", "pitch": 0.5, "volume": 0.7 }
+    ]
+  },
+  "scp575.heartbeat": {
+    "subtitle": "subtitles.scpkorku.scp575.heartbeat",
+    "sounds": [
+      { "name": "minecraft:entity.warden.heartbeat", "type": "event", "pitch": 0.85 }
+    ]
+  },
+  "scp575.scream": {
+    "subtitle": "subtitles.scpkorku.scp575.scream",
+    "sounds": [
+      "scpkorku:scp575/scream1",
+      "scpkorku:scp575/scream2"
+    ]
+  },
+  "scp575.drone": { "sounds": [{ "name": "scpkorku:scp575/drone", "stream": true }] }
 }

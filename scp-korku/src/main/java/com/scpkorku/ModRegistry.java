@@ -10,6 +10,8 @@ import com.scpkorku.scp009.RedIceIcicleBlock;
 import com.scpkorku.scp009.RedIceInfectionEffect;
 import com.scpkorku.scp009.SampleContainerItem;
 import com.scpkorku.scp009.TooltipArmorItem;
+import com.scpkorku.scp575.BoneRemainsBlock;
+import com.scpkorku.scp575.PredatoryDarknessEffect;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.ChatFormatting;
@@ -17,6 +19,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.ArmorItem;
@@ -48,6 +51,7 @@ public final class ModRegistry {
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
 
     // ---- SCP-009 ----
     public static final RegistryObject<Block> RED_ICE = BLOCKS.register("red_ice", RedIceBlock::new);
@@ -86,6 +90,33 @@ public final class ModRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP009_SPREAD =
             GameRules.register("scp009Spread", GameRules.Category.UPDATES, GameRules.BooleanValue.create(true));
 
+    // ---- SCP-575 ----
+    public static final RegistryObject<Block> BONE_REMAINS = BLOCKS.register("bone_remains", BoneRemainsBlock::new);
+    public static final RegistryObject<Item> BONE_REMAINS_ITEM = ITEMS.register("bone_remains",
+            () -> tooltipBlockItem(BONE_REMAINS.get(), Rarity.COMMON, "tooltip.scpkorku.bone_remains", ChatFormatting.GRAY));
+
+    public static final RegistryObject<MobEffect> PREDATORY_DARKNESS = EFFECTS.register("predatory_darkness", PredatoryDarknessEffect::new);
+
+    public static final ResourceKey<DamageType> PREDATORY_DARKNESS_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "predatory_darkness"));
+
+    /** Sesler vanilla seslerinden üretilir (bkz. sounds.json); altyazıları kendine özgüdür. */
+    public static final RegistryObject<SoundEvent> SCP575_STEP = sound("scp575.step");
+    public static final RegistryObject<SoundEvent> SCP575_DRAG = sound("scp575.drag");
+    public static final RegistryObject<SoundEvent> SCP575_CRUNCH = sound("scp575.crunch");
+    public static final RegistryObject<SoundEvent> SCP575_PRESENCE = sound("scp575.presence");
+    public static final RegistryObject<SoundEvent> SCP575_STRIKE = sound("scp575.strike");
+    public static final RegistryObject<SoundEvent> SCP575_HIT = sound("scp575.hit");
+    public static final RegistryObject<SoundEvent> SCP575_GROWL = sound("scp575.growl");
+    public static final RegistryObject<SoundEvent> SCP575_HEARTBEAT = sound("scp575.heartbeat");
+    /** Açık lisanslı (CC0) sesler; kaynakları PHOTO_CREDITS.md'de. */
+    public static final RegistryObject<SoundEvent> SCP575_SCREAM = sound("scp575.scream");
+    public static final RegistryObject<SoundEvent> SCP575_DRONE = sound("scp575.drone");
+
+    /** /gamerule scp575Hunt false  ->  SCP-575 kimsenin peşine düşmez. */
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP575_HUNT =
+            GameRules.register("scp575Hunt", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.scpkorku"))
             .icon(() -> new ItemStack(FILLED_SAMPLE_CONTAINER.get()))
@@ -97,10 +128,15 @@ public final class ModRegistry {
                 out.accept(COOLER_ITEM.get());
                 out.accept(GAS_MASK.get());
                 out.accept(HAZMAT_BOOTS.get());
+                out.accept(BONE_REMAINS_ITEM.get());
             })
             .build());
 
     private ModRegistry() {}
+
+    private static RegistryObject<SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, name)));
+    }
 
     private static BlockItem tooltipBlockItem(Block block, Rarity rarity, String key, ChatFormatting color) {
         return new BlockItem(block, new Item.Properties().rarity(rarity)) {
@@ -118,5 +154,6 @@ public final class ModRegistry {
         EFFECTS.register(modBus);
         FEATURES.register(modBus);
         TABS.register(modBus);
+        SOUNDS.register(modBus);
     }
 }

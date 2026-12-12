@@ -21,7 +21,8 @@ import java.util.List;
  */
 public record ScpDossier(String id, String number, String deathKey, int photos) {
     public static final List<ScpDossier> ALL = List.of(
-            new ScpDossier("scp009", "SCP-009", "death.attack.scpkorku.red_ice", 3));
+            new ScpDossier("scp009", "SCP-009", "death.attack.scpkorku.red_ice", 3),
+            new ScpDossier("scp575", "SCP-575", "death.attack.scpkorku.predatory_darkness", 1));
 
     /** @param index 1 = üstteki büyük fotoğraf, 2 ve 3 = arkadakiler */
     public ResourceLocation photo(int index) {
