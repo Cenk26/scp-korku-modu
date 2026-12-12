@@ -1,0 +1,7 @@
+# Windows, Mac ve Linux'ta çalışanların dalları sorunsuz birleşsin diye satır sonları depoda hep aynı tutulur.
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.ogg binary
+*.jar binary

@@ -1,0 +1,35 @@
+# Her gönderimde ve birleştirme isteğinde (pull request) modu derler.
+# Pull request'lerde GitHub, main ile birleşmiş hali dener; yeşil tik "birleşince de derleniyor" demektir.
+name: Derleme
+
+on:
+  push:
+    branches: [main, yeni-scp]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: scp-korku
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+      - name: JSON dosyalarını kontrol et
+        run: |
+          find src/main/resources -name '*.json' -print0 | xargs -0 -n1 sh -c 'python3 -m json.tool "$0" > /dev/null || { echo "Bozuk JSON: $0"; exit 255; }'
+      - name: Modu derle
+        run: ./gradlew build --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scpkorku-jar
+          path: scp-korku/build/libs/*.jar
