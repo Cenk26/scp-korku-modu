@@ -40,7 +40,7 @@ public class RedIceInfectionEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        if (!(entity.level() instanceof ServerLevel level)) return;
+        if (!(entity.level() instanceof ServerLevel level) || !entity.isAlive()) return;
         MobEffectInstance inst = entity.getEffect(this);
         if (inst == null) return;
 

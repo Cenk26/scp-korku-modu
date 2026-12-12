@@ -70,7 +70,7 @@ public final class Scp009 {
     }
 
     public static void infect(LivingEntity e) {
-        if (e.level().isClientSide || isInfected(e) || !canBeInfected(e)) return;
+        if (e.level().isClientSide || !e.isAlive() || isInfected(e) || !canBeInfected(e)) return;
         e.addEffect(new MobEffectInstance(ModRegistry.RED_ICE_INFECTION.get(), INFECTION_TICKS, 0, false, true, true));
         e.level().playSound(null, e.blockPosition(), SoundEvents.PLAYER_HURT_FREEZE, SoundSource.HOSTILE, 1.0F, 0.6F);
         if (e instanceof Player p) {
