@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.Vec3;
 
@@ -26,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
  * kalınca sunucu onun çevresinde görünmez bir nokta tutmaya başlar ({@link Stalker}). Sesler, darbeler ve geri
  * tepme hep o noktadan gelir; ekran ışığın işlemediği bir karanlığa gömülür ({@code client.DarknessFog}).
  * Işık onu tutar: ana elde ışık tutan oyuncuya ve aydınlıktakine saldırmaz; peşini ise yalnız gün ışığı bıraktırır.
- * Kalsiyuma dokunamaz: kemik bloklarının içinden geçemez.</p>
+ * Kalsiyuma dokunamaz: kemik bloğu, kalsit ve kalsiyum sıvasının içinden geçemez ({@link #CALCIUM}).</p>
  */
 public final class Scp575 {
     /** Bu ışık seviyesi ve altı "karanlık" sayılır (gece köy sokağı 4, meşalenin 11 blok ötesi 3). */
@@ -54,6 +53,9 @@ public final class Scp575 {
             TagKey.create(Registries.BLOCK, new ResourceLocation(ScpKorku.MODID, "scp575_weak_lights"));
     public static final TagKey<Block> STRONG_LIGHTS =
             TagKey.create(Registries.BLOCK, new ResourceLocation(ScpKorku.MODID, "scp575_strong_lights"));
+    /** Kalsiyum: karanlığın içinden geçemediği bloklar (kemik bloğu, kalsit, kalsiyum sıvası). */
+    public static final TagKey<Block> CALCIUM =
+            TagKey.create(Registries.BLOCK, new ResourceLocation(ScpKorku.MODID, "scp575_calcium"));
 
     private Scp575() {}
 
@@ -103,7 +105,7 @@ public final class Scp575 {
         return !p.isCreative() && !p.isSpectator() && p.isAlive();
     }
 
-    /** Arada kemik bloğu var mı? Karanlık kalsiyumun içinden geçemez. */
+    /** Arada kalsiyum var mı? Karanlık kalsiyumun içinden geçemez. */
     public static boolean calciumBetween(Level level, Vec3 from, Vec3 to) {
         Vec3 d = to.subtract(from);
         int steps = Math.max(1, (int) Math.ceil(d.length() / 0.25));
@@ -112,13 +114,13 @@ public final class Scp575 {
             BlockPos p = BlockPos.containing(from.add(d.scale((double) i / steps)));
             if (p.equals(last)) continue;
             last = p;
-            if (level.getBlockState(p).is(Blocks.BONE_BLOCK)) return true;
+            if (level.getBlockState(p).is(CALCIUM)) return true;
         }
         return false;
     }
 
     public static boolean isCalcium(Level level, BlockPos pos) {
-        return level.getBlockState(pos).is(Blocks.BONE_BLOCK);
+        return level.getBlockState(pos).is(CALCIUM);
     }
 
     public static DamageSource damageSource(Level level, Vec3 from) {

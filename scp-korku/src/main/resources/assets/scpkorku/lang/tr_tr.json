@@ -10,6 +10,7 @@
   "entity.scpkorku.frozen_statue": "Donmuş Beden",
   "effect.scpkorku.red_ice_infection": "SCP-009 Enfeksiyonu",
   "block.scpkorku.bone_remains": "Kemik Kalıntısı",
+  "block.scpkorku.calcium_plaster": "Kalsiyum Sıvası",
   "effect.scpkorku.predatory_darkness": "Yırtıcı Karanlık",
 
   "tooltip.scpkorku.red_ice": "Soğukta sabittir, suya değince yayılır. Isınınca buharlaşır.",
@@ -20,6 +21,7 @@
   "tooltip.scpkorku.sample_container": "Kırmızı Buz'a sağ tıkla: buhar çıkarmadan güvenle kaba al.",
   "tooltip.scpkorku.filled_sample_container": "Sağ tıkla: numuneyi yere bırak. Suya ve sıcağa yaklaştırma!",
   "tooltip.scpkorku.bone_remains": "Ezilmiş kemik ve diş tozu. Karanlıkta bir şey burada beslenmiş.",
+  "tooltip.scpkorku.calcium_plaster": "SCP-575 içinden geçemez.",
 
   "message.scpkorku.infected": "Damarlarında tuhaf bir soğukluk hissediyorsun...",
   "message.scpkorku.stage2": "Ayakların dondu. Zıplayamıyor, çantana uzanamıyorsun.",
@@ -28,6 +30,7 @@
   "message.scpkorku.contained": "SCP-009 numunesi güvenle kaba alındı.",
   "message.scpkorku.released": "SCP-009 kaptan çıkarıldı!",
   "message.scpkorku.darkness_falls": "Etrafındaki karanlık koyulaşıyor...",
+  "message.scpkorku.darkness_contained": "Karanlık kalsiyumun içinde hapsoldu ve dağıldı...",
 
   "subtitles.scpkorku.scp575.step": "Karanlıkta bir şey kıpırdıyor",
   "subtitles.scpkorku.scp575.drag": "Bir şey sürükleniyor",
@@ -38,6 +41,8 @@
   "subtitles.scpkorku.scp575.growl": "Karanlıkta bir şey hırlıyor",
   "subtitles.scpkorku.scp575.heartbeat": "Kalbin hızla atıyor",
   "subtitles.scpkorku.scp575.scream": "Karanlık çığlık atarak dağılıyor",
+  "subtitles.scpkorku.scp575.contained": "Hapsolan karanlık çığlık atıyor",
+  "subtitles.scpkorku.scp575.thrash": "Karanlık kalsiyum duvarlara çarpıyor",
 
   "death.attack.scpkorku.red_ice": "%1$s içten içe donarak kırmızı buza dönüştü",
   "death.attack.scpkorku.red_ice.player": "%1$s, %2$s ile savaşırken içten içe donarak kırmızı buza dönüştü",
@@ -92,7 +97,7 @@
   "dossier.scpkorku.scp575.name": "Yırtıcı Karanlık",
   "dossier.scpkorku.scp575.class": "Keter",
   "dossier.scpkorku.scp575.description": "Tamamen karanlık yerlerde kendiliğinden oluşan, şekilsiz kara bir madde. Işıkta dağılır.",
-  "dossier.scpkorku.scp575.containment": "Sürekli aydınlatılır. Kalsiyuma dokunamaz; hücresi kalsiyumla kaplanır.",
+  "dossier.scpkorku.scp575.containment": "Kalsiyumdan geçemez. Kalsiyumla kaplı bir odaya çekilip içi aydınlatılınca hapsolur ve dağılır.",
   "dossier.scpkorku.scp575.effect": "Karanlıktaki canlıyı ezer, parçalar, içine alır. Geriye yalnızca kemik ve kemik tozu kalır.",
 
   "dossier.scpkorku.scp1861.name": "Wintersheimer Mürettebatı",

@@ -1,9 +1,13 @@
 package com.scpkorku.scp575;
 
 import com.scpkorku.ModRegistry;
+import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
+import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +24,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -47,11 +54,27 @@ public final class Stalker {
     private int huntTicks;
     private int attackCooldown = 10;
     private int retarget;
+    /** Kalsiyumun etrafından dolanırken izlediği ara noktalar (blok ortaları). */
+    private final ArrayDeque<Vec3> path = new ArrayDeque<>();
+    @Nullable private BlockPos pathGoal;
+    /** Yol bulunamayınca bir süre yeniden aramaz (arama pahalı). */
+    private int planWait;
     private int nextSound = 20;
     private int nextExtinguish;
     private int nextPrey = 100;
     private int nest;
     private boolean wasHoldingLight;
+    /** Kalsiyum tuzağı denetimine kalan süre (saniyede bir; bkz. {@link CalciumTrap}). */
+    private int trapCheck = 20;
+    /** Kalsiyum odada ışıkla hapsedildi: av biter. */
+    private boolean captured;
+    /** Yemek için seçtiği canlı: önce kaçar (1), sonra karanlığa sürüklenir (2). */
+    @Nullable private Mob prey;
+    private int preyStage;
+    private int preyTicks;
+    @Nullable private Vec3 lair;
+    /** Yedikten sonraki sessizlik; bitince oyuncunun hemen arkasında çiğneme sesi. */
+    private int silence;
 
     private Stalker(ServerPlayer player, Vec3 pos) {
         this.player = player;
@@ -87,6 +110,22 @@ public final class Stalker {
      * @return peşini bırakacaksa false
      */
     public boolean tick(ServerLevel level, boolean threatened) {
+        if (captured) return false;
+        if (--trapCheck <= 0) {
+            // Kalsiyum odaya kapandıysa ve içeride bir ışık yanıyorsa (açılan lamba da) hapsolur.
+            trapCheck = 20;
+            LongSet room = CalciumTrap.enclosure(level, BlockPos.containing(pos));
+            if (room != null && CalciumTrap.litInside(level, room)) {
+                contain(level);
+                return false;
+            }
+            if (room != null && phase() != Phase.WHISPER) {
+                // Kapana kısıldığını anladı: duvarlara çarpıp çırpınır. Oyuncu onu kapattığını sesten anlar.
+                play(ModRegistry.SCP575_THRASH.get(), 1.5F);
+                if (rnd.nextInt(3) == 0) play(ModRegistry.SCP575_GROWL.get(), 1.2F);
+                level.sendParticles(ParticleTypes.SQUID_INK, pos.x, pos.y, pos.z, 4, 0.3, 0.3, 0.3, 0.02);
+            }
+        }
         if (++age == Scp575.DARKEN_AFTER) {
             player.displayClientMessage(Component.translatable("message.scpkorku.darkness_falls")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), true);
@@ -97,8 +136,9 @@ public final class Stalker {
         }
         if (pos.distanceToSqr(player.position()) > 32 * 32) {
             // Oyuncu kaçtı: karanlık onu izler, en yakın gölgede yeniden belirir. Gölge yoksa bekler.
+            // Kalsiyum bir odaya kapatıldıysa oradan çıkamaz: uzaktaki oyuncunun yanında yeniden belirmez.
             Vec3 spot = findSpot(level, player, 9.0, rnd);
-            if (spot != null) pos = target = spot;
+            if (spot != null && CalciumTrap.enclosure(level, BlockPos.containing(pos)) == null) pos = target = spot;
         }
         if (retreat > 0) retreat--;
         if (recoil > 0) recoil--;
@@ -118,9 +158,21 @@ public final class Stalker {
             nextFeint = 90 + rnd.nextInt(80);
             retarget = 0;
         }
-        boolean moved = move(level, phase, light, threatened);
-        sounds(phase);
-        footsteps(level, phase, moved);
+        boolean feeding = prey != null && feed(level, phase);
+        boolean quiet = silence > 0;
+        if (quiet && --silence == 0) {
+            // Sessizlik bitti: tam arkasında, kulağının dibinde çiğneme. Sıra onda.
+            Vec3 back = player.getEyePosition().subtract(player.getLookAngle().multiply(1.2, 0, 1.2)).add(0, -0.4, 0);
+            level.playSound(null, back.x, back.y, back.z, ModRegistry.SCP575_CRUNCH.get(), SoundSource.HOSTILE, 0.9F, 0.7F);
+            nextSound = 30;
+        }
+        if (!feeding) {
+            boolean moved = move(level, phase, light, threatened);
+            if (!quiet) {
+                sounds(phase);
+                footsteps(level, phase, moved);
+            }
+        }
 
         if (phase != Phase.WHISPER && player.tickCount % 10 == 0) {
             // Gizli efekt: istemciye "karanlık çöktü" der; simgesi ve parçacığı yok, süt silmez.
@@ -131,13 +183,15 @@ public final class Stalker {
         }
         if (player.tickCount % 100 == 0) nest = BoneRemainsBlock.countNear(level, BlockPos.containing(pos), 5, 3);
 
-        if (phase == Phase.HUNT && threatened && !light && retreat == 0 && attackCooldown == 0) strike(level);
+        if (phase == Phase.HUNT && threatened && !light && retreat == 0 && attackCooldown == 0 && !feeding && !quiet) {
+            strike(level);
+        }
         if (phase != Phase.WHISPER && --nextExtinguish <= 0) {
             // Oynarken ışıkları birer birer söndürür; avda ışık tutan oyuncunun çevresini daha hızlı yer.
             nextExtinguish = phase == Phase.PLAY ? 50 + rnd.nextInt(50) : (light ? 100 : 160) + rnd.nextInt(200);
             extinguishNearestLight(level);
         }
-        if (phase != Phase.WHISPER && --nextPrey <= 0) {
+        if (phase != Phase.WHISPER && prey == null && !quiet && --nextPrey <= 0) {
             nextPrey = 80 + rnd.nextInt(80);
             huntOtherPrey(level);
         }
@@ -174,17 +228,111 @@ public final class Stalker {
             retarget = approach ? 4 : 15 + rnd.nextInt(20);
         }
 
-        Vec3 d = target.subtract(pos);
-        Vec3 next = d.length() > speed ? pos.add(d.normalize().scale(speed)) : target;
+        BlockPos here = BlockPos.containing(pos);
+        boolean hereDark = Scp575.isShadow(level, here);
+        Vec3 aim = steer(level, here, hereDark);
+        Vec3 d = aim.subtract(pos);
+        Vec3 next = d.length() > speed ? pos.add(d.normalize().scale(speed)) : aim;
         BlockPos nextBlock = BlockPos.containing(next);
-        boolean hereDark = Scp575.isShadow(level, BlockPos.containing(pos));
-        if (Scp575.isCalcium(level, nextBlock) || (hereDark && !Scp575.isShadow(level, nextBlock))) {
-            retarget = 0; // kalsiyuma ya da ışığa çarptı: başka yol arar
+        if (calciumStep(level, here, nextBlock) || (hereDark && !Scp575.isShadow(level, nextBlock))) {
+            // Kalsiyuma ya da ışığa çarptı: etrafından dolanacak bir yol arar, bulamazsa başka yere yönelir.
+            boolean hadPath = !path.isEmpty();
+            path.clear();
+            if (hadPath || planWait > 0 || !plan(level, here, hereDark)) {
+                pathGoal = null;
+                planWait = Math.max(planWait, 10);
+                retarget = 0;
+            }
             return false;
         }
         boolean moved = next.distanceToSqr(pos) > 1.0E-4;
         pos = next;
         return moved;
+    }
+
+    /**
+     * Bu tick'te nereye yönelsin: önünde kalsiyum yoksa doğrudan hedefe, varsa ara noktalarla etrafından
+     * (kapıdan, 1x1 delikten) dolanarak. Duvarlardan geçmeye devam eder; yalnız kalsiyum ve ışık engeldir.
+     */
+    private Vec3 steer(ServerLevel level, BlockPos here, boolean hereDark) {
+        BlockPos goal = BlockPos.containing(target);
+        if (pathGoal != null && goal.distManhattan(pathGoal) > 1) {
+            path.clear(); // hedef başka yere kaydı: eski yol geçersiz
+            pathGoal = null;
+        }
+        if (planWait > 0) planWait--;
+        if (path.isEmpty() && planWait == 0 && Scp575.calciumBetween(level, pos, target) && !plan(level, here, hereDark)) {
+            planWait = 20; // ulaşılamıyor: başka bir hedef seçer
+            retarget = 0;
+        }
+        while (!path.isEmpty() && pos.distanceToSqr(path.peekFirst()) < 0.1) path.pollFirst();
+        if (path.isEmpty()) {
+            pathGoal = null;
+            return target;
+        }
+        return path.peekFirst();
+    }
+
+    /**
+     * Kalsiyumun etrafından hedefe giden en kısa yolu arar (blok blok, yalnız yüz komşuları; köşeden sızmaz).
+     * Duvarlar engel değildir; kalsiyum ve (karanlıktayken) aydınlık bloklar engeldir. Arama sınırlıdır.
+     * @return yol bulunduysa true
+     */
+    private boolean plan(ServerLevel level, BlockPos from, boolean needShadow) {
+        BlockPos goal = BlockPos.containing(target);
+        if (goal.equals(from) || Math.abs(goal.getX() - from.getX()) > PATH_RANGE
+                || Math.abs(goal.getZ() - from.getZ()) > PATH_RANGE || Math.abs(goal.getY() - from.getY()) > PATH_RANGE / 2) {
+            return false;
+        }
+        long start = from.asLong(), end = goal.asLong();
+        Long2LongOpenHashMap parent = new Long2LongOpenHashMap();
+        LongArrayFIFOQueue queue = new LongArrayFIFOQueue();
+        parent.put(start, start);
+        queue.enqueue(start);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        boolean found = false;
+        while (!queue.isEmpty() && parent.size() < PATH_NODES) {
+            long cur = queue.dequeueLong();
+            if (cur == end) { found = true; break; }
+            for (Direction dir : Direction.values()) {
+                p.set(cur).move(dir);
+                long key = p.asLong();
+                if (parent.containsKey(key)) continue;
+                if (Math.abs(p.getX() - from.getX()) > PATH_RANGE || Math.abs(p.getZ() - from.getZ()) > PATH_RANGE
+                        || Math.abs(p.getY() - from.getY()) > PATH_RANGE / 2) continue;
+                if (!level.isLoaded(p) || Scp575.isCalcium(level, p)) continue;
+                if (needShadow && key != end && !Scp575.isShadow(level, p)) continue;
+                parent.put(key, cur);
+                queue.enqueue(key);
+            }
+        }
+        if (!found) return false;
+        List<Vec3> steps = new ArrayList<>();
+        for (long c = end; c != start; c = parent.get(c)) {
+            BlockPos b = BlockPos.of(c);
+            steps.add(new Vec3(b.getX() + 0.5, b.getY() + 0.5, b.getZ() + 0.5));
+        }
+        Collections.reverse(steps);
+        steps.set(steps.size() - 1, target); // son nokta hedefin kendisi
+        path.clear();
+        path.addAll(steps);
+        pathGoal = goal;
+        return true;
+    }
+
+    /** Yol aramanın yatay yarıçapı (dikeyde yarısı) ve en çok bakılacak blok sayısı. */
+    private static final int PATH_RANGE = 24;
+    private static final int PATH_NODES = 6000;
+
+    /**
+     * Bu adım kalsiyumdan geçiyor mu? Çapraz adımda köşeden sızmasın diye aradaki bloklara da bakılır
+     * (tuzak yalnız yüzleri kalsiyum olan odayı kapalı sayar; bkz. {@link CalciumTrap#enclosure}).
+     */
+    private static boolean calciumStep(ServerLevel level, BlockPos from, BlockPos to) {
+        for (BlockPos p : BlockPos.betweenClosed(from, to)) {
+            if (!p.equals(from) && Scp575.isCalcium(level, p)) return true;
+        }
+        return false;
     }
 
     /** Oyuncuya, durduğu taraftan yaklaşır. */
@@ -199,13 +347,19 @@ public final class Stalker {
 
     @Nullable
     static Vec3 findSpot(ServerLevel level, ServerPlayer player, double distance, RandomSource rnd) {
-        for (int i = 0; i < 12; i++) {
+        // Avının bulunduğu yerde kalmak ister: arada kalsiyum olmayan bir yer seçer (kalsiyum odaya giren
+        // oyuncunun peşinden içeri girer, duvarın arkasında beklemez). Öyle bir yer yoksa yakın bir yere razı olur.
+        Vec3 eye = player.position().add(0, 1.0, 0);
+        Vec3 fallback = null;
+        for (int i = 0; i < 16; i++) {
             double a = rnd.nextDouble() * Math.PI * 2;
-            double r = Math.max(0.8, distance + (rnd.nextDouble() * 2 - 1));
+            double r = Math.max(0.8, (i < 8 ? distance : distance * 0.5) + (rnd.nextDouble() * 2 - 1));
             Vec3 t = player.position().add(Math.cos(a) * r, 0.3 + rnd.nextDouble() * 1.3, Math.sin(a) * r);
-            if (valid(level, t)) return t;
+            if (!valid(level, t)) continue;
+            if (!Scp575.calciumBetween(level, eye, t)) return t;
+            if (fallback == null) fallback = t;
         }
-        return null;
+        return fallback;
     }
 
     private static boolean valid(ServerLevel level, Vec3 t) {
@@ -311,6 +465,14 @@ public final class Stalker {
      * savrulur ve bir süre uzaklaşır. Sonra geri gelir; ışığı kenarından yemeye devam eder.
      */
     public void lightPlaced(ServerLevel level, BlockPos at) {
+        if (pos.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) <= 24 * 24) {
+            // Işık, karanlığın kapatıldığı kalsiyum odanın içine kondu: hapsolur.
+            LongSet room = CalciumTrap.enclosure(level, BlockPos.containing(pos));
+            if (room != null && room.contains(at.asLong())) {
+                contain(level);
+                return;
+            }
+        }
         if (screamCooldown > 0 || phase() == Phase.WHISPER) return;
         if (pos.distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) > 10 * 10) return;
         screamCooldown = 120;
@@ -321,18 +483,130 @@ public final class Stalker {
         level.sendParticles(ParticleTypes.SQUID_INK, pos.x, pos.y, pos.z, 30, 0.5, 0.6, 0.5, 0.05);
     }
 
-    /** Yakındaki başka canlıları da yer; ölenlerden kemik kalır, yuva büyür. İskeletlerde sindirecek bir şey yok. */
+    /** Kalsiyum tuzağında hapsoldu: bir sonraki tick'te av biter (bkz. {@link Scp575Events}). */
+    private void contain(ServerLevel level) {
+        if (captured) return;
+        captured = true;
+        CalciumTrap.capture(level, player, pos);
+    }
+
+    /**
+     * Yakındaki başka canlıları da yer; ölenlerden kemik kalır, yuva büyür. İskeletlerde sindirecek bir şey yok.
+     * Bir canlı seçer, öldürmek {@link #feed} ile birkaç saniye sürer: oyuncu yanında olanı duysun.
+     */
     private void huntOtherPrey(ServerLevel level) {
-        List<Mob> prey = level.getEntitiesOfClass(Mob.class, new AABB(pos, pos).inflate(6.0), m -> m.isAlive()
-                && !m.getType().is(EntityTypeTags.SKELETONS)
+        List<Mob> found = level.getEntitiesOfClass(Mob.class, new AABB(pos, pos).inflate(6.0), m -> m.isAlive()
+                && !m.getType().is(EntityTypeTags.SKELETONS) && !m.isVehicle() && !m.isInvulnerable()
                 && Scp575.isDark(level, m.blockPosition())
-                && !Scp575.calciumBetween(level, pos, m.position().add(0, m.getBbHeight() * 0.5, 0)));
-        if (prey.isEmpty()) return;
-        Mob m = prey.get(rnd.nextInt(prey.size()));
-        if (m.hurt(Scp575.damageSource(level, pos), 4.0F)) {
-            m.knockback(0.5, pos.x - m.getX(), pos.z - m.getZ());
-            level.playSound(null, m.getX(), m.getY(), m.getZ(), ModRegistry.SCP575_STRIKE.get(), SoundSource.HOSTILE, 0.8F, 0.9F);
+                && !Scp575.calciumBetween(level, pos, center(m)));
+        if (found.isEmpty()) return;
+        prey = found.get(rnd.nextInt(found.size()));
+        preyStage = 1;
+        preyTicks = 40 + rnd.nextInt(25);
+        prey.playAmbientSound();
+    }
+
+    private static Vec3 center(Mob m) {
+        return m.position().add(0, m.getBbHeight() * 0.5, 0);
+    }
+
+    /**
+     * Seçilen canlıyı yer: (1) canlı panikle kaçar, karanlık adım adım peşinden gelir; ışığa ulaşırsa kurtulur.
+     * (2) Yakalanınca çırpınarak oyuncudan uzağa, en karanlık köşeye sürüklenir, ısırıldıkça bağırır; orada ölür.
+     * Ardından her şey susar (bkz. {@link #silence}). Bu sırada oyuncuya saldırmaz.
+     * @return hâlâ meşgulse true
+     */
+    private boolean feed(ServerLevel level, Phase phase) {
+        Mob m = prey;
+        if (m == null || !m.isAlive() || m.isRemoved() || m.level() != level
+                || m.distanceToSqr(player) > 24 * 24 || Scp575.calciumBetween(level, pos, center(m))) {
+            boolean died = m != null && !m.isAlive();
+            dropPrey();
+            if (died) silence = 60 + rnd.nextInt(40);
+            return false;
         }
+        Vec3 c = center(m);
+        preyTicks--;
+        if (preyStage == 1) {
+            if (!Scp575.isShadow(level, m.blockPosition())) {
+                dropPrey(); // ışığa kaçtı: kurtuldu
+                return false;
+            }
+            if (preyTicks % 10 == 0) {
+                Vec3 away = m.position().subtract(pos).multiply(1, 0, 1);
+                if (away.lengthSqr() < 1.0E-3) away = new Vec3(rnd.nextDouble() - 0.5, 0, rnd.nextDouble() - 0.5);
+                Vec3 run = m.position().add(away.normalize().scale(8));
+                m.getNavigation().moveTo(run.x, run.y, run.z, 1.8);
+            }
+            if (preyTicks % 14 == 0) m.playAmbientSound();
+            Vec3 d = c.subtract(pos);
+            BlockPos here = BlockPos.containing(pos);
+            Vec3 next = d.length() > 0.22 ? pos.add(d.normalize().scale(0.22)) : c;
+            if (!calciumStep(level, here, BlockPos.containing(next))) pos = next;
+            footsteps(level, phase, true); // peşinden gelen adımlar
+            if (preyTicks <= 0 || pos.distanceToSqr(c) < 1.5) {
+                // Yakaladı.
+                preyStage = 2;
+                preyTicks = 50 + rnd.nextInt(20);
+                lair = darkCorner(level, m);
+                m.getNavigation().stop();
+                m.hurt(Scp575.damageSource(level, pos), 1.0F);
+                level.playSound(null, c.x, c.y, c.z, ModRegistry.SCP575_STRIKE.get(), SoundSource.HOSTILE, 1.0F, 0.8F);
+                level.playSound(null, c.x, c.y, c.z, ModRegistry.SCP575_GROWL.get(), SoundSource.HOSTILE, 0.9F, 0.7F);
+            }
+            return true;
+        }
+        // Sürükleme: canlının kendi yürümesini her tick bastırır.
+        Vec3 to = lair.subtract(m.position());
+        Vec3 pull = to.lengthSqr() > 0.04 ? to.multiply(1, 0, 1).normalize().scale(0.13) : Vec3.ZERO;
+        m.getNavigation().stop();
+        m.setDeltaMovement(pull.x, Math.min(m.getDeltaMovement().y, 0.05), pull.z);
+        m.hurtMarked = true;
+        pos = c;
+        if (preyTicks % 8 == 0) {
+            level.playSound(null, c.x, c.y, c.z, ModRegistry.SCP575_DRAG.get(), SoundSource.HOSTILE, 1.0F, 0.6F + rnd.nextFloat() * 0.2F);
+            level.sendParticles(ParticleTypes.SQUID_INK, c.x, c.y, c.z, 3, 0.25, 0.2, 0.25, 0.01);
+        }
+        if (preyTicks % 16 == 0 && m.getHealth() > 2.0F) m.hurt(Scp575.damageSource(level, pos), 1.0F); // ısırık: bağırır
+        else if (preyTicks % 11 == 0) m.playAmbientSound();
+        if (preyTicks <= 0 || to.multiply(1, 0, 1).lengthSqr() < 0.36) {
+            m.hurt(Scp575.damageSource(level, pos), 1000.0F); // kemik ve kalıntıyı ölüm olayı bırakır
+            dropPrey();
+            silence = 60 + rnd.nextInt(40);
+        }
+        return true;
+    }
+
+    private void dropPrey() {
+        prey = null;
+        preyStage = 0;
+        lair = null;
+        retarget = 0;
+    }
+
+    /** Canlıyı sürükleyeceği yer: oyuncudan uzakta, gölgede, arada kalsiyum olmayan en karanlık nokta. */
+    private Vec3 darkCorner(ServerLevel level, Mob m) {
+        Vec3 from = m.position();
+        Vec3 away = from.subtract(player.position()).multiply(1, 0, 1);
+        if (away.lengthSqr() < 1.0E-3) away = new Vec3(1, 0, 0);
+        away = away.normalize();
+        Vec3 best = null;
+        double bestScore = -1;
+        for (int i = 0; i < 24; i++) {
+            double a = rnd.nextDouble() * Math.PI * 2;
+            double r = 4 + rnd.nextDouble() * 3;
+            Vec3 t = from.add(Math.cos(a) * r, 0, Math.sin(a) * r);
+            if (t.subtract(from).normalize().dot(away) < 0.2) continue; // oyuncudan uzağa
+            BlockPos b = BlockPos.containing(t);
+            if (!level.isLoaded(b) || !Scp575.isShadow(level, b) || Scp575.isCalcium(level, b)
+                    || Scp575.calciumBetween(level, center(m), t.add(0, m.getBbHeight() * 0.5, 0))) continue;
+            double score = t.distanceTo(player.position()) - Scp575.light(level, b);
+            if (score > bestScore) {
+                bestScore = score;
+                best = t;
+            }
+        }
+        return best != null ? best : from.add(away.scale(4));
     }
 
     // ---------------------------------------------------------------- ışığı söndürme
@@ -364,7 +638,8 @@ public final class Stalker {
         if (s.hasProperty(BlockStateProperties.LIT)) {
             level.setBlockAndUpdate(best, s.setValue(BlockStateProperties.LIT, false));
         } else {
-            level.destroyBlock(best, true);
+            // Söndürülen meşale ve fener eşya olarak düşmez, yok olur (yeniden konup sonsuza dek kullanılmasın).
+            level.removeBlock(best, false);
         }
         level.playSound(null, x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8F, 0.6F + rnd.nextFloat() * 0.2F);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, x, y, z, 8, 0.15, 0.2, 0.15, 0.01);
