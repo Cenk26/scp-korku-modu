@@ -512,6 +512,10 @@ public class DiverEntity extends PathfinderMob {
 
     // ------------------------------------------------------------------ konuşma
 
+    private static boolean namedNear(ServerLevel level, Player p) {
+        return !level.getEntitiesOfClass(DiverEntity.class, p.getBoundingBox().inflate(14.0), d -> d.hasIdentity() && d.distanceToSqr(p) < 14 * 14).isEmpty();
+    }
+
     /** Yakındaki oyunculara rastgele bir söz söyler. Yakında az önce konuşulduysa susar. */
     boolean say(String group, int lines) {
         // Aynı sözü başka bir dalgıçtan da art arda duymasın.
@@ -531,7 +535,9 @@ public class DiverEntity extends PathfinderMob {
                 .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
         for (ServerPlayer p : near) {
             Long last = LAST_SPOKEN.get(p.getUUID());
-            if (last != null && now >= last && now - last < gap) continue;
+            // Yanında eski bir oyuncu varken ötekiler sözü ona bırakır; yoksa sesi kalabalıkta hiç duyulmaz.
+            int wait = gap == Scp1861.TALK_EVERY && identity == null && namedNear(level, p) ? gap + 40 : gap;
+            if (last != null && now >= last && now - last < wait) continue;
             LAST_SPOKEN.put(p.getUUID(), now);
             Deque<String> recent = RECENT.computeIfAbsent(p.getUUID(), id -> new ArrayDeque<>());
             recent.addLast(group + pick);
