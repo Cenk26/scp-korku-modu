@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "scpkorku:block/sub_lamp"
+    },
+    "lit=false": {
+      "model": "scpkorku:block/sub_lamp_off"
+    }
+  }
+}

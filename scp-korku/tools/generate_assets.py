@@ -5,6 +5,9 @@ import random
 import struct
 import zlib
 
+import scp1861_interior
+import scp1861_textures
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 ASSETS = os.path.join(ROOT, "assets", "scpkorku")
 DATA = os.path.join(ROOT, "data")
@@ -434,7 +437,9 @@ def main():
                {"exhaustion": 0.1, "message_id": "scpkorku.predatory_darkness", "scaling": "never"})
     for tag in ("bypasses_armor", "no_knockback"):
         write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", tag + ".json"),
-                   {"replace": False, "values": ["scpkorku:red_ice"]})
+                   {"replace": False, "values": ["scpkorku:red_ice", "scpkorku:scp1861_drown", "scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
+    write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", "bypasses_invulnerability.json"),
+               {"replace": False, "values": ["scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
 
     # tarifler
     r = os.path.join(d, "recipes")
@@ -474,7 +479,24 @@ def main():
                    "minecraft:jagged_peaks", "minecraft:frozen_river", "minecraft:snowy_beach"],
         "features": "scpkorku:red_ice_patch", "step": "top_layer_modification"})
     scp575(d)
+    scp1861(tex)
     print("ok")
+
+
+def scp1861(tex):
+    """SCP-1861 (HMS Wintersheimer'ın Mürettebatı): kanlı yağmur, dalgıç, denizaltı."""
+    write_png(os.path.join(tex, "environment", "blood_rain.png"), 64, 256, scp1861_textures.blood_rain())
+    write_png(os.path.join(tex, "entity", "diver.png"), 256, 256, scp1861_textures.diver())
+    for body in ("sailor", "villager"):
+        px = getattr(scp1861_textures, "body_" + body)()
+        write_png(os.path.join(tex, "entity", "body_" + body + ".png"), len(px[0]), len(px), px)
+    write_png(os.path.join(tex, "entity", "submarine.png"), 256, 256, scp1861_textures.submarine())
+    write_png(os.path.join(tex, "entity", "remains.png"), 128, 128, scp1861_textures.remains())
+    for i in range(4):
+        write_png(os.path.join(tex, "particle", "blood_splash_%d.png" % i), 8, 8, scp1861_textures.splash(i))
+    write_json(os.path.join(ASSETS, "particles", "blood_splash.json"),
+               {"textures": ["scpkorku:blood_splash_%d" % i for i in range(4)]})
+    scp1861_interior.generate(ASSETS, DATA, write_png, write_json, from_grid)
 
 
 def scp575(d):

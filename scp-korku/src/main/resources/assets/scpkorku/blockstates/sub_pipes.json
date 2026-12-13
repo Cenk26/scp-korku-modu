@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/sub_pipes"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/sub_pipes",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/sub_pipes",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/sub_pipes",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "scpkorku:block/sub_pipes",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "scpkorku:block/sub_pipes",
+      "x": 270
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/sub_ladder"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/sub_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/sub_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/sub_ladder",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "scpkorku:block/sub_ladder",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "scpkorku:block/sub_ladder",
+      "x": 270
+    }
+  }
+}

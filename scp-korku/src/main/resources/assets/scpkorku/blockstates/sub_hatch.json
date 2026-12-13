@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/sub_hatch"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/sub_hatch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/sub_hatch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/sub_hatch",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "scpkorku:block/sub_hatch",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "scpkorku:block/sub_hatch",
+      "x": 270
+    }
+  }
+}

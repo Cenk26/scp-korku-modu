@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/sub_bunk"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/sub_bunk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/sub_bunk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/sub_bunk",
+      "y": 270
+    },
+    "facing=down": {
+      "model": "scpkorku:block/sub_bunk",
+      "x": 90
+    },
+    "facing=up": {
+      "model": "scpkorku:block/sub_bunk",
+      "x": 270
+    }
+  }
+}

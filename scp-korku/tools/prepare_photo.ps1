@@ -1,6 +1,6 @@
 # SCP dosya fotografini oyuna hazirlar: 4:3 kirpar, 640x480'e kucultur, hafif soluk bir baski havasi verir.
 # Kullanim:  .\tools\prepare_photo.ps1 -Source foto.jpg -Id scp009
-# Ek fotograflar icin -Id scp009_2, -Id scp009_3; -Tone gray siyah beyaz, -Tone dark karanlik yapar.
+# Ek fotograflar icin -Id scp009_2, -Id scp009_3; -Tone gray siyah beyaz, -Tone archive aydinlik siyah beyaz, -Tone dark karanlik yapar.
 # Yalnizca lisansi uygun (CC BY-SA 3.0 uyumlu) fotograf kullan ve kaynagini PHOTO_CREDITS.md'ye yaz.
 param(
     [Parameter(Mandatory)] [string] $Source,
@@ -8,7 +8,7 @@ param(
     [double] $CenterX = 0.5,
     [double] $CenterY = 0.5,
     [double] $Zoom = 1.0,
-    [ValidateSet('normal', 'gray', 'dark')] [string] $Tone = 'normal'
+    [ValidateSet('normal', 'gray', 'archive', 'dark')] [string] $Tone = 'normal'
 )
 Add-Type -AssemblyName System.Drawing
 $w = 640; $h = 480
@@ -25,6 +25,7 @@ $cy = [Math]::Max(0, [Math]::Min($src.Height - $ch, $src.Height * $CenterY - $ch
 # Renkleri biraz soldur
 $s = 0.82; $k = 0.92
 if ($Tone -eq 'gray') { $s = 0.12; $k = 0.55 }
+if ($Tone -eq 'archive') { $s = 0.12; $k = 0.90 }
 if ($Tone -eq 'dark') { $s = 0.85; $k = 0.62 }
 $r = 0.30 * (1 - $s); $g = 0.59 * (1 - $s); $b = 0.11 * (1 - $s)
 $m = New-Object Drawing.Imaging.ColorMatrix

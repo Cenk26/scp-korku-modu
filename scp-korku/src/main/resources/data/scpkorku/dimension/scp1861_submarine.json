@@ -1,0 +1,13 @@
+{
+  "type": "scpkorku:scp1861_submarine",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "scpkorku:scp1861_submarine",
+      "features": false,
+      "lakes": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

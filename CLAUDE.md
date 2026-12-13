@@ -39,7 +39,8 @@ Kullanıcıyla **Türkçe** konuş.
 - **Sesler:** Minecraft müziği ekran boyunca susar. Işık yanarken tiz uğultu (`DossierLoop`) duyulur, parlaklıkla birlikte kısılır. Sesler `DossierSounds` + `sounds.json`; hepsini `tools/GenerateSounds.java` hesaplayarak üretir (kullanımı dosyanın başında), `OggWriter.java` .ogg yazar.
 - **Müzik:** Kullanıcı "Boş koridor"u seçti (`sounds/dossier/music.ogg`, kesintisiz döner). Dosya masaya düşünce yavaşça yükselir, ışık sönünce kısılır; oyunun Müzik ses ayarına bağlıdır. Ses dengesini kullanıcı dinleyip onayladı (uğultu 0.09, müzik 0.6); açılış, müzik ve karartma sıklığı da beğenildi, istenmeden değiştirme. Seçilmeyen üç parça `muzik-secenekleri/` klasöründe.
 - Işık ara sıra titrer, bazen 2-3 saniye tamamen söner.
-- Öldüren SCP'nin dosyası açılır ve "ÖLÜM SEBEBİ" damgası basılır; başka ölümlerde rastgele bir dosya gelir. Birden fazla SCP olunca dosyanın üstünde sekmeler çıkar.
+- Öldüren SCP'nin dosyası açılır ve "ÖLÜM SEBEBİ" damgası basılır. **SCP dışındaki ölümlerde "Doğal nedenler" dosyası açılır (kullanıcının kararı)**; fotoğrafı ve metni ölüm türüne göre değişir (`ScpDossier.naturalKind`, 11 tür: `photo_natural_<tür>.png`, `dossier.scpkorku.natural_<tür>.*`).
+- **Sekmeler (kullanıcının kararı):** Yalnızca oyuncuyu o dünyada en az bir kez öldürmüş SCP'lerin dosyası seçilebilir; tek dosya varsa sekme çıkmaz. Kayıt `DeathRecord`'da: sunucuda oyuncu verisinde saklanır, ölünce istemciye gönderilir. Adı `scpkorku.` ile başlayan hasar türleri kendiliğinden yazılır.
 - Dosya önce düz olarak bir dokuya çizilir, sonra açılı yatırılır. Konumlar "dosya birimi"yle verilir; fare `toBoard` ile bu birime çevrilir.
 - Görseller: masa, dosya, kapak, sayfalar, sekme ve ataç `tools/render_dossier.ps1` (`dossier_scene.html`'i Edge ile PNG yapar); ışık, gölge ve yazı tipi JSON'ları `generate_assets.py`. Bakış açısı değişirse hem HTML hem `setupPerspective` değişmeli.
 - **Yeni SCP eklenince:** `ScpDossier.ALL` listesine satır (fotoğraf sayısı 1-3), iki dil dosyasına `dossier.scpkorku.<id>.*` metinleri (kısa tut), `tools/prepare_photo.ps1 -Source ... -Id <id>` ile fotoğraf (ekler için `<id>_2`, `<id>_3`).
@@ -81,7 +82,61 @@ Kullanıcıyla **Türkçe** konuş.
 - **Zorluk (kullanıcının kararı):** Huzurlu dahil her zorlukta can alır; hasar zorlukla ölçeklenmez.
 - **Oyun kuralı:** `/gamerule scp575Hunt false` kapatır.
 
+## SCP-1861 (HMS Wintersheimer'ın Mürettebatı), 5 bölümün hepsi yapıldı, 5. bölüm kullanıcı denemesi bekliyor
+- **Onaylanan plan (5 bölüm):**
+  1. Kanlı yağmur, sis, sesler, dalgıçlar, denizaltının dışı (yapıldı).
+  2. Denizaltının içi: uzayıp giden koridor, su basması, giysi (yapıldı).
+  3. Su dünyası: dünyanın su altındaki kopyası, gözsüz cesetler, yaklaşık 10 dakika sonra çan. **Yaratık yok** (kullanıcının kararı) (yapıldı).
+  4. Dalgıç olarak geri dönüş (yapıldı).
+  5. Son: giysiden su, iki göz ve dişler boşalır; eşyalar düşer. Sonraki yağmurlarda senin adını taşıyan bir dalgıç gelebilir (yapıldı).
+- **Kullanıcının kararları:** Yağmurdan kurtulmak mümkün ama ustalık ister (kaçarak, yükseğe çıkarak ya da gömülerek; hiçbiri tam güvenli değil). Yağmur ortalama 7 Minecraft gününde bir gelir. Müzik gramofon (`scp1861.music`); seçilmeyenler `muzik-secenekleri/scp1861/` klasöründe.
+- **Olayın akışı (`BloodRain`, süreler `Scp1861`'de):** Yağmur kızarır, sis çöker. 20. saniyede yakındaki büyük suda denizaltı yükselir, 38. saniyede dalgıçlar gelir. 8 dakika sürer. Bitmeye 70 saniye kala son düdük: konuşanların yarısı döner, yarısı zorbalaşır. Son 12 saniyede denizaltı dalar. Büyük su yoksa olay başlamaz. Yarıçap 220 blok.
+- **Dalgıçlar (`DiverEntity`, davranış `DiverGoal`):** Ölmezler; vurmak sendeletir. Yağmurun dışında 5 saniyede yığılır, 60 saniyede suya dönüşürler. Huyları:
+  - Sakin ve yalvaran: konuşur, kapıyı çalar, zamanla ya da vurulunca zorbalaşabilir.
+  - Zorba: 5-8 saniye uyarır, sonra yakalayıp hızla denizaltıya sürükler. Eğilmek kurtarmaz; tek dalgıç tutuyorsa 6 vuruş kurtarır. Kapağa varınca kapak açılır ve içeri alınırsın.
+  - Köpek gibi olan: havlar, çevrende koşar, kapıyı tırmalar. Bebek gibi olan: emekler, ağlar; ağlaması zorbaların sabrını tüketir.
+- **Konuşma (kullanıcının kararı):** Bir oyuncunun çevresinde 6-7 saniyede bir söz duyulur (`Scp1861.TALK_EVERY`); son duyulan 14 söz tekrarlanmaz. Sürükleme, kapak gibi olaylara bağlı sözler daha kısa bekler.
+- **Kızdırma (kullanıcının kararı):** Sakin dalgıç 3 vuruşta zorbalaşır; vurulan zorba 2-3 saniyede yakalamaya gelir. Zorba 2,5 saniyede bir kereden çok sendelemez, vurarak yerinde tutulamaz.
+- **Toplu tutma (kullanıcının kararı):** Konuşabilen dalgıçlar yardıma koşar, 4 kişiye kadar birden tutar (yardımcılar tutanın yolcusudur, `DiverEntity.join`). Bir yardımcı bile varsa tutulan kendi vuruşuyla kurtulamaz, dışarıdan biri vurabilir.
+- **Tırmanma ve kazma (kullanıcının kararı, `DiverBreach`):** Yol bulamayan dalgıç 1,5 saniye sonra duvara tırmanır; zorba ve köpek (yalnız yumuşak blok) kazar. Taş yaklaşık 2 saniye, obsidyen 45 saniye dayanır. Tırmanırken vurulan düşer. `mobGriefing` kapalıysa kazmaz. Sakin ve yalvaran kazmaz.
+- Dalgıçlar bota ve vagona binmez (`canRide`).
+- **Yüzerek geliş (kullanıcının kararı: "daha havalı"):** Derin suda (2+ blok) yüzeyin altından yatay süzülürler; başlıklarından solgun yeşil ışık sızar, yüzeyde iz kalır. 17 blokta bir kez durup yalnız başlıklarını sudan çıkarır, 2,5-4 saniye bakar, yeniden dalar; kıyıdan üstlerinden su boşanarak yürüyüp çıkarlar (`DiverGoal.swim`, `DiverEntity.swimTravel`). Yakında derin su varsa oradan gelirler.
+- **Denizaltı (`SubmarineEntity`):** Üstünde yürünür (8 çarpışma parçası). Sallantısı yalnızca görüntüde; çarpışmaya ekleme, istemci ile sunucu ayrışır.
+- **Görüntü:** `client.BloodRainSky` overworld'ün yağmur çizimini, sisini ve ışık rengini değiştirir.
+- **Denizaltının içi (2. bölüm):** Ayrı boyut `scpkorku:scp1861_submarine`. Her yolculuk bir `Voyage`: x ekseninde 8 blokluk parçalardan uzayan koridor, önünde ve arkasında sürekli yenisi örülür, giriş kapağı uzaklaşınca kaybolur. Süreler `Scp1861`'de.
+  - Sıra: kapak kapanır; bir dalgıç giysi getirir (almazsan ayağına bırakır); 32. saniyede su basmaya başlar, lambalar tek tek söner. Giysi giymeyen boğulur (`scp1861_drown`, su altında nefes iksiri işe yaramaz), ölünce eşyaları kıyıya vurur. Su dolduktan 12 saniye sonra çan çalar, iki parça ötede yanan lambanın altında çıkış kapağı belirir.
+  - **Beklemek de olur:** Kapağa yürümeyeni 25 saniye sonra su kendisi dışarı çeker (`Voyage.pull`). Kullanıcı ilk denemede "bir şey olmadı" demişti; varış hep kendiliğinden çözülmeli.
+  - Koridorun karanlığını kullanıcı beğendi, değiştirme.
+  - Su, `InteriorBlock`'un FLOOD özelliğidir (akmaz, seviyeyi `Voyage` verir). İçeride blok konmaz.
+  - Giysi (`DivingSuitItem`) göğüs yuvasına giyilir, basılı tutarak. Başlık camı, yeşil ışık, giysili görünüş ve sis `client.SubmarineInside`.
+  - Boyut eklendiği için dünya açılırken bir kez "deneysel ayarlar" uyarısı çıkar; normal.
+- **Sıvıya dönüşme (kullanıcının isteği, `Melting` + `client.MeltView`):** Giysi 3 saniye giyilince kilitlenir. Sonra çıkaran 8 saniyede sıvıya dönüşür; geri dönüşü yok, o sırada başka hiçbir şey öldüremez. Göz hizası yere iner, can sessizce akar, eller tutmaz, ekran `shaders/program/melt.fsh` ile aşağı akıp kırmızı sıvıya gömülür. Yaratıcı mod etkilenmez. Hasar türleri `scp1861_dissolve`, `scp1861_lost` (çanı kaçıran) ve `scp1861_dried` (yağmur dinince); hepsi `Melting.Cause`.
+- **Su dünyası (3. bölüm, `Depths`):** Ayrı boyut `scpkorku:scp1861_depths`, kendi başına boştur. `Drowning`, oyuncunun çevresindeki üst dünya parçalarını kopyalar: hava suya, çimen deniz otuna, lav bazalta döner; ateş ve meşale söner, fenerler yanar. Sandıklar boş gelir. Kimse yokken inen güncel dünyayı bulur. Denizaltının altından, bindiği yerin yakınına iner.
+  - **Bedenler (`BodyEntity`):** Yüzleri düz deri. Zarar vermez, peşinden gelmez; yalnızca bakılmıyorken yüzlerini oyuncuya çevirir. Köylülerin bulunduğu yerde köylü bedeni, oyuncunun kendi yatağında kendi bedeni (skini, yüzü silinmiş) durur. Denizciler sisin kıyısında belirir, zamanla çoğalır.
+  - Ara sıra fısıltı, inilti, yukarıdan inen beden ya da kısa bir düşünce yazısı (`Depths.happen`). Blok konmaz, yatakta uyunmaz, acıkılmaz.
+  - **Çan:** 10 dakika sonra denizaltı 18-28 blok öteye iner, 2 dakika bekler; altına giren alınır. Kaçıranın camı çatlar ve sıvıya dönüşür.
+- **Dalgıç olarak dönüş (4. bölüm, `Returned`):** Çana yetişen, kendi kıyısında yeni başlayan bir kanlı yağmurla sudan çıkar (`SubmarineInterior.comeBack`, `BloodRain.welcome`). Kıyı, yürüyerek çıkılabilecek yerden seçilir (`landing`). O sırada başka yerde yağmur yağıyorsa yeni yağmur başlamaz; kendi kıyısı yerine o yağmurun denizaltısının yanında çıkar, yoksa kuruyup ölürdü (`landingNear`).
+  - Giysi çıkmaz (çıkaran erir), hiçbir şey yaralamaz (başka SCP'ler hariç), yaratıklar saldırmaz. Can ve açlık gösterilmez; **başlıktaki su çizgisi kalan süreyi gösterir**, sıfırlanınca ölür.
+  - Adı görünmez; yazdığı söz yalnızca yakındakilere, öteki dalgıçlarınki gibi "Dalgıç: ..." diye gider. Arkadaşını kandırmak ya da uyarmak böyle olur.
+  - Köylüler ondan kaçar. Köylüye ya da oyuncuya sağ tıklayınca kolundan tutar, denizaltına yaklaşınca teslim eder; tutulan oyuncu 6 vuruşta kurtulur. Kapak ona kendisi için açılmaz.
+  - Her teslim yağmuru 45 saniye uzatır (en çok baştaki süreye kadar). Teslim edilen köylü 30 saniye sonra dalgıç olarak çıkar. (Bu ikisi Claude'un eklemesi; kullanıcı henüz yorumlamadı.)
+  - Öteki dalgıçlar ona saldırmaz; götürecek başka kimse yoksa ona eşlik eder, son düdükte onu bırakıp döner.
+  - Yağmurun dışında 8 saniyede kurur. Yağmur dinince sıvıya dönüşüp ölür, eşyaları öldüğü yere düşer (sahnesi 5. bölümde).
+  - Durum sunucuda oyuncu verisinde, istemcide giysinin `Returned` işaretinde durur.
+- **Son (5. bölüm, `Melting.pour` + `RemainsEntity` + `client.MeltView`):** Yalnız dalgıç olarak dönmüş oyuncuda (`Returned`); ötekiler eskisi gibi kırmızı sıvıya dönüşür. 9 saniye sürer, geri dönüşü yok.
+  - Giysi içeriden suyla dolar, oyuncu titreyip diz çöker. 3. saniyede başlıktan su, iki göz ve dokuz diş boşalır; **bakış yere düşen göze geçer** (Claude'un eklemesi) ve oyuncu boş giysisinin yığılışını oradan izler. Sonra kararır, ölür.
+  - Başlığını kendi açan ya da giysiyi çıkaran başsız giysiyle aynı sonu yaşar (`Returned.seal`).
+  - Gözler, dişler ve boş giysi 5 dakika yerde kalır; gözler yakındaki oyuncuya döner, giysiye dokununca içinden su boşalır. Yağmur bitince suya dönüşen dalgıçlardan da göz ve diş dökülür (90 saniye, Claude'un eklemesi).
+  - **Adını taşıyan dalgıç:** Böyle ölen oyuncular `BloodRain.Lost` listesinde saklanır. Sonraki ilk yağmura kesin, sonrakilere yarı yarıya, ikinci dalgada sakin dalgıç olarak gelir. Bakınca adı görünür; camında oyuncunun skini, göz çukurları boş (`BodyRenderer.eyeless`). Sözleri `diver.scpkorku.self.*` (eski kendisine) ve `friend.*` (başkalarına).
+- **Komutlar:** `/scp1861 board` (doğrudan içeri), `/scp1861 depths` (su dünyası), `/scp1861 bell` (orada çanı hemen çaldırır), `/scp1861 return` (çana yetişmiş gibi dalgıç olarak dönüş; yakında büyük su ister), `/scp1861 leave` (eve; dalgıçsa insana çevirir), `/scp1861 start`, `/scp1861 stop`, `/scp1861 diver <calm|plead|force|dog|baby|self>` (`self`: senin adını taşıyan). Kapatmak için `/gamerule scp1861Rain false`.
+- **Üretilen dosyalar:** Dokular `tools/scp1861_textures.py`, denizaltının içi ve boyut JSON'ları `tools/scp1861_interior.py` (ikisini de `generate_assets.py` çağırır), sesler `tools/GenerateScp1861Sounds.java`.
+- **Ölüm ekranı dosyası:** Boğulunca açılır. Sonraki bölümlerdeki ölümler için de hasar türünün `message_id`'si `scpkorku.scp1861` (ya da `scpkorku.scp1861.<tür>`) olmalı.
+
 ## Öğrenilen tuzaklar
 - Forge `setupOverlayRenderState` HUD çizmeden önce shader rengini beyaza sıfırlar. HUD öğesini boyamak için Pre olayını iptal et, hazırlığı kendin yap, rengi ondan sonra ayarla ve çizimi çağır (bkz. `ClientEvents`).
 - Efekt tick'i (`applyEffectTick`) içinden başka efekt ekleme; aktif efekt listesi o sırada dolaşılıyor. Yavaşlatmayı attribute modifier ile yap.
 - AreaEffectCloud'un efekt kopyalama davranışına güvenme; bulutu etiketle ve etkisini kendin uygula.
+- Yol bulma, mob boyunu `floor(boy + 1)` blok sayar. Boyu tam 2,0 olan mob 2 blokluk kapıdan geçemez sayılır ve kapıya hiç gitmez; 2'den küçük ver (dalgıç 1,95).
+- `customServerAiStep` ve goal'ler, `isImmobile()` doğruyken hiç çağrılmaz. Sendeleme gibi geri sayımları orada azaltma, mob sonsuza dek donar; `aiStep` içinde yap (bkz. `DiverEntity.serverTick`).
+- `GuiGraphics.fill` saydamlığı (blend) kapatıp bırakır. Ardından yarı saydam doku çizilecekse blend'i yeniden aç, yoksa doku beneklenir (bkz. `SubmarineInside.renderWater`).
+- Forge olay dinleyicileri paket + **kısa** sınıf adı + metot adı + olay ile ayırt edilir. Aynı pakette iki ayrı `X.Events` iç sınıfında aynı adlı metot olursa ikincisi sessizce birincisini çalıştırır. İç olay sınıflarına farklı ad ver (bkz. `SubmarineInside.InsideEvents`).
