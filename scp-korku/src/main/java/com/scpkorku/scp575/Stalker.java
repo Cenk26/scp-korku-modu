@@ -1,6 +1,7 @@
 package com.scpkorku.scp575;
 
 import com.scpkorku.ModRegistry;
+import com.scpkorku.scp1861.DiverEntity;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -492,11 +493,12 @@ public final class Stalker {
 
     /**
      * Yakındaki başka canlıları da yer; ölenlerden kemik kalır, yuva büyür. İskeletlerde sindirecek bir şey yok.
+     * SCP-1861'in dalgıçları ölmez, onlara dokunmaz.
      * Bir canlı seçer, öldürmek {@link #feed} ile birkaç saniye sürer: oyuncu yanında olanı duysun.
      */
     private void huntOtherPrey(ServerLevel level) {
         List<Mob> found = level.getEntitiesOfClass(Mob.class, new AABB(pos, pos).inflate(6.0), m -> m.isAlive()
-                && !m.getType().is(EntityTypeTags.SKELETONS) && !m.isVehicle() && !m.isInvulnerable()
+                && !m.getType().is(EntityTypeTags.SKELETONS) && !(m instanceof DiverEntity) && !m.isVehicle() && !m.isInvulnerable()
                 && Scp575.isDark(level, m.blockPosition())
                 && !Scp575.calciumBetween(level, pos, center(m)));
         if (found.isEmpty()) return;
