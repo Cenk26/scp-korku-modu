@@ -85,5 +85,198 @@
       "scpkorku:scp575/scream2"
     ]
   },
-  "scp575.drone": { "sounds": [{ "name": "scpkorku:scp575/drone", "stream": true }] }
+  "scp575.thrash": {
+    "subtitle": "subtitles.scpkorku.scp575.thrash",
+    "sounds": [
+      {"name": "minecraft:entity.zombie.attack_wooden_door", "type": "event", "pitch": 0.55},
+      {"name": "minecraft:entity.zombie.attack_iron_door", "type": "event", "pitch": 0.5, "volume": 0.8},
+      {"name": "minecraft:entity.warden.attack_impact", "type": "event", "pitch": 0.6}
+    ]
+  },
+  "scp575.contained": {
+    "subtitle": "subtitles.scpkorku.scp575.contained",
+    "sounds": ["scpkorku:scp575/scream1", "scpkorku:scp575/scream2"]
+  },
+  "scp575.drone": { "sounds": [{ "name": "scpkorku:scp575/drone", "stream": true }] },
+  "scp575.awaken": { "sounds": [{ "name": "scpkorku:scp575/awaken", "stream": true }] },
+  "scp1861.horn": {
+    "subtitle": "subtitles.scpkorku.scp1861.horn",
+    "sounds": [
+      "scpkorku:scp1861/horn"
+    ]
+  },
+  "scp1861.churn": {
+    "subtitle": "subtitles.scpkorku.scp1861.churn",
+    "sounds": [
+      "scpkorku:scp1861/churn"
+    ]
+  },
+  "scp1861.groan": {
+    "subtitle": "subtitles.scpkorku.scp1861.groan",
+    "sounds": [
+      "scpkorku:scp1861/groan1",
+      "scpkorku:scp1861/groan2"
+    ]
+  },
+  "scp1861.hatch": {
+    "subtitle": "subtitles.scpkorku.scp1861.hatch",
+    "sounds": [
+      "scpkorku:scp1861/hatch"
+    ]
+  },
+  "scp1861.breath": {
+    "subtitle": "subtitles.scpkorku.scp1861.breath",
+    "sounds": [
+      "scpkorku:scp1861/breath1",
+      "scpkorku:scp1861/breath2",
+      "scpkorku:scp1861/breath3"
+    ]
+  },
+  "scp1861.speak": {
+    "subtitle": "subtitles.scpkorku.scp1861.speak",
+    "sounds": [
+      "scpkorku:scp1861/speak1",
+      "scpkorku:scp1861/speak2",
+      "scpkorku:scp1861/speak3",
+      "scpkorku:scp1861/speak4",
+      "scpkorku:scp1861/speak5"
+    ]
+  },
+  "scp1861.bark": {
+    "subtitle": "subtitles.scpkorku.scp1861.bark",
+    "sounds": [
+      { "name": "minecraft:entity.wolf.ambient", "type": "event", "pitch": 0.6 },
+      { "name": "minecraft:entity.wolf.growl", "type": "event", "pitch": 0.6 },
+      { "name": "minecraft:entity.wolf.ambient", "type": "event", "pitch": 0.7 }
+    ]
+  },
+  "scp1861.cry": {
+    "subtitle": "subtitles.scpkorku.scp1861.cry",
+    "sounds": [
+      "scpkorku:scp1861/cry1",
+      "scpkorku:scp1861/cry2",
+      "scpkorku:scp1861/cry3"
+    ]
+  },
+  "scp1861.step": {
+    "subtitle": "subtitles.scpkorku.scp1861.step",
+    "sounds": [
+      { "name": "minecraft:block.copper.step", "type": "event", "pitch": 0.6 },
+      { "name": "minecraft:block.mud.step", "type": "event", "pitch": 0.7 }
+    ]
+  },
+  "scp1861.clang": {
+    "subtitle": "subtitles.scpkorku.scp1861.clang",
+    "sounds": [
+      "scpkorku:scp1861/clang1",
+      "scpkorku:scp1861/clang2"
+    ]
+  },
+  "scp1861.grab": {
+    "subtitle": "subtitles.scpkorku.scp1861.grab",
+    "sounds": [
+      { "name": "minecraft:item.armor.equip_chain", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:item.armor.equip_leather", "type": "event", "pitch": 0.5 }
+    ]
+  },
+  "scp1861.knock": {
+    "subtitle": "subtitles.scpkorku.scp1861.knock",
+    "sounds": [
+      "scpkorku:scp1861/knock1",
+      "scpkorku:scp1861/knock2"
+    ]
+  },
+  "scp1861.scratch": {
+    "subtitle": "subtitles.scpkorku.scp1861.scratch",
+    "sounds": [
+      "scpkorku:scp1861/scratch"
+    ]
+  },
+  "scp1861.collapse": {
+    "subtitle": "subtitles.scpkorku.scp1861.collapse",
+    "sounds": [
+      { "name": "minecraft:item.armor.equip_netherite", "type": "event", "pitch": 0.5 },
+      { "name": "minecraft:block.mud.break", "type": "event", "pitch": 0.5 }
+    ]
+  },
+  "scp1861.vanish": {
+    "subtitle": "subtitles.scpkorku.scp1861.vanish",
+    "sounds": [
+      { "name": "minecraft:entity.player.splash.high_speed", "type": "event", "pitch": 0.7 },
+      { "name": "minecraft:entity.generic.splash", "type": "event", "pitch": 0.6 }
+    ]
+  },
+  "scp1861.slam": {
+    "subtitle": "subtitles.scpkorku.scp1861.slam",
+    "sounds": [
+      "scpkorku:scp1861/slam"
+    ]
+  },
+  "scp1861.bell": {
+    "subtitle": "subtitles.scpkorku.scp1861.bell",
+    "sounds": [
+      { "name": "scpkorku:scp1861/bell", "attenuation_distance": 48 }
+    ]
+  },
+  "scp1861.spark": {
+    "subtitle": "subtitles.scpkorku.scp1861.spark",
+    "sounds": [
+      "scpkorku:scp1861/spark"
+    ]
+  },
+  "scp1861.inside": {
+    "sounds": [
+      "scpkorku:scp1861/inside"
+    ]
+  },
+  "scp1861.depths": {
+    "sounds": [
+      "scpkorku:scp1861/depths"
+    ]
+  },
+  "scp1861.whisper": {
+    "subtitle": "subtitles.scpkorku.scp1861.whisper",
+    "sounds": [
+      "scpkorku:scp1861/whisper1",
+      "scpkorku:scp1861/whisper2",
+      "scpkorku:scp1861/whisper3"
+    ]
+  },
+  "scp1861.dissolve": {
+    "subtitle": "subtitles.scpkorku.scp1861.dissolve",
+    "sounds": [
+      "scpkorku:scp1861/dissolve"
+    ]
+  },
+  "scp1861.spill": {
+    "subtitle": "subtitles.scpkorku.scp1861.vanish",
+    "sounds": [
+      "scpkorku:scp1861/spill"
+    ]
+  },
+  "scp1861.eye": {
+    "subtitle": "subtitles.scpkorku.scp1861.eye",
+    "sounds": [
+      "scpkorku:scp1861/eye1",
+      "scpkorku:scp1861/eye2"
+    ]
+  },
+  "scp1861.tooth": {
+    "subtitle": "subtitles.scpkorku.scp1861.tooth",
+    "sounds": [
+      "scpkorku:scp1861/tooth1",
+      "scpkorku:scp1861/tooth2",
+      "scpkorku:scp1861/tooth3"
+    ]
+  },
+  "scp1861.ambience": {
+    "sounds": [
+      "scpkorku:scp1861/ambience"
+    ]
+  },
+  "scp1861.music": {
+    "sounds": [
+      { "name": "scpkorku:scp1861/music", "stream": true }
+    ]
+  }
 }

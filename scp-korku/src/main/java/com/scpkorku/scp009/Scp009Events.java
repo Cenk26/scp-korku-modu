@@ -10,16 +10,33 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = ScpKorku.MODID)
 public final class Scp009Events {
     private Scp009Events() {}
+
+    /** Kırmızı buz mağaralarının takibi (bkz. {@link RedIceCaves}). */
+    @SubscribeEvent
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+            RedIceCaves.get(level).tick(level);
+        }
+    }
+
+    /** Günlüğü okuyan, köylülerin nereye gittiğini öğrenir. */
+    @SubscribeEvent
+    public static void onReadDiary(PlayerInteractEvent.RightClickItem event) {
+        if (event.getLevel() instanceof ServerLevel level && RedIceDiary.is(event.getItemStack())) RedIceCase.diary(level.getServer());
+    }
 
     /** Kırmızı buhar bulutunun içindeki canlılar buharı solur. */
     @SubscribeEvent

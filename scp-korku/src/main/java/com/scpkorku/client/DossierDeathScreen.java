@@ -13,6 +13,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
+import com.scpkorku.DeathRecord;
 import com.scpkorku.ScpKorku;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -93,6 +94,8 @@ public class DossierDeathScreen extends DeathScreen {
     private final Component cause;
     private final List<PaperButton> paperButtons = new ArrayList<>();
     private final RandomSource random = RandomSource.create();
+    /** Masadaki dosyalar: ilki ölümün dosyası, ötekiler oyuncuyu daha önce öldürmüş SCP'ler. */
+    private final List<ScpDossier> files;
     private ScpDossier dossier;
     @Nullable
     private RenderTarget board;
@@ -110,8 +113,8 @@ public class DossierDeathScreen extends DeathScreen {
     public DossierDeathScreen(@Nullable Component cause, boolean hardcore) {
         super(cause, hardcore);
         this.cause = cause;
-        this.dossier = ScpDossier.ALL.stream().filter(d -> d.killed(cause)).findFirst()
-                .orElseGet(() -> ScpDossier.ALL.get(random.nextInt(ScpDossier.ALL.size())));
+        this.files = ScpDossier.forDeath(cause, DeathRecord.received());
+        this.dossier = files.get(0);
     }
 
     private static ResourceLocation gui(String name) {
@@ -141,7 +144,7 @@ public class DossierDeathScreen extends DeathScreen {
 
         List<ResourceLocation> smooth = new ArrayList<>(List.of(DESK, FOLDER, TAB, CLIP, SHADOW, LIGHT, COVER, COVER_INSIDE, PAGE_BACK));
         smooth.addAll(List.of(PAGES));
-        for (ScpDossier d : ScpDossier.ALL) {
+        for (ScpDossier d : files) {
             for (int i = 1; i <= d.photos(); i++) smooth.add(d.photo(i));
         }
         drawnState = 0;
@@ -277,8 +280,8 @@ public class DossierDeathScreen extends DeathScreen {
     }
 
     /** Tek dosya varken sekmeye gerek yok. */
-    private static boolean hasTabs() {
-        return ScpDossier.ALL.size() > 1;
+    private boolean hasTabs() {
+        return files.size() > 1;
     }
 
     @Override
@@ -299,8 +302,8 @@ public class DossierDeathScreen extends DeathScreen {
         if (button == 0 && hasTabs()) {
             Vector2f p = apply(toBoard, (float) mouseX, (float) mouseY);
             if (p.y >= TAB_Y && p.y < TAB_Y + TAB_HEIGHT - 8) {
-                for (int i = 0; i < ScpDossier.ALL.size(); i++) {
-                    ScpDossier d = ScpDossier.ALL.get(i);
+                for (int i = 0; i < files.size(); i++) {
+                    ScpDossier d = files.get(i);
                     if (p.x >= tabX(i) && p.x < tabX(i) + TAB_WIDTH && d != dossier) {
                         dossier = d;
                         play(DossierSounds.PAGE, 1.0F, 0.9F);
@@ -320,7 +323,7 @@ public class DossierDeathScreen extends DeathScreen {
         // Dosya yalnızca üstünde bir şey değişince yeniden çizilir (damga inerken, fare düğmenin üstündeyken, sekme değişince)
         int state = 1;
         for (PaperButton b : paperButtons) state = state * 4 + (b.active ? 1 : 0) + (b.hot(mouseX, mouseY) ? 2 : 0);
-        state = state * 31 + ScpDossier.ALL.indexOf(dossier);
+        state = state * 31 + files.indexOf(dossier);
         if (board == null || state != drawnState || (time >= STAMP_START && scene <= STAMP_LAND + 1)) {
             drawBoard(time, mouseX, mouseY);
             drawnState = state;
@@ -598,13 +601,13 @@ public class DossierDeathScreen extends DeathScreen {
     }
 
     private void drawTabs(GuiGraphics g) {
-        for (int i = 0; i < ScpDossier.ALL.size(); i++) {
-            ScpDossier d = ScpDossier.ALL.get(i);
+        for (int i = 0; i < files.size(); i++) {
+            ScpDossier d = files.get(i);
             float c = d == dossier ? 1.0F : 0.55F;
             RenderSystem.setShaderColor(c, c, c, 1.0F);
             paint(g, TAB, tabX(i), TAB_Y, TAB_WIDTH, TAB_HEIGHT);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            Component number = typed(Component.literal(d.number()), TYPEWRITER);
+            Component number = typed(d.tab(), TYPEWRITER);
             text(g, number.getVisualOrderText(), tabX(i) + (TAB_WIDTH - font.width(number) * TEXT) / 2, TAB_Y + 14, TEXT, INK);
         }
     }
@@ -642,17 +645,21 @@ public class DossierDeathScreen extends DeathScreen {
         pose.popPose();
     }
 
-    /** Sağ sayfa: SCP'nin bilgileri. */
+    /** Sağ sayfa: SCP'nin bilgileri ya da doğal ölümün raporu. */
     private void drawRightPage(GuiGraphics g) {
-        Component number = typed(Component.literal(dossier.number()), TYPEWRITER_TITLE);
-        text(g, number.getVisualOrderText(), RIGHT_X, -386, TEXT * 2.0F, INK);
-        if (dossier.killed(cause)) {
+        Component number = typed(dossier.title(), TYPEWRITER_TITLE);
+        float titleScale = Math.min(TEXT * 2.0F, 395.0F / font.width(number)); // uzun başlık damgaya değmesin
+        text(g, number.getVisualOrderText(), RIGHT_X, -343 - 8 * titleScale, titleScale, INK);
+        if (dossier == files.get(0)) {
             drawStamp(g, Component.translatable("dossier.scpkorku.responsible"), 575, -355, 5.0F, 2.3F, 4, 1.0F, 1.0F);
         }
         text(g, typed(dossier.text("name"), TYPEWRITER).getVisualOrderText(), RIGHT_X, -322, TEXT, INK);
         g.fill(RIGHT_X, -288, RIGHT_X + PAGE_WIDTH, -285, INK);
 
-        List<Component> lines = List.of(
+        List<Component> lines = dossier.isNatural() ? List.of(
+                field("findings", dossier.text("findings")),
+                field("anomaly", Component.translatable("dossier.scpkorku.natural.anomaly")),
+                field("conclusion", Component.translatable("dossier.scpkorku.natural.conclusion"))) : List.of(
                 field("class", dossier.text("class")),
                 field("description", dossier.text("description")),
                 field("containment", dossier.text("containment")),

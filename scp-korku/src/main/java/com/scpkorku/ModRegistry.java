@@ -5,16 +5,27 @@ import com.scpkorku.scp009.FilledSampleContainerItem;
 import com.scpkorku.scp009.FrozenStatueEntity;
 import com.scpkorku.scp009.HazmatMaterial;
 import com.scpkorku.scp009.RedIceBlock;
-import com.scpkorku.scp009.RedIceFeature;
+import com.scpkorku.scp009.RedIceCavePiece;
+import com.scpkorku.scp009.RedIceCaveStructure;
+import com.scpkorku.scp009.RedIceDiary;
 import com.scpkorku.scp009.RedIceIcicleBlock;
 import com.scpkorku.scp009.RedIceInfectionEffect;
 import com.scpkorku.scp009.SampleContainerItem;
 import com.scpkorku.scp009.TooltipArmorItem;
+import com.scpkorku.scp1861.BodyEntity;
+import com.scpkorku.scp1861.DiverEntity;
+import com.scpkorku.scp1861.DivingSuitItem;
+import com.scpkorku.scp1861.InteriorBlock;
+import com.scpkorku.scp1861.RemainsEntity;
+import com.scpkorku.scp1861.SubmarineEntity;
 import com.scpkorku.scp575.BoneRemainsBlock;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -32,12 +43,17 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -48,10 +64,14 @@ public final class ModRegistry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ID);
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ID);
+    public static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
+    public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ID);
+    public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
 
     // ---- SCP-009 ----
     public static final RegistryObject<Block> RED_ICE = BLOCKS.register("red_ice", RedIceBlock::new);
@@ -80,8 +100,13 @@ public final class ModRegistry {
 
     public static final RegistryObject<MobEffect> RED_ICE_INFECTION = EFFECTS.register("red_ice_infection", RedIceInfectionEffect::new);
 
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> RED_ICE_PATCH = FEATURES.register("red_ice_patch",
-            () -> new RedIceFeature(NoneFeatureConfiguration.CODEC));
+    /** SCP-009'un bulunduğu yer: karlı biyomların altındaki kırmızı buz mağarası. */
+    public static final RegistryObject<StructureType<RedIceCaveStructure>> RED_ICE_CAVE = STRUCTURES.register("red_ice_cave",
+            () -> () -> RedIceCaveStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> RED_ICE_CAVE_PIECE = STRUCTURE_PIECES.register("red_ice_cave",
+            () -> (StructurePieceType.ContextlessType) RedIceCavePiece::new);
+    /** Mağaranın yakınındaki köy ve igloların sandıklarına günlük koyar. */
+    public static final RegistryObject<Codec<RedIceDiary>> RED_ICE_DIARY = LOOT_MODIFIERS.register("red_ice_diary", () -> RedIceDiary.CODEC);
 
     public static final ResourceKey<DamageType> RED_ICE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "red_ice"));
@@ -94,6 +119,12 @@ public final class ModRegistry {
     public static final RegistryObject<Block> BONE_REMAINS = BLOCKS.register("bone_remains", BoneRemainsBlock::new);
     public static final RegistryObject<Item> BONE_REMAINS_ITEM = ITEMS.register("bone_remains",
             () -> tooltipBlockItem(BONE_REMAINS.get(), Rarity.COMMON, "tooltip.scpkorku.bone_remains", ChatFormatting.GRAY));
+    /** Kalsiyum sıvası: kemik tozuyla yapılan ucuz kalsiyum bloğu. SCP-575 içinden geçemez (scp575_calcium etiketi). */
+    public static final RegistryObject<Block> CALCIUM_PLASTER = BLOCKS.register("calcium_plaster",
+            () -> new Block(Block.Properties.of().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
+                    .requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE)));
+    public static final RegistryObject<Item> CALCIUM_PLASTER_ITEM = ITEMS.register("calcium_plaster",
+            () -> tooltipBlockItem(CALCIUM_PLASTER.get(), Rarity.COMMON, "tooltip.scpkorku.calcium_plaster", ChatFormatting.GRAY));
 
     public static final RegistryObject<MobEffect> PREDATORY_DARKNESS = EFFECTS.register("predatory_darkness", PredatoryDarknessEffect::new);
 
@@ -111,11 +142,94 @@ public final class ModRegistry {
     public static final RegistryObject<SoundEvent> SCP575_HEARTBEAT = sound("scp575.heartbeat");
     /** Açık lisanslı (CC0) sesler; kaynakları PHOTO_CREDITS.md'de. */
     public static final RegistryObject<SoundEvent> SCP575_SCREAM = sound("scp575.scream");
+    /** Kalsiyum kapanında yakalanıp yok olurken. */
+    public static final RegistryObject<SoundEvent> SCP575_CONTAINED = sound("scp575.contained");
+    public static final RegistryObject<SoundEvent> SCP575_THRASH = sound("scp575.thrash");
     public static final RegistryObject<SoundEvent> SCP575_DRONE = sound("scp575.drone");
 
     /** /gamerule scp575Hunt false  ->  SCP-575 kimsenin peşine düşmez. */
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP575_HUNT =
             GameRules.register("scp575Hunt", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
+
+    // ---- SCP-1861 ----
+    /** Kaydedilmezler: kanlı yağmur ikisini de yeniden oluşturur (bkz. BloodRain). */
+    public static final RegistryObject<EntityType<SubmarineEntity>> SUBMARINE = ENTITIES.register("submarine",
+            () -> EntityType.Builder.<SubmarineEntity>of(SubmarineEntity::new, MobCategory.MISC)
+                    .sized(4.0F, 4.0F).clientTrackingRange(12).updateInterval(20).fireImmune().noSave().noSummon().build(ID + ":submarine"));
+    public static final RegistryObject<EntityType<DiverEntity>> DIVER = ENTITIES.register("diver",
+            () -> EntityType.Builder.<DiverEntity>of(DiverEntity::new, MobCategory.MISC)
+                    .sized(0.7F, 1.95F).clientTrackingRange(8).fireImmune().noSave().build(ID + ":diver"));
+
+    /** Su dünyasındaki gözsüz bedenler. */
+    public static final RegistryObject<EntityType<BodyEntity>> BODY = ENTITIES.register("drowned_body",
+            () -> EntityType.Builder.<BodyEntity>of(BodyEntity::new, MobCategory.MISC)
+                    .sized(0.7F, 1.95F).clientTrackingRange(6).updateInterval(3).fireImmune().noSave().noSummon().build(ID + ":drowned_body"));
+
+    /** Giysiden dökülen gözler, dişler ve boş giysi. */
+    public static final RegistryObject<EntityType<RemainsEntity>> REMAINS = ENTITIES.register("diver_remains",
+            () -> EntityType.Builder.<RemainsEntity>of(RemainsEntity::new, MobCategory.MISC)
+                    .sized(0.16F, 0.16F).clientTrackingRange(5).updateInterval(20).fireImmune().noSummon().build(ID + ":diver_remains"));
+
+    public static final RegistryObject<SimpleParticleType> BLOOD_SPLASH = PARTICLES.register("blood_splash", () -> new SimpleParticleType(false));
+
+    /** Denizaltının içi. Eşyaları yok: elde edilmez, kırılmaz. */
+    public static final RegistryObject<Block> SUB_WALL = BLOCKS.register("sub_wall", ModRegistry::submarinePlate);
+    public static final RegistryObject<Block> SUB_BULKHEAD = BLOCKS.register("sub_bulkhead", ModRegistry::submarinePlate);
+    public static final RegistryObject<Block> SUB_FLOOR = BLOCKS.register("sub_floor", ModRegistry::submarinePlate);
+    public static final RegistryObject<Block> SUB_PORTHOLE = BLOCKS.register("sub_porthole", ModRegistry::submarinePlate);
+    public static final RegistryObject<Block> SUB_GAUGES = BLOCKS.register("sub_gauges", ModRegistry::submarinePlate);
+    public static final RegistryObject<Block> SUB_FLOOD = BLOCKS.register("sub_flood", InteriorBlock.Flood::new);
+    public static final RegistryObject<Block> SUB_LAMP = BLOCKS.register("sub_lamp", InteriorBlock.Lamp::new);
+    public static final RegistryObject<Block> SUB_PIPES = BLOCKS.register("sub_pipes", () -> new InteriorBlock.Fitting(7, 5, 16));
+    public static final RegistryObject<Block> SUB_LADDER = BLOCKS.register("sub_ladder", () -> new InteriorBlock.Fitting(3, 0, 16));
+    public static final RegistryObject<Block> SUB_HATCH = BLOCKS.register("sub_hatch", () -> new InteriorBlock.Fitting(5, 0, 16));
+    public static final RegistryObject<Block> SUB_BUNK = BLOCKS.register("sub_bunk", () -> new InteriorBlock.Fitting(16, 0, 7));
+
+    public static final RegistryObject<Item> DIVING_SUIT = ITEMS.register("diving_suit", DivingSuitItem::new);
+
+    public static final ResourceKey<DamageType> SCP1861_DROWN_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp1861_drown"));
+    /** Giysisini çıkaran sıvıya dönüşür; çanı kaçıranın camı çatlar. */
+    public static final ResourceKey<DamageType> SCP1861_DISSOLVE_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp1861_dissolve"));
+    public static final ResourceKey<DamageType> SCP1861_LOST_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp1861_lost"));
+    /** Dalgıç olarak dönen, kanlı yağmur dinince suya karışır. */
+    public static final ResourceKey<DamageType> SCP1861_DRIED_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp1861_dried"));
+
+    public static final RegistryObject<SoundEvent> SCP1861_HORN = sound("scp1861.horn");
+    public static final RegistryObject<SoundEvent> SCP1861_CHURN = sound("scp1861.churn");
+    public static final RegistryObject<SoundEvent> SCP1861_GROAN = sound("scp1861.groan");
+    public static final RegistryObject<SoundEvent> SCP1861_HATCH = sound("scp1861.hatch");
+    public static final RegistryObject<SoundEvent> SCP1861_BREATH = sound("scp1861.breath");
+    public static final RegistryObject<SoundEvent> SCP1861_SPEAK = sound("scp1861.speak");
+    public static final RegistryObject<SoundEvent> SCP1861_BARK = sound("scp1861.bark");
+    public static final RegistryObject<SoundEvent> SCP1861_CRY = sound("scp1861.cry");
+    public static final RegistryObject<SoundEvent> SCP1861_STEP = sound("scp1861.step");
+    public static final RegistryObject<SoundEvent> SCP1861_CLANG = sound("scp1861.clang");
+    public static final RegistryObject<SoundEvent> SCP1861_GRAB = sound("scp1861.grab");
+    public static final RegistryObject<SoundEvent> SCP1861_KNOCK = sound("scp1861.knock");
+    public static final RegistryObject<SoundEvent> SCP1861_SCRATCH = sound("scp1861.scratch");
+    public static final RegistryObject<SoundEvent> SCP1861_COLLAPSE = sound("scp1861.collapse");
+    public static final RegistryObject<SoundEvent> SCP1861_VANISH = sound("scp1861.vanish");
+    public static final RegistryObject<SoundEvent> SCP1861_SLAM = sound("scp1861.slam");
+    public static final RegistryObject<SoundEvent> SCP1861_BELL = sound("scp1861.bell");
+    public static final RegistryObject<SoundEvent> SCP1861_SPARK = sound("scp1861.spark");
+    public static final RegistryObject<SoundEvent> SCP1861_INSIDE = sound("scp1861.inside");
+    public static final RegistryObject<SoundEvent> SCP1861_DEPTHS = sound("scp1861.depths");
+    public static final RegistryObject<SoundEvent> SCP1861_WHISPER = sound("scp1861.whisper");
+    public static final RegistryObject<SoundEvent> SCP1861_DISSOLVE = sound("scp1861.dissolve");
+    public static final RegistryObject<SoundEvent> SCP1861_SPILL = sound("scp1861.spill");
+    public static final RegistryObject<SoundEvent> SCP1861_EYE = sound("scp1861.eye");
+    public static final RegistryObject<SoundEvent> SCP1861_TOOTH = sound("scp1861.tooth");
+    public static final RegistryObject<SoundEvent> SCP1861_AMBIENCE = sound("scp1861.ambience");
+    /** Denizaltının içinden gelen eski gramofon valsi (kullanıcının seçimi). */
+    public static final RegistryObject<SoundEvent> SCP1861_MUSIC = sound("scp1861.music");
+
+    /** /gamerule scp1861Rain false  ->  kanlı yağmur kendiliğinden başlamaz. */
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP1861_RAIN =
+            GameRules.register("scp1861Rain", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.scpkorku"))
@@ -129,10 +243,17 @@ public final class ModRegistry {
                 out.accept(GAS_MASK.get());
                 out.accept(HAZMAT_BOOTS.get());
                 out.accept(BONE_REMAINS_ITEM.get());
+                out.accept(CALCIUM_PLASTER_ITEM.get());
+                out.accept(DIVING_SUIT.get());
             })
             .build());
 
     private ModRegistry() {}
+
+    /** Denizaltının sac duvarı: kırılmaz, düşürmez. */
+    private static Block submarinePlate() {
+        return new Block(BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.NETHERITE_BLOCK));
+    }
 
     private static RegistryObject<SoundEvent> sound(String name) {
         return SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(ID, name)));
@@ -152,8 +273,11 @@ public final class ModRegistry {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
-        FEATURES.register(modBus);
+        STRUCTURES.register(modBus);
+        STRUCTURE_PIECES.register(modBus);
+        LOOT_MODIFIERS.register(modBus);
         TABS.register(modBus);
         SOUNDS.register(modBus);
+        PARTICLES.register(modBus);
     }
 }

@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "scpkorku:block/bone_remains"
-    }
+    "": [
+      {
+        "model": "scpkorku:block/bone_remains"
+      },
+      {
+        "model": "scpkorku:block/bone_remains",
+        "y": 90
+      },
+      {
+        "model": "scpkorku:block/bone_remains",
+        "y": 180
+      },
+      {
+        "model": "scpkorku:block/bone_remains",
+        "y": 270
+      }
+    ]
   }
 }

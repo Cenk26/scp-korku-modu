@@ -4,11 +4,17 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.scpkorku.ModRegistry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
+import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import com.scpkorku.ScpKorku;
 import com.scpkorku.scp009.Scp009;
+import com.scpkorku.scp1861.Depths;
+import com.scpkorku.scp1861.SubmarineInterior;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -44,6 +50,35 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(ModRegistry.FROZEN_STATUE.get(), FrozenStatueRenderer::new);
+            event.registerEntityRenderer(ModRegistry.DIVER.get(), DiverRenderer::new);
+            event.registerEntityRenderer(ModRegistry.SUBMARINE.get(), SubmarineRenderer::new);
+            event.registerEntityRenderer(ModRegistry.BODY.get(), BodyRenderer::new);
+            event.registerEntityRenderer(ModRegistry.REMAINS.get(), RemainsRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+            event.registerLayerDefinition(DiverModel.LAYER, DiverModel::createLayer);
+            event.registerLayerDefinition(RemainsRenderer.TOOTH, RemainsRenderer::createTooth);
+        }
+
+        @SubscribeEvent
+        public static void registerParticles(RegisterParticleProvidersEvent event) {
+            event.registerSpriteSet(ModRegistry.BLOOD_SPLASH.get(), BloodSplashParticle.Provider::new);
+        }
+
+        /** Kanlı yağmur üst dünyanın yağmurunu, ışığını ve sisini değiştirir. */
+        @SubscribeEvent
+        public static void registerSky(RegisterDimensionSpecialEffectsEvent event) {
+            event.register(BuiltinDimensionTypes.OVERWORLD_EFFECTS, new BloodRainSky());
+            event.register(SubmarineInterior.DIMENSION.location(), new SubmarineInside());
+            event.register(Depths.DIMENSION.location(), new DepthsView());
+        }
+
+        @SubscribeEvent
+        public static void registerOverlays(RegisterGuiOverlaysEvent event) {
+            event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "diving_helmet", SubmarineInside::renderHelmet);
+            event.registerAboveAll("submarine_fade", SubmarineInside::renderFade);
         }
     }
 

@@ -47,7 +47,8 @@ public final class Scp575Events {
             return;
         }
         Watch w = WATCHES.computeIfAbsent(player.getUUID(), id -> new Watch());
-        if (player.tickCount % 10 == 0) w.haunt = Scp575.inHaunt(level, player.blockPosition());
+        // Karanlığın kalsiyum tuzağında hapsedildiği yapı artık yuva sayılmaz: orada ne fark eder ne kemik biriktirir.
+        if (player.tickCount % 10 == 0) w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
         if (w.stalker == null) {
             // Fark etmesi için bir yapının zifiri karanlık köşesi gerekir.
             boolean noticed = w.haunt && Scp575.inDarkness(player);
@@ -57,8 +58,9 @@ public final class Scp575Events {
                 w.notice = 0;
             }
         } else if (Scp575.inDaylight(player) || !w.stalker.tick(level, Scp575.inShadow(player))) {
-            // Bir kez peşine düştü mü yapının dışına da izler; yalnız gün ışığı dağıtır.
+            // Bir kez peşine düştü mü yapının dışına da izler; yalnız gün ışığı dağıtır ya da kalsiyum tuzağı yok eder.
             w.stalker = null;
+            w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
             player.removeEffect(ModRegistry.PREDATORY_DARKNESS.get());
         }
 

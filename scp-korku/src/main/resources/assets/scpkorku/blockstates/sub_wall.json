@@ -1,0 +1,17 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "scpkorku:block/sub_wall",
+        "weight": 3
+      },
+      {
+        "model": "scpkorku:block/sub_wall_2",
+        "weight": 2
+      },
+      {
+        "model": "scpkorku:block/sub_wall_3"
+      }
+    ]
+  }
+}
