@@ -5,7 +5,9 @@ import com.scpkorku.scp009.FilledSampleContainerItem;
 import com.scpkorku.scp009.FrozenStatueEntity;
 import com.scpkorku.scp009.HazmatMaterial;
 import com.scpkorku.scp009.RedIceBlock;
-import com.scpkorku.scp009.RedIceFeature;
+import com.scpkorku.scp009.RedIceCavePiece;
+import com.scpkorku.scp009.RedIceCaveStructure;
+import com.scpkorku.scp009.RedIceDiary;
 import com.scpkorku.scp009.RedIceIcicleBlock;
 import com.scpkorku.scp009.RedIceInfectionEffect;
 import com.scpkorku.scp009.SampleContainerItem;
@@ -18,6 +20,7 @@ import com.scpkorku.scp1861.RemainsEntity;
 import com.scpkorku.scp1861.SubmarineEntity;
 import com.scpkorku.scp575.BoneRemainsBlock;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.ChatFormatting;
@@ -43,13 +46,14 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.structure.StructureType;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.common.loot.IGlobalLootModifier;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -60,7 +64,10 @@ public final class ModRegistry {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ID);
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, ID);
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ID);
+    public static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
+    public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, ID);
+    public static final DeferredRegister<Codec<? extends IGlobalLootModifier>> LOOT_MODIFIERS =
+            DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
@@ -93,8 +100,13 @@ public final class ModRegistry {
 
     public static final RegistryObject<MobEffect> RED_ICE_INFECTION = EFFECTS.register("red_ice_infection", RedIceInfectionEffect::new);
 
-    public static final RegistryObject<Feature<NoneFeatureConfiguration>> RED_ICE_PATCH = FEATURES.register("red_ice_patch",
-            () -> new RedIceFeature(NoneFeatureConfiguration.CODEC));
+    /** SCP-009'un bulunduğu yer: karlı biyomların altındaki kırmızı buz mağarası. */
+    public static final RegistryObject<StructureType<RedIceCaveStructure>> RED_ICE_CAVE = STRUCTURES.register("red_ice_cave",
+            () -> () -> RedIceCaveStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> RED_ICE_CAVE_PIECE = STRUCTURE_PIECES.register("red_ice_cave",
+            () -> (StructurePieceType.ContextlessType) RedIceCavePiece::new);
+    /** Mağaranın yakınındaki köy ve igloların sandıklarına günlük koyar. */
+    public static final RegistryObject<Codec<RedIceDiary>> RED_ICE_DIARY = LOOT_MODIFIERS.register("red_ice_diary", () -> RedIceDiary.CODEC);
 
     public static final ResourceKey<DamageType> RED_ICE_DAMAGE =
             ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "red_ice"));
@@ -261,7 +273,9 @@ public final class ModRegistry {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
-        FEATURES.register(modBus);
+        STRUCTURES.register(modBus);
+        STRUCTURE_PIECES.register(modBus);
+        LOOT_MODIFIERS.register(modBus);
         TABS.register(modBus);
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);

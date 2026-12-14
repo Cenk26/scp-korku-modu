@@ -521,18 +521,7 @@ def main():
                 "R": {"item": "minecraft:redstone"}},
         "result": {"item": "scpkorku:cooler"}})
 
-    # dünya oluşumu: yalnızca buzul/kar biyomlarında, mağara girişlerinde (konumu RedIceFeature bulur)
-    write_json(os.path.join(d, "worldgen", "configured_feature", "red_ice_patch.json"),
-               {"type": "scpkorku:red_ice_patch", "config": {}})
-    write_json(os.path.join(d, "worldgen", "placed_feature", "red_ice_patch.json"), {
-        "feature": "scpkorku:red_ice_patch",
-        "placement": [{"type": "minecraft:rarity_filter", "chance": 6}]})
-    write_json(os.path.join(d, "forge", "biome_modifier", "add_red_ice_patch.json"), {
-        "type": "forge:add_features",
-        "biomes": ["minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_taiga",
-                   "minecraft:snowy_slopes", "minecraft:grove", "minecraft:frozen_peaks",
-                   "minecraft:jagged_peaks", "minecraft:frozen_river", "minecraft:snowy_beach"],
-        "features": "scpkorku:red_ice_patch", "step": "top_layer_modification"})
+    red_ice_cave(d)
     scp575(d)
     scp1861(tex)
     print("ok")
@@ -552,6 +541,25 @@ def scp1861(tex):
     write_json(os.path.join(ASSETS, "particles", "blood_splash.json"),
                {"textures": ["scpkorku:blood_splash_%d" % i for i in range(4)]})
     scp1861_interior.generate(ASSETS, DATA, write_png, write_json, from_grid)
+
+
+def red_ice_cave(d):
+    """SCP-009'un doğal oluşumu: karlı biyomların altında kırmızı buz mağarası; yakındaki köy ve iglolarda günlük."""
+    write_json(os.path.join(d, "tags", "worldgen", "biome", "has_structure", "red_ice_cave.json"), {"replace": False, "values": [
+        "minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_taiga", "minecraft:snowy_slopes",
+        "minecraft:grove", "minecraft:frozen_peaks", "minecraft:jagged_peaks"]})
+    # En son adımda konur: sonradan gelen maden, lav ya da su kaynağı buzu bozmasın
+    write_json(os.path.join(d, "worldgen", "structure", "red_ice_cave.json"), {
+        "type": "scpkorku:red_ice_cave", "biomes": "#scpkorku:has_structure/red_ice_cave",
+        "spawn_overrides": {}, "step": "top_layer_modification", "terrain_adaptation": "none"})
+    # spacing: bu kadar chunk'lık her karede bir aday yer. Köylerin içine açılmaz.
+    write_json(os.path.join(d, "worldgen", "structure_set", "red_ice_caves.json"), {
+        "structures": [{"structure": "scpkorku:red_ice_cave", "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": 28, "separation": 12, "salt": 90090009,
+                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 6}}})
+    write_json(os.path.join(d, "loot_modifiers", "red_ice_diary.json"), {"type": "scpkorku:red_ice_diary", "conditions": []})
+    write_json(os.path.join(DATA, "forge", "loot_modifiers", "global_loot_modifiers.json"),
+               {"replace": False, "entries": ["scpkorku:red_ice_diary"]})
 
 
 def scp575(d):

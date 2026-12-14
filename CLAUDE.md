@@ -7,7 +7,7 @@ Kullanıcıyla **Türkçe** konuş.
 - **Kodu sıfırdan yazma.** Değişiklik istenince mevcut kodu düzenle.
 - SCP'yi **kullanıcının tarifine göre** yap. Tarif eksikse kanona yakın bir öneri sun, ama karar kullanıcının.
 - **Tedavi yok:** "Kapana her türlü ölüm var." Serum, ilaç ya da iyileşme ekleme.
-- Önlem ve eşyalar **çok abartılmasın**. SCP-009'da tek gerçek önlem Soğutucu.
+- Önlem ve eşyalar **çok abartılmasın**. SCP-009'da tek gerçek önlem Soğutucu; kavanoz yetmez.
 - Korku atmosferi önemli: mesajlar, sesler, parçacıklar, ölüm sahnesi (ör. donmuş heykel).
 - Kullanıcı test oyununda (runClient) dener, sonra küçük düzeltmeler ister.
 
@@ -46,7 +46,7 @@ Kullanıcıyla **Türkçe** konuş.
 - **Yeni SCP eklenince:** `ScpDossier.ALL` listesine satır (fotoğraf sayısı 1-3), iki dil dosyasına `dossier.scpkorku.<id>.*` metinleri (kısa tut), `tools/prepare_photo.ps1 -Source ... -Id <id>` ile fotoğraf (ekler için `<id>_2`, `<id>_3`).
 - Fotoğrafın lisansı CC BY-SA 3.0 ile uyumlu olmalı (SCP wiki sayfasının altındaki License Box'a bak). Kaynağını `PHOTO_CREDITS.md` ve `mods.toml` credits'e yaz.
 
-## SCP-009 (Kırmızı Buz), bitti
+## SCP-009 (Kırmızı Buz)
 - **Kırmızı Buz bloğu:**
   - Soğukta sabittir. Sıcakta buharlaşır: ateş, lav ya da kamp ateşi yanında hemen, ılık biyomda yavaş yavaş. Buharlaşınca zehirli kırmızı buhar bırakır.
   - Suya değince suyu kırmızı buza çevirir.
@@ -61,8 +61,19 @@ Kullanıcıyla **Türkçe** konuş.
   - Sonunda ölüm.
   - Ekrandaki buzlanma ve donmuş kalpler kırmızıdır (normal toz karda mavi kalır).
 - **Ölüm:** Ölen oyuncunun yerinde `FrozenStatueEntity` kalır. Oyuncunun kendi skini kırmızıya boyanmış ve üstü buz kabuklu; kaçmaya çalışır pozda, bir kolu ileri uzanmış. Dokunan enfekte olur, vurulunca parçalanıp buhar bırakır. Diğer canlıların yerinde blok kalır.
-- **Doğal oluşum:** Yalnızca kar ve buzul biyomlarında, mağara girişlerinde (`RedIceFeature`). Komutla denemek için: `/place feature scpkorku:red_ice_patch`.
-- **Diğer eşyalar:** Gaz maskesi, koruyucu çizme, numune kabı (bloğu güvenle taşımak için).
+- **Doğal oluşum (kullanıcının isteği: "kocaman bir kırmızı buz mağarası"):** Karlı biyomların altında `scpkorku:red_ice_cave` yapısı. Eski mağara ağzı öbekleri kalktı.
+  - Yerini ve şeklini `RedIceCaveStructure`, bloklarını `RedIceCavePiece` belirler: üç boşluktan bir salon, üç yan oda, yüzeye çıkan tünel (suya çıkmaz). Sıklığı `structure_set/red_ice_caves.json`.
+  - Chunk'lar ayrı üretilir: parçadaki rastgelelik yalnız konumdan ve tohumdan gelmeli. Yapı son adımda (`top_layer_modification`) konur; kırmızı buzun arkasındaki normal buz kabuğu suyu ve lavı uzak tutar.
+  - İçinde ölü köylü ve hayvan heykelleri (`FrozenStatueEntity.Kind`). Köylüler çıkışa dönük, kaçarken donmuş. Zemindeki normal buz adalarına basmak güvenli.
+  - Denemek için: `/locate structure scpkorku:red_ice_cave` ya da `/place structure scpkorku:red_ice_cave`.
+- **Günlük (`RedIceDiary`, metni kullanıcının):** Mağaraya 700 bloktan yakın köy ve igloların sandıklarında çıkar (her köyde ilk açılan sandıkta kesin, ötekilerde %20). Son sayfası mağaranın yönünü ve uzaklığını söyler (Claude'un eklemesi). Denemek için: `/loot give @s loot minecraft:chests/igloo_chest`.
+- **Kavanoz yetmez (kullanıcının kararı, `FilledSampleContainerItem`):** Dolu kap 3 dakika dayanır; çöl gibi sıcak biyomda iki kat hızlı, ateş ve lav yanında 5 saniyede çatlar, soğutucu yanında süresi durur. Çatlayınca taşıyanı enfekte eder (maske ve çizme korumaz), buhar bırakır. Sandıkta da süre işler; yere koyup yeniden almak süreyi tazelemez.
+- **Muhafaza (`RedIceCaves`, `CoolerRoom`):** Mağaranın altı odası altı "damar"dır. Kap bir buza değince o odanın bütün buzunu çeker (Claude'un çözümü: binlerce blok tek tek taşınmasın), geride normal buz ve zararsız heykeller kalır.
+  - Buz, 3 dakika içinde soğutuculu odaya konmalı: her yanı kapalı (kapı ve cam duvar sayılır), en çok 600 blok, aynı odada ve 5 blok yakında Soğutucu. Oda sonradan tamamlansa da sayılır.
+  - Kap kırılır, buz yok olur ya da kap kaybolursa damar mağarada yeniden büyür.
+  - Altısı aynı anda odadaysa mağara muhafaza altındadır. Oda 60 saniye bozuk kalırsa firar.
+- **Vaka panosu dalı (`RedIceCase`):** Kanıtlar günlük (okununca), heykeller (yaklaşınca) ve cam (kap çatlayınca ya da ilk buz odaya konunca); muhafaza ve firar da buradan bildirilir. Metinleri `case.scpkorku.scp009.*`.
+- **Diğer eşyalar:** Gaz maskesi, koruyucu çizme, numune kabı (bloğu 3 dakikalığına taşımak için).
 - **Oyun kuralı:** `/gamerule scp009Spread false` yayılmayı kapatır.
 
 ## SCP-575 (Yırtıcı Karanlık)

@@ -31,6 +31,9 @@ public final class Scp009 {
     /** Soğutucunun SCP-009'u sabit tuttuğu yarıçap (blok). */
     public static final int COOLER_RADIUS = 5;
 
+    /** Dolu kabın dayandığı süre: 3 dakika. Sonunda kap çatlar ve taşıyanı enfekte eder. */
+    public static final int JAR_TICKS = 3 * 60 * 20;
+
     /** Buhar bulutlarını işaretleyen etiket (kayıtta korunur). */
     public static final String VAPOR_TAG = "scpkorku_red_ice_vapor";
 
