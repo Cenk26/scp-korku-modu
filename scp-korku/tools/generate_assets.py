@@ -610,18 +610,7 @@ def main():
                 "R": {"item": "minecraft:redstone"}},
         "result": {"item": "scpkorku:cooler"}})
 
-    # dünya oluşumu: yalnızca buzul/kar biyomlarında, mağara girişlerinde (konumu RedIceFeature bulur)
-    write_json(os.path.join(d, "worldgen", "configured_feature", "red_ice_patch.json"),
-               {"type": "scpkorku:red_ice_patch", "config": {}})
-    write_json(os.path.join(d, "worldgen", "placed_feature", "red_ice_patch.json"), {
-        "feature": "scpkorku:red_ice_patch",
-        "placement": [{"type": "minecraft:rarity_filter", "chance": 6}]})
-    write_json(os.path.join(d, "forge", "biome_modifier", "add_red_ice_patch.json"), {
-        "type": "forge:add_features",
-        "biomes": ["minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_taiga",
-                   "minecraft:snowy_slopes", "minecraft:grove", "minecraft:frozen_peaks",
-                   "minecraft:jagged_peaks", "minecraft:frozen_river", "minecraft:snowy_beach"],
-        "features": "scpkorku:red_ice_patch", "step": "top_layer_modification"})
+    red_ice_cave(d)
     scp575(d)
     casefile(tex, d)
     scp1861(tex)
@@ -744,6 +733,25 @@ def scp1861(tex):
     scp1861_interior.generate(ASSETS, DATA, write_png, write_json, from_grid)
 
 
+def red_ice_cave(d):
+    """SCP-009'un doğal oluşumu: karlı biyomların altında kırmızı buz mağarası; yakındaki köy ve iglolarda günlük."""
+    write_json(os.path.join(d, "tags", "worldgen", "biome", "has_structure", "red_ice_cave.json"), {"replace": False, "values": [
+        "minecraft:snowy_plains", "minecraft:ice_spikes", "minecraft:snowy_taiga", "minecraft:snowy_slopes",
+        "minecraft:grove", "minecraft:frozen_peaks", "minecraft:jagged_peaks"]})
+    # En son adımda konur: sonradan gelen maden, lav ya da su kaynağı buzu bozmasın
+    write_json(os.path.join(d, "worldgen", "structure", "red_ice_cave.json"), {
+        "type": "scpkorku:red_ice_cave", "biomes": "#scpkorku:has_structure/red_ice_cave",
+        "spawn_overrides": {}, "step": "top_layer_modification", "terrain_adaptation": "none"})
+    # spacing: bu kadar chunk'lık her karede bir aday yer. Köylerin içine açılmaz.
+    write_json(os.path.join(d, "worldgen", "structure_set", "red_ice_caves.json"), {
+        "structures": [{"structure": "scpkorku:red_ice_cave", "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": 28, "separation": 12, "salt": 90090009,
+                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 6}}})
+    write_json(os.path.join(d, "loot_modifiers", "red_ice_diary.json"), {"type": "scpkorku:red_ice_diary", "conditions": []})
+    write_json(os.path.join(DATA, "forge", "loot_modifiers", "global_loot_modifiers.json"),
+               {"replace": False, "entries": ["scpkorku:red_ice_diary"]})
+
+
 def scp575(d):
     """SCP-575 (Yırtıcı Karanlık): kemik kalıntısı ve kalsiyum sıvası blokları, yapı ve ışık etiketleri."""
     # rastgele döndürülür: yan yana birikince aynı kemik deseni tekrar etmesin
@@ -789,14 +797,19 @@ def scp575(d):
     # Kalsiyum: karanlık içinden geçemez, kapanın duvarı olur
     write_json(os.path.join(d, "tags", "blocks", "scp575_calcium.json"), {"replace": False, "values": [
         "minecraft:bone_block", "minecraft:calcite", "scpkorku:calcium_plaster"]})
-    # Kenardan söndürdüğü ışıklar: zayıflar hep söner, güçlüler her denemede %25
+    # Kararmış ışık: asıl blok BlockEntityRenderer ile karanlık çizilir; model yalnız kırılma parçacığı için
+    write_json(os.path.join(ASSETS, "blockstates", "darkened_light.json"), {"variants": {"": {"model": "scpkorku:block/darkened_light"}}})
+    write_json(os.path.join(ASSETS, "models", "block", "darkened_light.json"), {"textures": {"particle": "minecraft:block/black_concrete"}})
+    write_json(os.path.join(ASSETS, "models", "item", "darkened_light.json"), {"parent": "minecraft:builtin/entity"})
+    # Kenardan söndürdüğü ışıklar: zayıflar hep söner (yok olur), güçlüler her denemede %25 ve kırılmaz, kararır
     write_json(os.path.join(d, "tags", "blocks", "scp575_weak_lights.json"), {"replace": False, "values": [
         "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
         "#minecraft:candles", "minecraft:campfire", "minecraft:soul_campfire", "minecraft:jack_o_lantern"]})
     write_json(os.path.join(d, "tags", "blocks", "scp575_strong_lights.json"), {"replace": False, "values": [
         "minecraft:lantern", "minecraft:soul_lantern", "minecraft:glowstone", "minecraft:sea_lantern",
         "minecraft:shroomlight", "minecraft:ochre_froglight", "minecraft:verdant_froglight",
-        "minecraft:pearlescent_froglight"]})
+        "minecraft:pearlescent_froglight", "minecraft:redstone_lamp", "minecraft:end_rod", "minecraft:sea_pickle",
+        "minecraft:glow_lichen", "scpkorku:darkened_light"]})
 
 
 if __name__ == "__main__":

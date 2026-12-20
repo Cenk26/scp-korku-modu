@@ -1,5 +1,6 @@
 package com.scpkorku.scp1861;
 
+import com.scpkorku.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
@@ -50,6 +51,9 @@ final class Drowning {
 
     private static BlockState drown(BlockState s) {
         if (s.isAir()) return WATER;
+        // Kırmızı buz su dünyasına geçmez: değdiği bütün suyu dondururdu.
+        if (s.is(ModRegistry.RED_ICE.get())) return Blocks.PACKED_ICE.defaultBlockState();
+        if (s.is(ModRegistry.RED_ICE_ICICLE.get())) return WATER;
         if (s.getBlock() instanceof LiquidBlock) return s.is(Blocks.LAVA) ? Blocks.BASALT.defaultBlockState() : WATER;
         if (s.is(Blocks.SPAWNER) || s.is(Blocks.MOVING_PISTON) || s.is(Blocks.END_PORTAL) || s.is(Blocks.END_GATEWAY) || s.is(Blocks.DRAGON_EGG)) return WATER;
         if (s.is(Blocks.SPONGE)) return Blocks.WET_SPONGE.defaultBlockState();

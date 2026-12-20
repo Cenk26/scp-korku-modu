@@ -8,6 +8,11 @@
     "minecraft:shroomlight",
     "minecraft:ochre_froglight",
     "minecraft:verdant_froglight",
-    "minecraft:pearlescent_froglight"
+    "minecraft:pearlescent_froglight",
+    "minecraft:redstone_lamp",
+    "minecraft:end_rod",
+    "minecraft:sea_pickle",
+    "minecraft:glow_lichen",
+    "scpkorku:darkened_light"
   ]
 }

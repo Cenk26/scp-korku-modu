@@ -33,6 +33,8 @@ public final class Scp575Events {
         int notice;
         boolean haunt;
         Stalker stalker;
+        /** Avı tetikleyen iglonun kuyusu: oyuncu merdivene tutununca kırılır. */
+        IglooTrap.Shaft shaft;
     }
 
     private static final Map<UUID, Watch> WATCHES = new HashMap<>();
@@ -50,7 +52,15 @@ public final class Scp575Events {
         Watch w = WATCHES.computeIfAbsent(player.getUUID(), id -> new Watch());
         // Karanlığın kalsiyum tuzağında hapsedildiği yapı artık yuva sayılmaz: orada ne fark eder ne kemik biriktirir.
         if (player.tickCount % 10 == 0) w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
-        if (w.stalker == null) {
+        IglooTrap.Shaft basement = w.stalker == null && player.tickCount % 10 == 0
+                ? IglooTrap.untriggeredBasement(level, player) : null;
+        if (basement != null && (w.stalker = Stalker.spawn(player)) != null) {
+            // #player_in_an_igloo (kullanıcının kararı): iglonun alt odasına inen oyuncu için av karanlık beklemeden
+            // başlar, her iglo için bir kere. Bodrum meşalelerle aydınlık; karanlık önce onları söndürür.
+            IglooTrap.markTriggered(level, basement);
+            w.shaft = basement;
+            w.notice = 0;
+        } else if (w.stalker == null) {
             // Fark etmesi için bir yapının zifiri karanlık köşesi gerekir.
             boolean noticed = w.haunt && Scp575.inDarkness(player);
             w.notice = noticed ? w.notice + 1 : Math.max(0, w.notice - 2);
@@ -58,9 +68,14 @@ public final class Scp575Events {
                 w.stalker = Stalker.spawn(player);
                 w.notice = 0;
             }
+        } else if (w.shaft != null && IglooTrap.grabbing(player, w.shaft)) {
+            // Kaçmak için merdivene tutundu: kuyunun bütün merdivenleri kopar (kullanıcının kararı).
+            IglooTrap.collapse(level, w.shaft);
+            w.shaft = null;
         } else if (Scp575.inDaylight(player) || !w.stalker.tick(level, Scp575.inShadow(player))) {
             // Bir kez peşine düştü mü yapının dışına da izler; yalnız gün ışığı dağıtır ya da kalsiyum tuzağı yok eder.
             w.stalker = null;
+            w.shaft = null;
             w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
             player.removeEffect(ModRegistry.PREDATORY_DARKNESS.get());
         }
