@@ -1,5 +1,6 @@
 package com.scpkorku;
 
+import com.scpkorku.casefile.CaseFiles;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -73,13 +74,16 @@ public final class DeathRecord {
         if (id.startsWith(PREFIX) && !scps.contains(StringTag.valueOf(id))) scps.add(StringTag.valueOf(id));
         data.put(SCPS, scps);
         data.putString(LAST, id);
+        CaseFiles.death(player.server, id);
         send(player);
     }
 
     /** Ölüyken oyundan çıkıp geri girince ölüm ekranı yeniden açılır. */
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) send(player);
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        persisted(player).getList(SCPS, Tag.TAG_STRING).forEach(id -> CaseFiles.pastDeath(player.server, id.getAsString()));
+        send(player);
     }
 
     private static void send(ServerPlayer player) {

@@ -29,8 +29,8 @@ import java.util.Set;
 /**
  * Kalsiyum tuzağı: SCP-575'i yenmenin yolu (kullanıcının kararı). Oyuncu avlanan karanlığı her yanı kalsiyum
  * olan bir odaya (zemin, duvarlar, tavan ve girişi kapatan blok) çeker; karanlık içerideyken odanın içine ışık
- * konur ya da içerideki bir lamba yanarsa karanlık hapsolur ve yok olur. Yakalandığı yapı bir daha karanlık
- * üretmez (bkz. {@link ContainedHaunts}).
+ * konur ya da içerideki bir lamba yanarsa karanlık hapsolur ve dağılır. Yakalandığı yapı karanlık üretmez
+ * (bkz. {@link ContainedHaunts}); oda onun hücresi olur, ışığı sönerse kaçabilir (bkz. {@link Cells}).
  */
 public final class CalciumTrap {
     /** Kapalı sayılan hacmin üst sınırı (blok). Bunu aşan doldurma "dışarı sızdı" sayılır. */
@@ -92,6 +92,7 @@ public final class CalciumTrap {
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), true);
         String key = hauntKey(level, BlockPos.containing(at));
         if (key != null) ContainedHaunts.get(level).add(key);
+        Cells.add(level, BlockPos.containing(at), key); // oda artık onun hücresi
     }
 
     /**
@@ -134,6 +135,11 @@ public final class CalciumTrap {
 
         public void add(String key) {
             if (haunts.add(key)) setDirty();
+        }
+
+        /** Hücresinden kaçtı: yapı yeniden yuva olur. */
+        public void remove(String key) {
+            if (haunts.remove(key)) setDirty();
         }
 
         @Override

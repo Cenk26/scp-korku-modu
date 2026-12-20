@@ -346,6 +346,41 @@ def bone_remains():
     return px
 
 
+def evidence_papers():
+    """Yerde ya da masada duran belge (kanıt): sararmış bir dosya kapağı, üstünde yazılı iki kâğıt, köşede kurumuş leke.
+    Arası saydam (cutout). F = dosya kapağı, P = kâğıt, - = yazı satırı, r = kırmızı damga, s = leke."""
+    grid = [
+        "................",
+        ".FFFFFFFFFF.....",
+        ".FPPPPPPPPPPP...",
+        ".FP-------PPP...",
+        ".FPPPPPPPPPPP...",
+        ".FP--------PP...",
+        ".FPPPPPPPPPPPPP.",
+        ".FP------PPPPPP.",
+        ".FPPPPPP-------.",
+        ".FP-----PPPPPPP.",
+        ".FFFFFPPP------.",
+        "......PPPPPrrPP.",
+        "......PP----rPP.",
+        "......PPPPPPPPs.",
+        "......PPPPPPPss.",
+        "................",
+    ]
+    pal = {"F": (176, 142, 88, 255), "P": (226, 219, 200, 255), "-": (120, 114, 104, 255), "r": (150, 36, 32, 255),
+           "s": (96, 56, 40, 255)}
+    px = blank(16, 16)
+    for y in range(16):
+        for x in range(16):
+            if grid[y][x] in pal:
+                c = pal[grid[y][x]]
+                # kâğıt üst üste: alt sayfa biraz daha koyu
+                if grid[y][x] == "P" and x >= 13 and y < 6:
+                    c = (206, 199, 180, 255)
+                px[y][x] = c
+    return px
+
+
 # ---------------------------------------------------------------- SCP-575 kalsiyum sıvası
 def calcium_plaster(seed=576):
     """Kireç beyazı sıva: tebeşirimsi, hafif dalgalı lekeler; yay çizen mala izleri ve seyrek gri benekler.
@@ -410,6 +445,60 @@ def soft_shadow(size=64, margin=12):
             ex = min(1.0, min(x, size - 1 - x) / margin) * min(1.0, min(y, size - 1 - y) / margin)
             s = min(e, ex)
             px[y][x] = (0, 0, 0, int(165 * s * s * (3 - 2 * s)))
+    return px
+
+
+# ---------------------------------------------------------------- Vaka panosu bloğu
+def case_board(size=32, seed=17, notes=True):
+    """Duvardaki mantar pano: ahşap çerçeve, iğnelenmiş kağıtlar ve fotoğraflar, aralarında kırmızı ip.
+    notes=False: bulunduğu haliyle, üzerinde yalnız karakolun notu."""
+    rnd = random.Random(seed)
+    px = blank(size, size)
+    for y in range(size):
+        for x in range(size):
+            n = rnd.randint(-14, 14)
+            px[y][x] = (150 + n, 108 + n, 66 + n // 2, 255)
+            if rnd.random() < 0.08:
+                px[y][x] = (104, 70, 40, 255)
+            e = min(x, y, size - 1 - x, size - 1 - y)
+            if e < 2:
+                n = rnd.randint(-6, 6)
+                px[y][x] = (74 + n, 46 + n, 26 + n, 255) if e == 0 else (98 + n, 64 + n, 38 + n, 255)
+            elif e == 2:
+                px[y][x] = tuple(int(c * 0.62) for c in px[y][x][:3]) + (255,)
+
+    def paper(x0, y0, w, h, photo=False):
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                px[y][x] = (222, 212, 188, 255)
+                if photo and 0 < x - x0 < w - 1 and 0 < y - y0 < h - 2:
+                    px[y][x] = (34 + rnd.randint(0, 22),) * 3 + (255,)
+                elif not photo and y - y0 > 1 and (y - y0) % 2 == 0 and 0 < x - x0 < w - 1 and rnd.random() < 0.8:
+                    px[y][x] = (112, 102, 88, 255)
+            if y0 + h < size - 2:
+                px[y0 + h][min(size - 3, x0 + (y - y0) % w)] = (84, 58, 34, 255)
+
+    if not notes:
+        paper(12, 10, 9, 10)
+        px[10][16] = (228, 60, 48, 255)
+        return px
+    paper(4, 4, 8, 8, True)
+    paper(4, 18, 8, 9, True)
+    paper(15, 5, 6, 8)
+    paper(16, 17, 7, 9)
+    paper(24, 9, 5, 9)
+
+    def rope(x0, y0, x1, y1):
+        steps = max(abs(x1 - x0), abs(y1 - y0))
+        for i in range(steps + 1):
+            px[round(y0 + (y1 - y0) * i / steps)][round(x0 + (x1 - x0) * i / steps)] = (160, 26, 22, 255)
+
+    rope(8, 4, 18, 5)
+    rope(8, 4, 19, 17)
+    rope(18, 5, 26, 9)
+    rope(19, 17, 26, 9)
+    for x, y in ((8, 4), (8, 18), (18, 5), (19, 17), (26, 9)):
+        px[y][x] = (228, 60, 48, 255)
     return px
 
 
@@ -523,8 +612,109 @@ def main():
 
     red_ice_cave(d)
     scp575(d)
+    casefile(tex, d)
     scp1861(tex)
     print("ok")
+
+
+def casefile(tex, d):
+    """Vaka panosu bloğu ve panonun bulunduğu harap karakol. Pano ekranının görselleri: render_dossier.ps1."""
+    write_png(os.path.join(tex, "block", "case_board.png"), 32, 32, case_board())
+    write_png(os.path.join(tex, "block", "case_board_empty.png"), 32, 32, case_board(notes=False))
+    # kanıt belgesi: sağ tıklanınca okunur; rastgele döner
+    write_png(os.path.join(tex, "block", "evidence.png"), 16, 16, evidence_papers())
+    write_json(os.path.join(ASSETS, "blockstates", "evidence.json"), {"variants": {"": [
+        {"model": "scpkorku:block/evidence", "y": rot} if rot else {"model": "scpkorku:block/evidence"} for rot in (0, 90, 180, 270)]}})
+    write_json(os.path.join(ASSETS, "models", "block", "evidence.json"), {
+        "parent": "minecraft:block/carpet", "render_type": "minecraft:cutout",
+        "textures": {"wool": "scpkorku:block/evidence", "particle": "scpkorku:block/evidence"}})
+    write_json(os.path.join(ASSETS, "blockstates", "case_board.json"), {"variants": {
+        "facing=%s,notes=%s" % (f, n): dict({"model": "scpkorku:block/case_board" + suffix}, **({"y": y} if y else {}))
+        for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+        for n, suffix in (("true", ""), ("false", "_empty"))}})
+    write_json(os.path.join(ASSETS, "models", "block", "case_board_empty.json"), {
+        "parent": "scpkorku:block/case_board", "textures": {"board": "scpkorku:block/case_board_empty"}})
+    face = {"texture": "#board", "uv": [0, 0, 16, 16]}
+    edge = {"texture": "#board", "uv": [0, 0, 16, 1]}
+    write_json(os.path.join(ASSETS, "models", "block", "case_board.json"), {
+        "parent": "minecraft:block/block",
+        "textures": {"board": "scpkorku:block/case_board", "particle": "minecraft:block/spruce_planks"},
+        "elements": [{"from": [0, 0, 15], "to": [16, 16, 16], "faces": {
+            "north": face, "south": dict(face, cullface="south"),
+            "up": edge, "down": edge, "east": dict(edge, rotation=90), "west": dict(edge, rotation=90)}}]})
+    write_json(os.path.join(ASSETS, "models", "item", "case_board.json"),
+               {"parent": "minecraft:item/generated", "textures": {"layer0": "scpkorku:block/case_board_empty"}})
+    write_json(os.path.join(d, "loot_tables", "blocks", "case_board.json"), {
+        "type": "minecraft:block",
+        "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "scpkorku:case_board"}],
+                   "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    write_json(os.path.join(DATA, "minecraft", "tags", "blocks", "mineable", "axe.json"),
+               {"replace": False, "values": ["scpkorku:case_board"]})
+
+    # Başarımlar: koşulları oyunda kendiliğinden oluşmaz, CaseFiles verir. Muhafaza başarımları alınana dek gizlidir
+    # (SCP'nin adını önceden açık etmesin). Yeni dal: listeye (kimlik, simge) ekle, metinleri dil dosyalarına yaz.
+    def advancement(name, icon, frame, **extra):
+        key = "advancement.scpkorku.case." + name
+        out = {"display": dict({"icon": {"item": icon}, "title": {"translate": key}, "description": {"translate": key + ".desc"},
+                                "frame": frame}, **extra.pop("display")), "criteria": {"done": {"trigger": "minecraft:impossible"}}}
+        write_json(os.path.join(d, "advancements", "case", name + ".json"), dict(extra, **out))
+    advancement("root", "scpkorku:case_board", "task", display={
+        "background": "minecraft:textures/block/deepslate_tiles.png", "show_toast": False, "announce_to_chat": False})
+    for scp, icon in (("scp575", "scpkorku:calcium_plaster"),):
+        advancement(scp, icon, "goal", parent="scpkorku:case/root", display={"hidden": True, "announce_to_chat": True})
+
+    # tesis: vaka odasındaki fıçıda tesis defteri (metni dil dosyalarında) ve biraz malzeme
+    book = {"title": "Facility log", "author": "\u2588\u2588\u2588\u2588\u2588", "generation": 2,
+            "pages": [json.dumps({"translate": "book.scpkorku.facility.%d" % i}) for i in range(1, 6)],
+            "display": {"Name": json.dumps({"translate": "book.scpkorku.facility", "italic": False})}}
+    snbt = lambda v: ("{" + ",".join(k + ":" + snbt(x) for k, x in v.items()) + "}" if isinstance(v, dict) else
+                      "[" + ",".join(map(snbt, v)) + "]" if isinstance(v, list) else
+                      str(v) if isinstance(v, int) else "'" + v + "'")
+    count = lambda lo, hi: [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": lo, "max": hi}}]
+    item = lambda name, w, lo, hi: {"type": "minecraft:item", "name": name, "weight": w, "functions": count(lo, hi)}
+    log = {"rolls": 1, "entries": [{"type": "minecraft:item", "name": "minecraft:written_book",
+                                    "functions": [{"function": "minecraft:set_nbt", "tag": snbt(book)}]}]}
+    supplies = [
+        {"rolls": 1, "entries": [item("scpkorku:calcium_plaster", 1, 5, 9)]},  # hücrenin gediklerine yetsin
+        {"rolls": {"type": "minecraft:uniform", "min": 3, "max": 5}, "entries": [ item("minecraft:torch", 3, 2, 6), item("minecraft:bone", 3, 1, 4),
+            item("minecraft:bread", 3, 1, 3), item("minecraft:paper", 2, 1, 5), item("minecraft:iron_ingot", 2, 1, 3),
+            item("minecraft:redstone", 2, 1, 4), item("minecraft:lantern", 1, 1, 1)]}]
+    write_json(os.path.join(d, "loot_tables", "chests", "facility.json"), {"type": "minecraft:chest", "pools": [log] + supplies})
+    write_json(os.path.join(d, "loot_tables", "chests", "facility_supplies.json"), {"type": "minecraft:chest", "pools": supplies})
+    write_json(os.path.join(d, "worldgen", "structure", "facility.json"), {
+        "type": "scpkorku:facility", "biomes": "#scpkorku:has_structure/facility", "step": "top_layer_modification",
+        "spawn_overrides": {}, "terrain_adaptation": "beard_thin"})  # en son: yer altına mağara süsü sızmasın
+    write_json(os.path.join(d, "worldgen", "structure_set", "facilities.json"), {
+        "structures": [{"structure": "scpkorku:facility", "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": 16, "separation": 8, "salt": 57518610,
+                      "exclusion_zone": {"other_set": "minecraft:villages", "chunk_count": 10}}})  # köyün içine kurulmasın
+    # vanilla'nın kendi yerleşimi + "tesisin dışında" süzgeci: lav gölü ve zindan binanın içine oluşmasın
+    place = lambda kind, **kw: dict({"type": "minecraft:" + kind}, **kw)
+    anywhere = place("height_range", height=place("uniform", min_inclusive={"absolute": 0}, max_inclusive={"below_top": 0}))
+    outside = {"type": "scpkorku:outside_facility"}
+    for name, feature, placement in (
+            ("lake_lava_surface", "lake_lava", [place("rarity_filter", chance=200), place("in_square"),
+                place("heightmap", heightmap="WORLD_SURFACE_WG"), place("biome"), outside]),
+            ("lake_lava_underground", "lake_lava", [place("rarity_filter", chance=9), place("in_square"), anywhere,
+                place("environment_scan", direction_of_search="down", max_steps=32, target_condition=place("all_of", predicates=[
+                    place("not", predicate=place("matching_blocks", blocks="minecraft:air")),
+                    place("inside_world_bounds", offset=[0, -5, 0])])),
+                place("surface_relative_threshold_filter", heightmap="OCEAN_FLOOR_WG", max_inclusive=-5), place("biome"), outside]),
+            ("monster_room", "monster_room", [place("count", count=10), place("in_square"), anywhere, place("biome"), outside]),
+            # komşu chunk'tan taşan jeot ve sarkıt öbekleri de yer altındaki odalara girmesin
+            ("amethyst_geode", "amethyst_geode", [place("rarity_filter", chance=24), place("in_square"), place("height_range",
+                height=place("uniform", min_inclusive={"above_bottom": 6}, max_inclusive={"absolute": 30})), place("biome"), outside]),
+            ("dripstone_cluster", "dripstone_cluster", [place("count", count={"type": "minecraft:uniform", "value": {"min_inclusive": 48, "max_inclusive": 96}}),
+                place("in_square"), place("height_range", height=place("uniform", min_inclusive={"above_bottom": 0}, max_inclusive={"absolute": 256})),
+                place("biome"), outside]),
+            ("large_dripstone", "large_dripstone", [place("count", count={"type": "minecraft:uniform", "value": {"min_inclusive": 10, "max_inclusive": 48}}),
+                place("in_square"), place("height_range", height=place("uniform", min_inclusive={"above_bottom": 0}, max_inclusive={"absolute": 256})),
+                place("biome"), outside])):
+        write_json(os.path.join(DATA, "minecraft", "worldgen", "placed_feature", name + ".json"),
+                   {"feature": "minecraft:" + feature, "placement": placement})
+    write_json(os.path.join(d, "tags", "worldgen", "biome", "has_structure", "facility.json"), {"replace": False, "values": [
+        "#minecraft:is_forest", "#minecraft:is_taiga", "#minecraft:is_hill", "#minecraft:is_savanna", "minecraft:plains",
+        "minecraft:sunflower_plains", "minecraft:snowy_plains", "minecraft:meadow", "minecraft:cherry_grove", "minecraft:desert"]})
 
 
 def scp1861(tex):
@@ -602,7 +792,8 @@ def scp575(d):
     write_json(os.path.join(d, "tags", "worldgen", "structure", "scp575_haunts.json"), {"replace": False, "values": [
         opt("#minecraft:village"), opt("minecraft:mansion"), opt("minecraft:stronghold"), opt("minecraft:ancient_city"),
         opt("minecraft:igloo"), opt("minecraft:pillager_outpost"), opt("minecraft:trail_ruins"),
-        opt("minecraft:desert_pyramid"), opt("minecraft:jungle_pyramid"), opt("minecraft:swamp_hut")]})
+        opt("minecraft:desert_pyramid"), opt("minecraft:jungle_pyramid"), opt("minecraft:swamp_hut"),
+        opt("scpkorku:facility")]})
     # Kalsiyum: karanlık içinden geçemez, kapanın duvarı olur
     write_json(os.path.join(d, "tags", "blocks", "scp575_calcium.json"), {"replace": False, "values": [
         "minecraft:bone_block", "minecraft:calcite", "scpkorku:calcium_plaster"]})

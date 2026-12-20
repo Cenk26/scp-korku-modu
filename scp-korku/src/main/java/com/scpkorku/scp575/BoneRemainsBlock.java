@@ -1,6 +1,11 @@
 package com.scpkorku.scp575;
 
 import com.scpkorku.ModRegistry;
+import com.scpkorku.casefile.EvidenceBlock;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -46,6 +51,14 @@ public class BoneRemainsBlock extends Block {
     public BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
         return dir == Direction.DOWN && !canSurvive(state, level, pos) ? Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, dir, neighbor, level, pos, neighborPos);
+    }
+
+    /** Sağ tıklayan eğilip bakar: geriye yalnız kemik kalmış (kanıt; kullanıcının kararı: kendiliğinden bulunmaz). */
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (player instanceof ServerPlayer p && !p.isSpectator()) EvidenceBlock.inspect(p, "scp575", "bones");
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

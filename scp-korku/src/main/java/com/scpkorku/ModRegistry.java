@@ -1,5 +1,12 @@
 package com.scpkorku;
 
+import com.scpkorku.casefile.CaseBoardBlock;
+import com.scpkorku.casefile.EvidenceBlock;
+import com.scpkorku.casefile.EvidenceBlockEntity;
+import com.scpkorku.casefile.FacilityMainPiece;
+import com.scpkorku.casefile.FacilityStructure;
+import com.scpkorku.casefile.FacilitySurfacePiece;
+import com.scpkorku.casefile.OutsideFacilityFilter;
 import com.scpkorku.scp009.CoolerBlock;
 import com.scpkorku.scp009.FilledSampleContainerItem;
 import com.scpkorku.scp009.FrozenStatueEntity;
@@ -46,13 +53,15 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -77,6 +86,27 @@ public final class ModRegistry {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
+
+    public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ID);
+
+    // ---- Vaka panosu ----
+    public static final RegistryObject<Block> CASE_BOARD = BLOCKS.register("case_board", CaseBoardBlock::new);
+    public static final RegistryObject<Item> CASE_BOARD_ITEM = ITEMS.register("case_board",
+            () -> tooltipBlockItem(CASE_BOARD.get(), Rarity.UNCOMMON, "tooltip.scpkorku.case_board", ChatFormatting.GRAY));
+    /** Sağ tıklanınca okunan kanıt belgesi (tesiste). */
+    public static final RegistryObject<Block> EVIDENCE = BLOCKS.register("evidence", EvidenceBlock::new);
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<EvidenceBlockEntity>> EVIDENCE_ENTITY = BLOCK_ENTITIES.register("evidence",
+            () -> BlockEntityType.Builder.of(EvidenceBlockEntity::new, EVIDENCE.get()).build(null));
+    /** Terk edilmiş tesis: panonun bulunduğu yapı. */
+    public static final RegistryObject<StructureType<FacilityStructure>> FACILITY =
+            STRUCTURES.register("facility", () -> () -> FacilityStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> FACILITY_SURFACE =
+            STRUCTURE_PIECES.register("facility_surface", () -> (StructurePieceType.ContextlessType) FacilitySurfacePiece::new);
+    public static final RegistryObject<StructurePieceType> FACILITY_MAIN =
+            STRUCTURE_PIECES.register("facility_main", () -> (StructurePieceType.ContextlessType) FacilityMainPiece::new);
+    public static final RegistryObject<PlacementModifierType<OutsideFacilityFilter>> OUTSIDE_FACILITY =
+            PLACEMENTS.register("outside_facility", () -> () -> OutsideFacilityFilter.CODEC);
 
     // ---- SCP-009 ----
     public static final RegistryObject<Block> RED_ICE = BLOCKS.register("red_ice", RedIceBlock::new);
@@ -248,6 +278,7 @@ public final class ModRegistry {
             .title(Component.translatable("itemGroup.scpkorku"))
             .icon(() -> new ItemStack(FILLED_SAMPLE_CONTAINER.get()))
             .displayItems((params, out) -> {
+                out.accept(CASE_BOARD_ITEM.get());
                 out.accept(RED_ICE_ITEM.get());
                 out.accept(RED_ICE_ICICLE_ITEM.get());
                 out.accept(FILLED_SAMPLE_CONTAINER.get());
@@ -293,5 +324,6 @@ public final class ModRegistry {
         TABS.register(modBus);
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
+        PLACEMENTS.register(modBus);
     }
 }

@@ -2,6 +2,7 @@ package com.scpkorku.scp575;
 
 import com.scpkorku.ModRegistry;
 import com.scpkorku.scp1861.DiverEntity;
+import com.scpkorku.casefile.CaseFiles;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -61,6 +62,8 @@ public final class Stalker {
     /** Yol bulunamayınca bir süre yeniden aramaz (arama pahalı). */
     private int planWait;
     private int nextSound = 20;
+    /** Kalsiyuma çarpma sesinin yinelenmesine kalan süre. */
+    private int calciumSound;
     private int nextExtinguish;
     private int nextPrey = 100;
     private int nest;
@@ -97,6 +100,13 @@ public final class Stalker {
         return s;
     }
 
+    /** Hücresinden kaçtı: kaçtığı yerden çıkar, karanlık hemen çöker. */
+    static Stalker escaped(ServerPlayer player, Vec3 from) {
+        Stalker s = new Stalker(player, from);
+        s.age = Scp575.DARKEN_AFTER - 1;
+        return s;
+    }
+
     public Phase phase() {
         return age < Scp575.DARKEN_AFTER ? Phase.WHISPER : age < huntAfter ? Phase.PLAY : Phase.HUNT;
     }
@@ -130,7 +140,9 @@ public final class Stalker {
         if (++age == Scp575.DARKEN_AFTER) {
             player.displayClientMessage(Component.translatable("message.scpkorku.darkness_falls")
                     .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), true);
+            CaseFiles.open(level.getServer(), "scp575");
         }
+        if (calciumSound > 0) calciumSound--;
         if (age == huntAfter) {
             attackCooldown = 40; // ilk darbeden önce iki saniye: hırıltı, hızlanan adımlar
             play(ModRegistry.SCP575_GROWL.get(), 0.9F);
@@ -172,6 +184,9 @@ public final class Stalker {
             if (!quiet) {
                 sounds(phase);
                 footsteps(level, phase, moved);
+                // Yakında ama arada kalsiyum var: ulaşamadığı avının duvarını döver
+                if (calciumSound == 0 && pos.distanceToSqr(player.position()) < 8 * 8
+                        && Scp575.calciumBetween(level, pos, player.position().add(0, 1.0, 0))) hitCalcium(level);
             }
         }
 
@@ -235,7 +250,9 @@ public final class Stalker {
         Vec3 d = aim.subtract(pos);
         Vec3 next = d.length() > speed ? pos.add(d.normalize().scale(speed)) : aim;
         BlockPos nextBlock = BlockPos.containing(next);
-        if (calciumStep(level, here, nextBlock) || (hereDark && !Scp575.isShadow(level, nextBlock))) {
+        boolean calcium = calciumStep(level, here, nextBlock);
+        if (calcium) hitCalcium(level);
+        if (calcium || (hereDark && !Scp575.isShadow(level, nextBlock))) {
             // Kalsiyuma ya da ışığa çarptı: etrafından dolanacak bir yol arar, bulamazsa başka yere yönelir.
             boolean hadPath = !path.isEmpty();
             path.clear();
@@ -426,6 +443,7 @@ public final class Stalker {
         Vec3 center = player.position().add(0, player.getBbHeight() * 0.5, 0);
         if (pos.distanceTo(center) > 2.6) return;
         if (Scp575.calciumBetween(level, pos, center)) {
+            hitCalcium(level);
             retarget = 0;
             return;
         }
@@ -446,6 +464,14 @@ public final class Stalker {
             player.hurtMarked = true;
             player.indicateDamage(dx, dz); // kamera darbenin geldiği yöne sarsılır
         }
+    }
+
+    /** Kalsiyuma çarptı: oyuncu duvarın arkasından gelen boğuk darbeyi duyar, onu neyin durdurduğunu anlar. */
+    private void hitCalcium(ServerLevel level) {
+        if (calciumSound > 0 || phase() == Phase.WHISPER) return;
+        calciumSound = 60 + rnd.nextInt(60);
+        play(ModRegistry.SCP575_THRASH.get(), 0.8F);
+        level.sendParticles(ParticleTypes.WHITE_ASH, pos.x, pos.y, pos.z, 12, 0.3, 0.4, 0.3, 0.01);
     }
 
     /** Oyuncu karanlığa vurdu. Noktaya isabet ettiyse bir şeye çarpar ve karanlık bir süre geri çekilir. */

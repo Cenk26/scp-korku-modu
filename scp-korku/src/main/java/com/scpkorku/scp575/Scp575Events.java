@@ -12,6 +12,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -80,6 +81,26 @@ public final class Scp575Events {
         }
 
         if (w.haunt && player.tickCount % 40 == 0) BoneRemainsBlock.scatterNest(level, player);
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && level.getGameTime() % 20 == 0) {
+            Cells.tick(level);
+        }
+    }
+
+    /** Hücresinden kaçan karanlık en yakındaki oyuncunun peşine düşer. Kimse yoksa yuvasına döner. */
+    static void release(ServerLevel level, Vec3 at) {
+        if (!level.getGameRules().getBoolean(ModRegistry.RULE_SCP575_HUNT)) return;
+        ServerPlayer near = null;
+        for (ServerPlayer p : level.players()) {
+            if (Scp575.canBeHunted(p) && p.distanceToSqr(at) < 48 * 48
+                    && (near == null || p.distanceToSqr(at) < near.distanceToSqr(at))) near = p;
+        }
+        if (near == null) return;
+        Watch w = WATCHES.computeIfAbsent(near.getUUID(), id -> new Watch());
+        if (w.stalker == null) w.stalker = Stalker.escaped(near, at);
     }
 
     private static void forget(ServerPlayer player) {

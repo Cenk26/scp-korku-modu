@@ -40,6 +40,10 @@
     {
       "id": "minecraft:swamp_hut",
       "required": false
+    },
+    {
+      "id": "scpkorku:facility",
+      "required": false
     }
   ]
 }
