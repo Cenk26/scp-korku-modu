@@ -615,7 +615,8 @@ public final class Stalker {
 
     /**
      * Işığın kenarından yer: noktaya en yakın ışık kaynağı söner. Meşale, mum, kamp ateşi hep söner;
-     * fener ve ışıltı taşı gibi güçlü ışıklar her denemede yalnız %25 olasılıkla.
+     * fener ve ışıltı taşı gibi güçlü ışıklar her denemede yalnız %25 olasılıkla ve kırılmaz, kararır
+     * ({@link DarkenedLightBlock}): yarı yarıya kısmi (ışığın yarısı kalır) ya da tam.
      */
     private void extinguishNearestLight(ServerLevel level) {
         BlockPos center = player.blockPosition();
@@ -635,6 +636,14 @@ public final class Stalker {
         double x = best.getX() + 0.5, y = best.getY() + 0.5, z = best.getZ() + 0.5;
         if (s.is(Scp575.STRONG_LIGHTS) && rnd.nextFloat() >= 0.25F) {
             level.sendParticles(ParticleTypes.SMOKE, x, y, z, 4, 0.2, 0.2, 0.2, 0.0); // titredi ama dayandı
+            return;
+        }
+        if (s.is(Scp575.STRONG_LIGHTS)) {
+            // Pahalı ve nadir ışıklar kırılmaz, kararır (kullanıcının kararı): kısmi ya da tam, rastgele.
+            DarkenedLightBlock.darken(level, best, rnd.nextBoolean());
+            level.playSound(null, x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.8F, 0.4F + rnd.nextFloat() * 0.2F);
+            level.sendParticles(ParticleTypes.SQUID_INK, x, y, z, 10, 0.25, 0.25, 0.25, 0.01);
+            retarget = 0;
             return;
         }
         if (s.hasProperty(BlockStateProperties.LIT)) {

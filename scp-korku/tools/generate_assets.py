@@ -606,14 +606,19 @@ def scp575(d):
     # Kalsiyum: karanlık içinden geçemez, kapanın duvarı olur
     write_json(os.path.join(d, "tags", "blocks", "scp575_calcium.json"), {"replace": False, "values": [
         "minecraft:bone_block", "minecraft:calcite", "scpkorku:calcium_plaster"]})
-    # Kenardan söndürdüğü ışıklar: zayıflar hep söner, güçlüler her denemede %25
+    # Kararmış ışık: asıl blok BlockEntityRenderer ile karanlık çizilir; model yalnız kırılma parçacığı için
+    write_json(os.path.join(ASSETS, "blockstates", "darkened_light.json"), {"variants": {"": {"model": "scpkorku:block/darkened_light"}}})
+    write_json(os.path.join(ASSETS, "models", "block", "darkened_light.json"), {"textures": {"particle": "minecraft:block/black_concrete"}})
+    write_json(os.path.join(ASSETS, "models", "item", "darkened_light.json"), {"parent": "minecraft:builtin/entity"})
+    # Kenardan söndürdüğü ışıklar: zayıflar hep söner (yok olur), güçlüler her denemede %25 ve kırılmaz, kararır
     write_json(os.path.join(d, "tags", "blocks", "scp575_weak_lights.json"), {"replace": False, "values": [
         "minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch", "minecraft:soul_wall_torch",
         "#minecraft:candles", "minecraft:campfire", "minecraft:soul_campfire", "minecraft:jack_o_lantern"]})
     write_json(os.path.join(d, "tags", "blocks", "scp575_strong_lights.json"), {"replace": False, "values": [
         "minecraft:lantern", "minecraft:soul_lantern", "minecraft:glowstone", "minecraft:sea_lantern",
         "minecraft:shroomlight", "minecraft:ochre_froglight", "minecraft:verdant_froglight",
-        "minecraft:pearlescent_froglight"]})
+        "minecraft:pearlescent_froglight", "minecraft:redstone_lamp", "minecraft:end_rod", "minecraft:sea_pickle",
+        "minecraft:glow_lichen", "scpkorku:darkened_light"]})
 
 
 if __name__ == "__main__":

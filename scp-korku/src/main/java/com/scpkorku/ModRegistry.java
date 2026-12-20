@@ -19,6 +19,9 @@ import com.scpkorku.scp1861.InteriorBlock;
 import com.scpkorku.scp1861.RemainsEntity;
 import com.scpkorku.scp1861.SubmarineEntity;
 import com.scpkorku.scp575.BoneRemainsBlock;
+import com.scpkorku.scp575.DarkenedLightBlock;
+import com.scpkorku.scp575.DarkenedLightBlockEntity;
+import com.scpkorku.scp575.DarkenedLightItem;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
@@ -44,6 +47,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -72,6 +76,7 @@ public final class ModRegistry {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
 
     // ---- SCP-009 ----
     public static final RegistryObject<Block> RED_ICE = BLOCKS.register("red_ice", RedIceBlock::new);
@@ -125,6 +130,14 @@ public final class ModRegistry {
                     .requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE)));
     public static final RegistryObject<Item> CALCIUM_PLASTER_ITEM = ITEMS.register("calcium_plaster",
             () -> tooltipBlockItem(CALCIUM_PLASTER.get(), Rarity.COMMON, "tooltip.scpkorku.calcium_plaster", ChatFormatting.GRAY));
+
+    /** Karanlığın kırmadan kararttığı pahalı ya da nadir ışık (fener, ışıltı taşı...). Gün ışığında kendine gelir. */
+    public static final RegistryObject<Block> DARKENED_LIGHT = BLOCKS.register("darkened_light", DarkenedLightBlock::new);
+    public static final RegistryObject<Item> DARKENED_LIGHT_ITEM = ITEMS.register("darkened_light",
+            () -> new DarkenedLightItem(DARKENED_LIGHT.get(), new Item.Properties()));
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<DarkenedLightBlockEntity>> DARKENED_LIGHT_ENTITY = BLOCK_ENTITIES.register("darkened_light",
+            () -> BlockEntityType.Builder.of(DarkenedLightBlockEntity::new, DARKENED_LIGHT.get()).build(null));
 
     public static final RegistryObject<MobEffect> PREDATORY_DARKNESS = EFFECTS.register("predatory_darkness", PredatoryDarknessEffect::new);
 
@@ -271,6 +284,7 @@ public final class ModRegistry {
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         STRUCTURES.register(modBus);

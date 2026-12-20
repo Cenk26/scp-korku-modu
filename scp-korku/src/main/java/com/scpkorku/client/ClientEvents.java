@@ -54,6 +54,7 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModRegistry.SUBMARINE.get(), SubmarineRenderer::new);
             event.registerEntityRenderer(ModRegistry.BODY.get(), BodyRenderer::new);
             event.registerEntityRenderer(ModRegistry.REMAINS.get(), RemainsRenderer::new);
+            event.registerBlockEntityRenderer(ModRegistry.DARKENED_LIGHT_ENTITY.get(), DarkenedLightRenderer::new);
         }
 
         @SubscribeEvent

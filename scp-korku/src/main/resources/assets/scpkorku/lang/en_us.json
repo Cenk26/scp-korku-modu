@@ -22,6 +22,10 @@
   "tooltip.scpkorku.filled_sample_container": "Release it in a closed room with a Cooler. The glass lasts 3 minutes, far less in heat.",
   "tooltip.scpkorku.bone_remains": "Crushed bone and tooth dust. Something has been feeding here in the dark.",
   "tooltip.scpkorku.calcium_plaster": "SCP-575 cannot pass through it.",
+  "block.scpkorku.darkened_light": "Darkened Light",
+  "block.scpkorku.darkened_light.dim": "Dimmed %s",
+  "block.scpkorku.darkened_light.dark": "Darkened %s",
+  "tooltip.scpkorku.darkened_light": "Daylight brings it back.",
 
   "message.scpkorku.infected": "You feel a strange cold in your veins...",
   "message.scpkorku.stage2": "Your feet are frozen. You can't jump or reach your bag.",

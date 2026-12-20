@@ -22,6 +22,10 @@
   "tooltip.scpkorku.filled_sample_container": "Soğutuculu, kapalı bir odaya bırak. Kap 3 dakika dayanır; sıcakta çok daha az.",
   "tooltip.scpkorku.bone_remains": "Ezilmiş kemik ve diş tozu. Karanlıkta bir şey burada beslenmiş.",
   "tooltip.scpkorku.calcium_plaster": "SCP-575 içinden geçemez.",
+  "block.scpkorku.darkened_light": "Kararmış Işık",
+  "block.scpkorku.darkened_light.dim": "Sönük %s",
+  "block.scpkorku.darkened_light.dark": "Kararmış %s",
+  "tooltip.scpkorku.darkened_light": "Gün ışığında kendine gelir.",
 
   "message.scpkorku.infected": "Damarlarında tuhaf bir soğukluk hissediyorsun...",
   "message.scpkorku.stage2": "Ayakların dondu. Zıplayamıyor, çantana uzanamıyorsun.",
