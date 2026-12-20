@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "scpkorku:case_board"
+    },
+    "title": {
+      "translate": "advancement.scpkorku.case.root"
+    },
+    "description": {
+      "translate": "advancement.scpkorku.case.root.desc"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/deepslate_tiles.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

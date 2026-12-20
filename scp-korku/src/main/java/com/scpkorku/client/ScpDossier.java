@@ -2,6 +2,8 @@ package com.scpkorku.client;
 
 import com.scpkorku.DeathRecord;
 import com.scpkorku.ScpKorku;
+import com.scpkorku.casefile.CaseFiles;
+import com.scpkorku.casefile.ScpCase;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
@@ -92,6 +94,13 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
 
     public Component text(String part) {
         return Component.translatable("dossier.scpkorku." + id + "." + part);
+    }
+
+    /** Bu bölümün kanıtı daha bulunmadı mı? Bulunmadıysa dosyada karalanmış görünür. */
+    public boolean isHidden(String part) {
+        ScpCase c = ScpCase.byId(id);
+        return c != null && c.clues().stream().anyMatch(
+                clue -> clue.reveals().equals(part) && !CaseFiles.known(id).clues().contains(clue.id()));
     }
 
     private boolean matches(String key) {

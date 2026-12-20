@@ -16,6 +16,7 @@ import com.mojang.math.Axis;
 import com.scpkorku.DeathRecord;
 import com.scpkorku.ScpKorku;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.StringSplitter;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -24,6 +25,8 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -44,6 +47,7 @@ import org.lwjgl.opengl.GL30;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Cinayet masası görünümlü ölüm ekranı: karanlık bir masada, açılı bakılan bir SCP dosyası.
@@ -59,18 +63,20 @@ public class DossierDeathScreen extends DeathScreen {
     private static final ResourceLocation FOLDER = gui("folder");
     private static final ResourceLocation TAB = gui("tab");
     private static final ResourceLocation CLIP = gui("clip");
-    private static final ResourceLocation SHADOW = gui("shadow");
-    private static final ResourceLocation LIGHT = gui("light");
+    static final ResourceLocation SHADOW = gui("shadow");
+    static final ResourceLocation LIGHT = gui("light");
     private static final ResourceLocation COVER = gui("cover");
     private static final ResourceLocation COVER_INSIDE = gui("cover_inside");
     private static final ResourceLocation PAGE_BACK = gui("page_back");
     private static final ResourceLocation[] PAGES = {gui("page_1"), gui("page_2"), gui("page_3")};
-    private static final ResourceLocation TYPEWRITER = new ResourceLocation(ScpKorku.MODID, "typewriter");
+    static final ResourceLocation TYPEWRITER = new ResourceLocation(ScpKorku.MODID, "typewriter");
     private static final ResourceLocation TYPEWRITER_TITLE = new ResourceLocation(ScpKorku.MODID, "typewriter_title");
 
-    private static final int INK = 0xE6231C16;
+    static final int INK = 0xE6231C16;
     private static final int FADED_INK = 0x80231C16;
-    private static final int RED_INK = 0xFF8A1B16;
+    /** Karalanmış kelimelerin işareti: bu renkteki yazının üstü siyah şeritle kapatılır (bkz. {@link #redact}). */
+    private static final int REDACTED = 0x15110E;
+    static final int RED_INK = 0xFF8A1B16;
     private static final int STAMP_RED = 0xB3201A;
 
     /** folder.png'nin dosya birimindeki yeri (tools/dossier_scene.html ile aynı). */
@@ -117,7 +123,7 @@ public class DossierDeathScreen extends DeathScreen {
         this.dossier = files.get(0);
     }
 
-    private static ResourceLocation gui(String name) {
+    static ResourceLocation gui(String name) {
         return new ResourceLocation(ScpKorku.MODID, "textures/gui/dossier/" + name + ".png");
     }
 
@@ -148,12 +154,16 @@ public class DossierDeathScreen extends DeathScreen {
             for (int i = 1; i <= d.photos(); i++) smooth.add(d.photo(i));
         }
         drawnState = 0;
-        smooth.forEach(t -> {
-            minecraft.getTextureManager().getTexture(t).setFilter(true, false);
-            minecraft.getTextureManager().bindForSetup(t);
-            RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL12.GL_TEXTURE_MAX_LEVEL, 4);
-            smoothWhenSmall();
-        });
+        smooth.forEach(DossierDeathScreen::smoothTexture);
+    }
+
+    /** Büyük görsel küçülürken titremesin, büyürken karelenmesin. */
+    static void smoothTexture(ResourceLocation texture) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.getTextureManager().getTexture(texture).setFilter(true, false);
+        mc.getTextureManager().bindForSetup(texture);
+        RenderSystem.texParameter(GL11.GL_TEXTURE_2D, GL12.GL_TEXTURE_MAX_LEVEL, 4);
+        smoothWhenSmall();
     }
 
     @Override
@@ -353,37 +363,49 @@ public class DossierDeathScreen extends DeathScreen {
 
     /** Dosyayı, üstündeki her şeyle birlikte düz olarak kendi dokusuna çizer. */
     private void drawBoard(float time, int mouseX, int mouseY) {
-        if (board == null) {
-            board = new TextureTarget((int) (BOARD_W * BOARD_PIXELS), (int) (BOARD_H * BOARD_PIXELS), false, Minecraft.ON_OSX);
-            board.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
+        board = paintInto(board, BOARD_X, BOARD_Y, BOARD_W, BOARD_H, BOARD_PIXELS, g -> {
+            if (hasTabs()) drawTabs(g);
+            paint(g, FOLDER, BOARD_X, BOARD_Y, BOARD_W, BOARD_H);
+            drawLeftPage(g, time);
+            drawRightPage(g);
+            paperButtons.forEach(b -> b.draw(g, font, mouseX, mouseY));
+        });
+    }
+
+    /**
+     * Verilen çizimi ayrı bir dokuya yapar; (x, y, w, h) dokunun dosya birimindeki yeridir.
+     *
+     * @param target önceki doku; null ise oluşturulur. Ekran kapanınca {@code destroyBuffers} çağrılmalı
+     */
+    static RenderTarget paintInto(@Nullable RenderTarget target, int x, int y, int w, int h, float pixels, Consumer<GuiGraphics> drawing) {
+        Minecraft mc = Minecraft.getInstance();
+        if (target == null) {
+            target = new TextureTarget((int) (w * pixels), (int) (h * pixels), false, Minecraft.ON_OSX);
+            target.setClearColor(0.0F, 0.0F, 0.0F, 0.0F);
         }
-        board.clear(Minecraft.ON_OSX);
-        board.bindWrite(true);
+        target.clear(Minecraft.ON_OSX);
+        target.bindWrite(true);
         RenderSystem.backupProjectionMatrix();
-        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(BOARD_X, BOARD_X + BOARD_W, BOARD_Y + BOARD_H, BOARD_Y,
-                1000.0F, 3000.0F), VertexSorting.ORTHOGRAPHIC_Z);
+        RenderSystem.setProjectionMatrix(new Matrix4f().setOrtho(x, x + w, y + h, y, 1000.0F, 3000.0F), VertexSorting.ORTHOGRAPHIC_Z);
         PoseStack view = RenderSystem.getModelViewStack();
         view.pushPose();
         view.setIdentity();
         view.translate(0.0F, 0.0F, -2000.0F);
         RenderSystem.applyModelViewMatrix();
 
-        GuiGraphics g = new GuiGraphics(minecraft, minecraft.renderBuffers().bufferSource());
-        if (hasTabs()) drawTabs(g);
-        paint(g, FOLDER, BOARD_X, BOARD_Y, BOARD_W, BOARD_H);
-        drawLeftPage(g, time);
-        drawRightPage(g);
-        paperButtons.forEach(b -> b.draw(g, font, mouseX, mouseY));
+        GuiGraphics g = new GuiGraphics(mc, mc.renderBuffers().bufferSource());
+        drawing.accept(g);
         g.flush();
 
         view.popPose();
         RenderSystem.applyModelViewMatrix();
         RenderSystem.restoreProjectionMatrix();
-        minecraft.getMainRenderTarget().bindWrite(true);
+        mc.getMainRenderTarget().bindWrite(true);
 
         // Küçülürken yazılar titremesin diye dokunun ara boylarını üret
-        RenderSystem.bindTexture(board.getColorTextureId());
+        RenderSystem.bindTexture(target.getColorTextureId());
         smoothWhenSmall();
+        return target;
     }
 
     /** Bağlı dokunun küçültülmüş boylarını üretir. */
@@ -579,7 +601,7 @@ public class DossierDeathScreen extends DeathScreen {
         }
         BufferUploader.drawWithShader(buffer.end());
     }
-    private static void image(GuiGraphics g, ResourceLocation texture, float x, float y, float w, float h) {
+    static void image(GuiGraphics g, ResourceLocation texture, float x, float y, float w, float h) {
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderTexture(0, texture);
         Matrix4f pose = g.pose().last().pose();
@@ -593,7 +615,7 @@ public class DossierDeathScreen extends DeathScreen {
     }
 
     /** Dosya dokusuna görsel çizer; dokunun saydamlığını da doğru tutar. */
-    private static void paint(GuiGraphics g, ResourceLocation texture, float x, float y, float w, float h) {
+    static void paint(GuiGraphics g, ResourceLocation texture, float x, float y, float w, float h) {
         RenderSystem.enableBlend();
         RenderSystem.blendFuncSeparate(SourceFactor.SRC_ALPHA, DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ONE, DestFactor.ONE_MINUS_SRC_ALPHA);
         image(g, texture, x, y, w, h);
@@ -661,14 +683,54 @@ public class DossierDeathScreen extends DeathScreen {
                 field("anomaly", Component.translatable("dossier.scpkorku.natural.anomaly")),
                 field("conclusion", Component.translatable("dossier.scpkorku.natural.conclusion"))) : List.of(
                 field("class", dossier.text("class")),
-                field("description", dossier.text("description")),
-                field("containment", dossier.text("containment")),
-                field("effect", dossier.text("effect")));
+                field("description", known("description")),
+                field("containment", known("containment")),
+                field("effect", known("effect")));
         drawFitted(g, lines, RIGHT_X, -262, PAGE_WIDTH, BUTTON_Y + 262 - 20, 18);
     }
 
+    /** Dosyanın bu bölümü; oyuncular kanıtını bulmadıysa karalanmış hali (kullanıcının kararı). */
+    private Component known(String part) {
+        Component text = dossier.text(part);
+        return dossier.isHidden(part) ? redact(text) : text;
+    }
+
     // ------------------------------------------------------------ yazı
-    private static Component typed(Component text, ResourceLocation typeface) {
+    /** Metni sansürler: kısa kelimeler (ve, bir, 20) okunur kalır, gerisinin üstü çizilir. */
+    static Component redact(Component text) {
+        MutableComponent out = Component.empty();
+        for (String word : text.getString().split("(?<=\\s)|(?=\\s)")) {
+            boolean open = word.isBlank() || word.length() <= 3;
+            out.append(open ? Component.literal(word) : Component.literal(word).withStyle(s -> s.withColor(REDACTED)));
+        }
+        return out;
+    }
+
+    /** Satırdaki işaretli kelimelerin üstünü keçeli kalemle kapatır. */
+    private static void drawRedaction(GuiGraphics g, FormattedCharSequence line) {
+        StringSplitter measure = Minecraft.getInstance().font.getSplitter();
+        TextColor mark = TextColor.fromRgb(REDACTED);
+        float[] x = {0.0F}, from = {-1.0F};
+        List<float[]> bars = new ArrayList<>();
+        line.accept((index, style, code) -> {
+            if (mark.equals(style.getColor())) {
+                if (from[0] < 0.0F) from[0] = x[0];
+            } else if (from[0] >= 0.0F) {
+                bars.add(new float[]{from[0], x[0]});
+                from[0] = -1.0F;
+            }
+            x[0] += measure.stringWidth(FormattedCharSequence.forward(Character.toString(code), style));
+            return true;
+        });
+        if (from[0] >= 0.0F) bars.add(new float[]{from[0], x[0]});
+        if (bars.isEmpty()) return;
+        g.pose().pushPose();
+        g.pose().scale(0.1F, 0.1F, 1.0F);
+        for (float[] b : bars) g.fill((int) (b[0] * 10) - 5, -16, (int) (b[1] * 10) + 3, 92, 0xFF000000 | REDACTED);
+        g.pose().popPose();
+    }
+
+    static Component typed(Component text, ResourceLocation typeface) {
         return Component.empty().withStyle(s -> s.withFont(typeface)).append(text);
     }
 
@@ -679,22 +741,23 @@ public class DossierDeathScreen extends DeathScreen {
                 .append(Component.empty().withStyle(s -> s.withColor(INK & 0xFFFFFF)).append(value)), TYPEWRITER);
     }
 
-    private void text(GuiGraphics g, FormattedCharSequence line, float x, float y, float scale, int color) {
+    static void text(GuiGraphics g, FormattedCharSequence line, float x, float y, float scale, int color) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0.0F);
         g.pose().scale(scale, scale, 1.0F);
-        g.drawString(font, line, 0, 0, color, false);
+        g.drawString(Minecraft.getInstance().font, line, 0, 0, color, false);
+        drawRedaction(g, line);
         g.pose().popPose();
     }
 
     /** Metni yazar; alana sığmazsa küçültür. */
-    private void drawFitted(GuiGraphics g, List<Component> paragraphs, int x, int y, int w, int h, int gap) {
+    static void drawFitted(GuiGraphics g, List<Component> paragraphs, int x, int y, int w, int h, int gap) {
         float scale = TEXT;
         List<List<FormattedCharSequence>> wrapped = List.of();
         for (float shrink = 1.0F; shrink >= 0.4F; shrink -= 0.1F) {
             scale = TEXT * shrink;
             int wrapWidth = (int) (w / scale);
-            wrapped = paragraphs.stream().map(p -> font.split(p, wrapWidth)).toList();
+            wrapped = paragraphs.stream().map(p -> Minecraft.getInstance().font.split(p, wrapWidth)).toList();
             int lineCount = wrapped.stream().mapToInt(List::size).sum();
             if (lineCount * LINE * scale + gap * (paragraphs.size() - 1) <= h) break;
         }
@@ -715,9 +778,10 @@ public class DossierDeathScreen extends DeathScreen {
         g.fill(x + w - thickness, y + thickness, x + w, y + h - thickness, color);
     }
 
-    private void drawStamp(GuiGraphics g, Component label, int cx, int cy, float angle, float textScale, int border, float zoom, float alpha) {
+    static void drawStamp(GuiGraphics g, Component label, int cx, int cy, float angle, float textScale, int border, float zoom, float alpha) {
         int color = (Math.max(8, (int) (alpha * 235)) << 24) | STAMP_RED;
         Component stamp = typed(label, TYPEWRITER_TITLE);
+        Font font = Minecraft.getInstance().font;
         int w = (int) (font.width(stamp) * textScale) + border * 7, h = (int) (13 * textScale) + border * 2;
         g.pose().pushPose();
         g.pose().translate(cx, cy, 0.0F);

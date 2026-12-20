@@ -28,6 +28,9 @@ body{overflow:hidden;position:relative}
 <filter id="blood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".011 .016" numOctaves="6" seed="31" result="n"/><feColorMatrix in="n" values="0 0 0 0 .40  0 0 0 0 .035  0 0 0 0 .025  0 16 0 0 -9.4" result="b"/><feComposite in="b" in2="SourceAlpha" operator="in"/></filter>
 <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .008" numOctaves="5" seed="11" result="n"/><feColorMatrix in="n" values=".5 0 0 0 .58  .52 0 0 0 .49  .55 0 0 0 .33  0 0 0 0 1" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".004 .005" numOctaves="7" seed="21" result="f"/><feDiffuseLighting in="f" surfaceScale="11" lighting-color="#fff" result="l"><feDistantLight azimuth="300" elevation="64"/></feDiffuseLighting><feComposite in="c" in2="l" operator="arithmetic" k1="1.1"/></filter>
 <filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<filter id="cork" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".16 .19" numOctaves="4" seed="8" result="n"/><feColorMatrix in="n" values=".95 0 0 0 .02  .72 0 0 0 -.02  .46 0 0 0 -.03  0 0 0 0 1" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="23" result="s"/><feColorMatrix in="s" values="0 0 0 0 .10  0 0 0 0 .055  0 0 0 0 .025  0 6 0 0 -4.0" result="k"/><feMerge result="m"><feMergeNode in="c"/><feMergeNode in="k"/></feMerge><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="4" result="f"/><feDiffuseLighting in="f" surfaceScale="2.2" lighting-color="#fff" result="l"><feDistantLight azimuth="300" elevation="58"/></feDiffuseLighting><feComposite in="m" in2="l" operator="arithmetic" k1="1.1"/></filter>
+<filter id="frame" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".005 .16" numOctaves="5" seed="6" result="n"/><feColorMatrix in="n" values=".55 0 0 0 .02  .38 0 0 0 -.01  .25 0 0 0 -.02  0 0 0 0 1"/></filter>
+<radialGradient id="head" cx=".36" cy=".30" r=".75"><stop offset="0" stop-color="#ff9a86"/><stop offset=".25" stop-color="#d2281c"/><stop offset=".8" stop-color="#7c0f0a"/><stop offset="1" stop-color="#4a0704"/></radialGradient>
 <linearGradient id="met" x1="0" x2="1"><stop offset="0" stop-color="#4b4d50"/><stop offset=".4" stop-color="#d9dbdd"/><stop offset="1" stop-color="#5d5f62"/></linearGradient>
 </defs></svg>
 <script id="deskShader" type="x-shader">
@@ -123,6 +126,27 @@ if(m==='folder'){ // düz görünüm, saydam zemin; (0,0) noktası görselde (85
   <div style="position:absolute;left:-6px;top:-450px;width:12px;height:920px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.6),transparent)"></div>
   ${sheet(-765,-425,735,865,-2.2,fake)}${sheet(-750,-432,725,860,1.2,fake)}${sheet(-755,-425,730,860,-.4)}
   ${sheet(35,-440,735,865,2.6,fake)}${sheet(30,-425,735,860,-1.4,fake)}${sheet(28,-428,730,862,.6)}</div>`);
+}
+// Vaka panosu: çerçeveli eski mantar pano. Notlar ve fotoğraflar oyunda üstüne çizilir (CaseBoardScreen)
+if(m==='board'){
+  B.style.cssText='width:1920px;height:1080px;background:#000';
+  const bar=(x,y,w,h,r)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;box-shadow:0 0 18px 5px rgba(0,0,0,.75)"><div style="position:absolute;left:50%;top:50%;width:${r?h:w}px;height:${r?w:h}px;transform:translate(-50%,-50%) rotate(${r}deg);background:#000;filter:url(#frame)"></div><div style="position:absolute;inset:0;box-shadow:inset 0 3px 3px rgba(255,220,170,.22),inset 0 -4px 5px rgba(0,0,0,.6),inset 3px 0 3px rgba(255,220,170,.10),inset -3px 0 4px rgba(0,0,0,.5)"></div></div>`;
+  const hole=(x,y)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:5px;height:5px;border-radius:50%;background:#1a0f07;box-shadow:1px 1px 0 rgba(255,220,170,.25)"></div>`;
+  let holes='';for(let i=0;i<70;i++){const r=n=>{const v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};holes+=hole(60+r(1)*1800,60+r(2)*960)}
+  const ghost=(x,y,w,h,r)=>`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);background:rgba(255,225,170,.09);box-shadow:0 0 6px rgba(255,225,170,.08)"></div>`;
+  B.insertAdjacentHTML('beforeend',`<div style="position:absolute;inset:0;background:#000;filter:url(#cork)"></div>
+  ${ghost(520,700,250,170,4)}${ghost(1500,120,210,280,-3)}${ghost(830,330,180,240,2)}${holes}
+  <div style="position:absolute;inset:0;background:radial-gradient(75% 80% at 50% 45%,transparent 40%,rgba(20,9,3,.55))"></div>
+  <div style="position:absolute;left:1480px;top:780px;width:230px;height:230px;border-radius:50%;border:9px solid rgba(60,30,12,.28);filter:blur(1.5px) url(#torn)"></div>
+  ${bar(0,0,1920,38,0)}${bar(0,1042,1920,38,0)}${bar(0,0,38,1080,90)}${bar(1882,0,38,1080,90)}`);
+}
+if(m==='note'){
+  B.style.cssText='width:600px;height:380px';
+  B.insertAdjacentHTML('beforeend','<div class="sheet flat" style="left:6px;top:6px;width:588px;height:368px"><div class="p"></div></div>');
+}
+if(m==='pin'){
+  B.style.cssText='width:96px;height:96px';
+  B.insertAdjacentHTML('beforeend','<svg width="96" height="96" style="position:absolute;left:0;top:0"><ellipse cx="52" cy="56" rx="26" ry="20" fill="rgba(0,0,0,.45)" style="filter:blur(5px)"/><circle cx="36" cy="44" r="19" fill="url(#head)"/><circle cx="33" cy="40" r="11" fill="#e0392b" opacity=".55"/><ellipse cx="29" cy="35" rx="5" ry="3.5" fill="#fff" opacity=".6"/></svg>');
 }
 if(m==='tab'){
   B.style.cssText='width:200px;height:56px';
