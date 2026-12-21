@@ -1,5 +1,9 @@
 package com.scpkorku.scp575;
 
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import com.scpkorku.ModRegistry;
 import com.scpkorku.ScpKorku;
 import net.minecraft.core.BlockPos;
@@ -81,6 +85,8 @@ public final class Scp575Events {
         }
 
         if (w.haunt && player.tickCount % 40 == 0) BoneRemainsBlock.scatterNest(level, player);
+        // Yuva yapısına ilk girişte, görmediği bir yere büyük kemik yığını (yapı başına bir kez)
+        if (player.tickCount % 40 == 20) BonePileBlock.nest(level, player);
     }
 
     @SubscribeEvent
@@ -129,6 +135,18 @@ public final class Scp575Events {
         if (event.getPlacedBlock().getLightEmission() < 10) return;
         Watch w = WATCHES.get(player.getUUID());
         if (w != null && w.stalker != null) w.stalker.lightPlaced(level, event.getPos());
+    }
+
+    /**
+     * Yuvada canavar doğmaz (kullanıcı, 2026-12-21): karanlıkta vuran her şey 575 olsun; görünmez darbeyle iskeletin oku
+     * karışmasın. Karanlık orada yaşayanı zaten yer. Yalnız doğal doğma; kafesler ve büyücüler etkilenmez.
+     */
+    @SubscribeEvent
+    public static void onSpawnCheck(MobSpawnEvent.PositionCheck event) {
+        if (event.getSpawnType() != MobSpawnType.NATURAL || !(event.getEntity() instanceof Enemy)) return;
+        ServerLevel level = event.getLevel().getLevel();
+        if (!level.getGameRules().getBoolean(ModRegistry.RULE_SCP575_HUNT)) return;
+        if (CalciumTrap.inLiveHaunt(level, BlockPos.containing(event.getX(), event.getY(), event.getZ()))) event.setResult(Event.Result.DENY);
     }
 
     /** Karanlığın öldürdüğü canlıdan geriye yalnız kemik ve kemik kalıntısı kalır. */

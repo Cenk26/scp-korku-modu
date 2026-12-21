@@ -181,6 +181,26 @@ final class FacilityPlan {
         return p;
     }
 
+    /**
+     * Yeni küçük tesisin taslağı (kullanıcı, 2026-12-21: beş hücre, 575 en zoru olarak koridorun sonunda). Merdivenin
+     * dibinden tek koridor; iki yanında ikişer birim; sonunda 575'in kontrol odası ve hücresi. Eşyaları
+     * {@link TesisTaslak} koyar.
+     */
+    static FacilityPlan small() {
+        FacilityPlan p = new FacilityPlan();
+        p.room(SHAFT_X, SHAFT_Z, SHAFT_X + 10, SHAFT_Z + 10, 6, Style.ADMIN); // merdivenin dibi
+        p.door(73, 12, 75, 13, 4);
+        p.room(72, 14, 76, 33, 5, Style.LIGHT); // koridor
+        for (int z : new int[]{15, 24}) {
+            light(p, 58, z, 1);
+            light(p, 84, z, -1);
+        }
+        p.door(73, 34, 75, 34, 3);
+        p.room(69, 35, 79, 38, 5, Style.HEAVY); // 575'in kontrol odası
+        p.room(71, 40, 77, 46, 5, Style.CELL); // 575'in hücresi
+        return p;
+    }
+
     /** Hafif birim: hücre, ortak duvar, gözlem odası, koridora açılan kapı. */
     private static void light(FacilityPlan p, int x, int z, int side) {
         p.room(x, z, x + 6, z + 6, 5, Style.CELL);

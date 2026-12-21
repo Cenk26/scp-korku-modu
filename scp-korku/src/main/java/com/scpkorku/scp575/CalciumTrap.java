@@ -100,6 +100,8 @@ public final class CalciumTrap {
      * hapsedildiği yapılar sayılmaz.
      */
     public static boolean inLiveHaunt(ServerLevel level, BlockPos pos) {
+        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, Scp575.HAUNTS);
+        if (!start.isValid() || !Scp575.hauntedPiece(level, start, pos)) return false; // bu ev, bu oda yuva değil
         String key = hauntKey(level, pos);
         return key != null && !ContainedHaunts.get(level).contains(key);
     }
@@ -108,7 +110,10 @@ public final class CalciumTrap {
     @Nullable
     private static String hauntKey(ServerLevel level, BlockPos pos) {
         StructureStart start = level.structureManager().getStructureWithPieceAt(pos, Scp575.HAUNTS);
-        if (!start.isValid()) return null;
+        return start.isValid() ? hauntKey(level, start) : null;
+    }
+
+    static String hauntKey(ServerLevel level, StructureStart start) {
         ResourceLocation id = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure());
         return (id == null ? "?" : id.toString()) + "@" + start.getChunkPos().toLong();
     }

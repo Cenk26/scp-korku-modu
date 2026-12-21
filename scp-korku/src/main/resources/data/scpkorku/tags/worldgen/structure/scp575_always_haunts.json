@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:igloo",
+      "required": false
+    },
+    {
+      "id": "scpkorku:facility",
+      "required": false
+    }
+  ]
+}
