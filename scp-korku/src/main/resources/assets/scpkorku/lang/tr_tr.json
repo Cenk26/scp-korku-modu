@@ -10,6 +10,7 @@
   "entity.scpkorku.frozen_statue": "Donmuş Beden",
   "effect.scpkorku.red_ice_infection": "SCP-009 Enfeksiyonu",
   "block.scpkorku.bone_remains": "Kemik Kalıntısı",
+  "block.scpkorku.bone_pile": "Kemik Yığını",
   "block.scpkorku.calcium_plaster": "Kalsiyum Sıvası",
   "effect.scpkorku.predatory_darkness": "Yırtıcı Karanlık",
 
@@ -21,6 +22,7 @@
   "tooltip.scpkorku.sample_container": "Kırmızı Buz'a sağ tıkla: buhar çıkarmadan kaba al. Kap uzun dayanmaz.",
   "tooltip.scpkorku.filled_sample_container": "Soğutuculu, kapalı bir odaya bırak. Kap 3 dakika dayanır; sıcakta çok daha az.",
   "tooltip.scpkorku.bone_remains": "Ezilmiş kemik ve diş tozu. Karanlıkta bir şey burada beslenmiş.",
+  "tooltip.scpkorku.bone_pile": "Kafatasları, uzun kemikler. Hiçbirinde et, deri ya da diş izi yok.",
   "tooltip.scpkorku.calcium_plaster": "SCP-575 içinden geçemez.",
   "block.scpkorku.darkened_light": "Kararmış Işık",
   "block.scpkorku.darkened_light.dim": "Sönük %s",

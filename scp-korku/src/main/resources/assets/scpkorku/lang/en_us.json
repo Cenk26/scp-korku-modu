@@ -10,6 +10,7 @@
   "entity.scpkorku.frozen_statue": "Frozen Body",
   "effect.scpkorku.red_ice_infection": "SCP-009 Infection",
   "block.scpkorku.bone_remains": "Bone Remains",
+  "block.scpkorku.bone_pile": "Bone Pile",
   "block.scpkorku.calcium_plaster": "Calcium Plaster",
   "effect.scpkorku.predatory_darkness": "Predatory Darkness",
 
@@ -21,6 +22,7 @@
   "tooltip.scpkorku.sample_container": "Right-click Red Ice to take it without vapor. The container won't last long.",
   "tooltip.scpkorku.filled_sample_container": "Release it in a closed room with a Cooler. The glass lasts 3 minutes, far less in heat.",
   "tooltip.scpkorku.bone_remains": "Crushed bone and tooth dust. Something has been feeding here in the dark.",
+  "tooltip.scpkorku.bone_pile": "Skulls, long bones. Not a scrap of flesh, skin or a tooth mark on any of them.",
   "tooltip.scpkorku.calcium_plaster": "SCP-575 cannot pass through it.",
   "block.scpkorku.darkened_light": "Darkened Light",
   "block.scpkorku.darkened_light.dim": "Dimmed %s",

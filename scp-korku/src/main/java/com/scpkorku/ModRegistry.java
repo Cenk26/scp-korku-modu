@@ -6,6 +6,7 @@ import com.scpkorku.casefile.EvidenceBlockEntity;
 import com.scpkorku.casefile.FacilityMainPiece;
 import com.scpkorku.casefile.FacilityStructure;
 import com.scpkorku.casefile.FacilitySurfacePiece;
+import com.scpkorku.casefile.TesisPiece;
 import com.scpkorku.casefile.OutsideFacilityFilter;
 import com.scpkorku.scp009.CoolerBlock;
 import com.scpkorku.scp009.FilledSampleContainerItem;
@@ -105,6 +106,9 @@ public final class ModRegistry {
             STRUCTURE_PIECES.register("facility_surface", () -> (StructurePieceType.ContextlessType) FacilitySurfacePiece::new);
     public static final RegistryObject<StructurePieceType> FACILITY_MAIN =
             STRUCTURE_PIECES.register("facility_main", () -> (StructurePieceType.ContextlessType) FacilityMainPiece::new);
+    /** Tesisin şablon parçası (kullanıcının atölyede yaptığı). */
+    public static final RegistryObject<StructurePieceType> TESIS =
+            STRUCTURE_PIECES.register("tesis", () -> (StructurePieceType.StructureTemplateType) TesisPiece::new);
     public static final RegistryObject<PlacementModifierType<OutsideFacilityFilter>> OUTSIDE_FACILITY =
             PLACEMENTS.register("outside_facility", () -> () -> OutsideFacilityFilter.CODEC);
 
@@ -154,6 +158,10 @@ public final class ModRegistry {
     public static final RegistryObject<Block> BONE_REMAINS = BLOCKS.register("bone_remains", BoneRemainsBlock::new);
     public static final RegistryObject<Item> BONE_REMAINS_ITEM = ITEMS.register("bone_remains",
             () -> tooltipBlockItem(BONE_REMAINS.get(), Rarity.COMMON, "tooltip.scpkorku.bone_remains", ChatFormatting.GRAY));
+    /** Büyük kemik yığını (3x3): yuvayı belli eder, yapı başına bir. */
+    public static final RegistryObject<Block> BONE_PILE = BLOCKS.register("bone_pile", com.scpkorku.scp575.BonePileBlock::new);
+    public static final RegistryObject<Item> BONE_PILE_ITEM = ITEMS.register("bone_pile",
+            () -> new com.scpkorku.scp575.BonePileBlock.Item(BONE_PILE.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
     /** Kalsiyum sıvası: kemik tozuyla yapılan ucuz kalsiyum bloğu. SCP-575 içinden geçemez (scp575_calcium etiketi). */
     public static final RegistryObject<Block> CALCIUM_PLASTER = BLOCKS.register("calcium_plaster",
             () -> new Block(Block.Properties.of().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
@@ -287,6 +295,7 @@ public final class ModRegistry {
                 out.accept(GAS_MASK.get());
                 out.accept(HAZMAT_BOOTS.get());
                 out.accept(BONE_REMAINS_ITEM.get());
+                out.accept(BONE_PILE_ITEM.get());
                 out.accept(CALCIUM_PLASTER_ITEM.get());
                 out.accept(DIVING_SUIT.get());
             })

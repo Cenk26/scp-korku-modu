@@ -3,11 +3,16 @@ package com.scpkorku.casefile;
 import com.mojang.serialization.Codec;
 import com.scpkorku.ModRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
+
+import com.scpkorku.ScpKorku;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 import java.util.Arrays;
 import java.util.Optional;
@@ -17,22 +22,33 @@ import java.util.Optional;
  * gereken bir yer; SCP: Containment Breach gibi). Yüzeyde yalnızca küçük bir "pompa istasyonu" ve iki havalandırma bacası
  * görünür. Vaka panosu giriş bölgesindeki vaka odasındadır. Aynı zamanda bir SCP-575 yuvasıdır.
  *
- * <p>Blokları {@link FacilityMainPiece} (yer altı) ve {@link FacilitySurfacePiece} (istasyon, merdiven, bacalar);
- * planı {@link FacilityPlan}; sıklığı {@code worldgen/structure_set/facilities.json}. Denemek için:
+ * <p>2026-12-21'den beri tesis kullanıcının Tesis Atölyesi'nde yaptığı iki şablondan kurulur ({@link TesisPiece}:
+ * {@code structures/tesis/muhafaza.nbt} ve {@code yuzey.nbt}); ilk taslağı {@link TesisTaslak} üretti. Eski dev tesisin
+ * kodu ({@link FacilityMainPiece}, {@link FacilitySurfacePiece}, {@link FacilityPlan}) eski dünyalardaki tesisler
+ * yüklenebilsin diye duruyor. Sıklığı {@code worldgen/structure_set/facilities.json}. Denemek için:
  * {@code /locate structure scpkorku:facility} (istasyona götürür).</p>
  */
 public class FacilityStructure extends Structure {
     public static final Codec<FacilityStructure> CODEC = simpleCodec(FacilityStructure::new);
 
-    /** Yapının başladığı chunk'ın yerleşkedeki yeri: merdiven. Yapı bu chunk'tan en çok 8 chunk uzağa gidebilir. */
-    private static final int AT_X = FacilityPlan.SHAFT_X + 5, AT_Z = FacilityBuilder.FRONT + FacilityPlan.SHAFT_Z + 5;
-    /** Tesisin tavanıyla en alçak yüzey arasında en az bu kadar toprak kalsın (en yüksek oda 12 blok). */
-    private static final int COVER = 22;
     private static final int STEP = 20;
 
     public FacilityStructure(StructureSettings settings) {
         super(settings);
     }
+
+    /** Kullanıcının şablonları: muhafaza yerin {@link #DEPTH} blok altında, yüzey onun üstünde. */
+    static final ResourceLocation MUHAFAZA = new ResourceLocation(ScpKorku.MODID, "tesis/muhafaza"),
+            YUZEY = new ResourceLocation(ScpKorku.MODID, "tesis/yuzey");
+    /**
+     * Muhafaza şablonunun köşesine göre: yüzey şablonunun köşesi ve merdivenin ortası (Tesis Atölyesi'ndeki structure
+     * block'ların yerinden; kullanıcı onları taşırsa bunlar da değişir).
+     */
+    private static final BlockPos YUZEY_AT = new BlockPos(-2, 24, 28), SHAFT = new BlockPos(17, 0, 41);
+    /** Muhafazanın tabanından yüzeye; şablonlar bu derinliğe göre yapıldı. */
+    private static final int DEPTH = 32;
+    /** Muhafazanın tavanı (en yüksek oda) tabandan bu kadar yukarıda; üstünde en az {@link #COVER_MIN} blok toprak kalsın. */
+    private static final int CEILING = 8, COVER_MIN = 5;
 
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext ctx) {
@@ -48,23 +64,19 @@ public class FacilityStructure extends Structure {
         Arrays.sort(sorted);
         if (sorted[4] - sorted[0] > 8) return Optional.empty();
         int ground = sorted[2];
-        for (Direction facing : Direction.Plane.HORIZONTAL.shuffledCopy(ctx.random())) {
-            // Yerel (AT_X, AT_Z) bu chunk'a gelsin; "içeri" facing yönüdür
-            int w = FacilityBuilder.W, d = FacilityBuilder.D;
-            int along = facing.getAxisDirection() == Direction.AxisDirection.POSITIVE ? -AT_Z : AT_Z - (d - 1);
-            boolean alongX = facing.getAxis() == Direction.Axis.X;
-            int x = cx + (alongX ? along : -AT_X), z = cz + (alongX ? -AT_X : along);
-            int low = lowest(ctx, x, z, alongX ? d : w, alongX ? w : d);
-            int turns = Math.max(2, Mth.ceil((ground - (low - COVER)) / (float) FacilityBuilder.TURN));
-            int depth = turns * FacilityBuilder.TURN, floor = ground - depth;
-            if (turns > 7 || floor < ctx.heightAccessor().getMinBuildHeight() + 10) continue;
-            long seed = ctx.random().nextLong();
-            return Optional.of(new GenerationStub(new BlockPos(cx, ground, cz), builder -> {
-                builder.addPiece(new FacilityMainPiece(seed, x, floor, z, facing, depth));
-                builder.addPiece(new FacilitySurfacePiece(seed, x, floor, z, facing, depth));
-            }));
-        }
-        return Optional.empty();
+        // Merdivenin ortası bu chunk'ın ortasına gelsin
+        Rotation rotation = Rotation.getRandom(ctx.random());
+        BlockPos shaft = SHAFT.rotate(rotation);
+        BlockPos at = new BlockPos(cx + 8 - shaft.getX(), ground - DEPTH, cz + 8 - shaft.getZ());
+        if (at.getY() < ctx.heightAccessor().getMinBuildHeight() + 10) return Optional.empty();
+        StructureTemplateManager templates = ctx.structureTemplateManager();
+        BoundingBox below = templates.getOrCreate(MUHAFAZA).getBoundingBox(new StructurePlaceSettings().setRotation(rotation), at);
+        if (lowest(ctx, below.minX(), below.minZ(), below.getXSpan(), below.getZSpan()) < at.getY() + CEILING + COVER_MIN) return Optional.empty();
+        BlockPos top = at.offset(YUZEY_AT.rotate(rotation));
+        return Optional.of(new GenerationStub(new BlockPos(cx + 8, ground, cz + 8), builder -> {
+            builder.addPiece(new TesisPiece(templates, MUHAFAZA, at, rotation, false));
+            builder.addPiece(new TesisPiece(templates, YUZEY, top, rotation, true));
+        }));
     }
 
     /** Tesisin üstündeki en alçak yer (göl ve denizin dibi dahil). */
