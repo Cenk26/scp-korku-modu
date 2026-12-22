@@ -35,6 +35,10 @@ Ortak dosyalara yalnızca kendi satırlarını ekle, var olanları taşıma ya d
 
 Aynı anda iki kişi SCP eklerse bu ortak dosyalarda çakışma çıkabilir. Çözümü basittir: iki tarafın satırlarını da tut, JSON ve `List.of` içindeki virgüllere dikkat et.
 
+## Hangi SCP?
+
+Seçim ölçütleri [SCP_SECIM_KILAVUZU.md](SCP_SECIM_KILAVUZU.md) dosyasında.
+
 ## Kurallar
 
 - SCP'lerin tedavisi yoktur.
