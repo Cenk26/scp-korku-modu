@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=true": {
+      "model": "scpkorku:block/scp3000_flesh"
+    },
+    "waterlogged=false": {
+      "model": "scpkorku:block/scp3000_flesh"
+    }
+  }
+}

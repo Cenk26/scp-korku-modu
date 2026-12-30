@@ -1,0 +1,78 @@
+{
+  "ambientocclusion": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "white_cloth": "scpkorku:block/memory/white_cloth",
+    "particle": "scpkorku:block/memory/white_cloth"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#white_cloth"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#white_cloth"
+        }
+      }
+    }
+  ]
+}

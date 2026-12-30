@@ -1,0 +1,147 @@
+{
+  "ambientocclusion": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "kilim": "scpkorku:block/memory/kilim",
+    "wood_dark": "scpkorku:block/memory/wood_dark",
+    "particle": "scpkorku:block/memory/kilim"
+  },
+  "elements": [
+    {
+      "from": [
+        -14,
+        0,
+        15.3
+      ],
+      "to": [
+        30,
+        26,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#kilim"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#kilim"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            16.0
+          ],
+          "texture": "#kilim"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0.7,
+            16.0
+          ],
+          "texture": "#kilim"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            0.7
+          ],
+          "texture": "#kilim"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            0.7
+          ],
+          "texture": "#kilim"
+        }
+      }
+    },
+    {
+      "from": [
+        -15,
+        26,
+        14.8
+      ],
+      "to": [
+        31,
+        27,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#wood_dark"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4
+          ],
+          "texture": "#wood_dark"
+        },
+        "west": {
+          "uv": [
+            5,
+            3,
+            6.2,
+            4
+          ],
+          "texture": "#wood_dark"
+        },
+        "east": {
+          "uv": [
+            5,
+            3,
+            6.2,
+            4
+          ],
+          "texture": "#wood_dark"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4.2
+          ],
+          "texture": "#wood_dark"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4.2
+          ],
+          "texture": "#wood_dark"
+        }
+      }
+    }
+  ]
+}

@@ -193,7 +193,7 @@ class DiverGoal extends Goal {
         double dist = diver.distanceTo(target);
         diver.setReaching(diver.getMood() == DiverEntity.Mood.PLEAD && dist < 5.0);
         if (dist < 12.0 && !diver.isGliding()) {
-            if (talkIn <= 0 && (diver.hasIdentity() ? diver.speakPersonally(target) : diver.say(group, 8))) talkIn = 110 + diver.getRandom().nextInt(90);
+            if (talkIn <= 0 && (diver.knows(target) ? diver.speakPersonally(target) : diver.say(group, 8))) talkIn = 110 + diver.getRandom().nextInt(90);
             if (--patience <= 0) {
                 patience = 30 * 20;
                 if (diver.getRandom().nextInt(3) == 0) becomeForceful();

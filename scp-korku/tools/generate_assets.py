@@ -7,6 +7,7 @@ import zlib
 
 import scp1861_interior
 import scp1861_textures
+import scp3000_assets
 import scp990_assets
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
@@ -493,9 +494,9 @@ def main():
                {"exhaustion": 0.1, "message_id": "scpkorku.predatory_darkness", "scaling": "never"})
     for tag in ("bypasses_armor", "no_knockback"):
         write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", tag + ".json"),
-                   {"replace": False, "values": ["scpkorku:red_ice", "scpkorku:scp1861_drown", "scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
+                   {"replace": False, "values": ["scpkorku:red_ice", "scpkorku:scp1861_drown", "scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried", "scpkorku:scp3000", "scpkorku:scp3000_raw"]})
     write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", "bypasses_invulnerability.json"),
-               {"replace": False, "values": ["scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
+               {"replace": False, "values": ["scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried", "scpkorku:scp3000", "scpkorku:scp3000_raw"]})
 
     # tarifler
     r = os.path.join(d, "recipes")
@@ -525,6 +526,7 @@ def main():
     red_ice_cave(d)
     scp575(d)
     scp1861(tex)
+    scp3000_assets.generate(ASSETS, DATA, write_png, write_json)
     scp990_assets.generate(ASSETS, DATA, write_png, write_json)
     print("ok")
 

@@ -18,6 +18,16 @@ import com.scpkorku.scp1861.DivingSuitItem;
 import com.scpkorku.scp1861.InteriorBlock;
 import com.scpkorku.scp1861.RemainsEntity;
 import com.scpkorku.scp1861.SubmarineEntity;
+import com.scpkorku.scp3000.AmnesticCloud;
+import com.scpkorku.scp3000.AmnesticItem;
+import com.scpkorku.scp3000.FleshBlock;
+import com.scpkorku.scp3000.HeadEntity;
+import com.scpkorku.scp3000.JellyBlock;
+import com.scpkorku.scp3000.MemoryPersonEntity;
+import com.scpkorku.scp3000.MemoryPropBlock;
+import com.scpkorku.scp3000.MemoryWallBlock;
+import com.scpkorku.scp3000.ThrownAmnestic;
+import com.scpkorku.scp3000.TrenchFeature;
 import com.scpkorku.scp575.BoneRemainsBlock;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
 import com.scpkorku.scp990.DreamBlock;
@@ -41,6 +51,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.GameRules;
@@ -50,6 +61,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.MapColor;
@@ -76,6 +89,8 @@ public final class ModRegistry {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ID);
+
     public static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS = DeferredRegister.create(Registries.CHUNK_GENERATOR, ID);
 
     // ---- SCP-009 ----
@@ -236,6 +251,87 @@ public final class ModRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP1861_RAIN =
             GameRules.register("scp1861Rain", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
+    // ---- SCP-3000 ----
+    /** Dünyadaki tek hendeği oyar (bütün üst dünya biyomlarına eklenir, bkz. forge/biome_modifier/scp3000_trench.json). */
+    public static final RegistryObject<Feature<NoneFeatureConfiguration>> SCP3000_TRENCH = FEATURES.register("scp3000_trench", TrenchFeature::new);
+    /** Gövdenin görünmez çarpışması. Eşyası yok. */
+    public static final RegistryObject<Block> SCP3000_FLESH = BLOCKS.register("scp3000_flesh", FleshBlock::new);
+    /** Kaydedilmez: yuvasına Scp3000Events yeniden koyar. */
+    public static final RegistryObject<EntityType<HeadEntity>> SCP3000_HEAD = ENTITIES.register("scp3000_head",
+            () -> EntityType.Builder.<HeadEntity>of(HeadEntity::new, MobCategory.MISC)
+                    .sized(4.5F, 3.2F).clientTrackingRange(8).updateInterval(1).fireImmune().noSave().noSummon().build(ID + ":scp3000_head"));
+
+    public static final ResourceKey<DamageType> SCP3000_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp3000"));
+
+    public static final RegistryObject<SoundEvent> SCP3000_HUM = sound("scp3000.hum");
+    public static final RegistryObject<SoundEvent> SCP3000_GILLS = sound("scp3000.gills");
+    public static final RegistryObject<SoundEvent> SCP3000_STRIKE = sound("scp3000.strike");
+    public static final RegistryObject<SoundEvent> SCP3000_BITE = sound("scp3000.bite");
+    public static final RegistryObject<SoundEvent> SCP3000_SWALLOW = sound("scp3000.swallow");
+    public static final RegistryObject<SoundEvent> SCP3000_RETREAT = sound("scp3000.retreat");
+    public static final RegistryObject<SoundEvent> SCP3000_HEARTBEAT = sound("scp3000.heartbeat");
+    public static final RegistryObject<SoundEvent> SCP3000_WHISPER = sound("scp3000.whisper");
+    public static final RegistryObject<SoundEvent> SCP3000_SEEP = sound("scp3000.seep");
+    public static final RegistryObject<SoundEvent> SCP3000_PLEA = sound("scp3000.plea");
+    public static final RegistryObject<SoundEvent> SCP3000_SCREAM = sound("scp3000.scream");
+    /** Hiç yaşamadığın anılardaki tanımadığın insanlar (bkz. scp3000.MemoryScenes). Kaydedilmez. */
+    /** Anıların eşyaları ve duvar kaplamaları; eşya olarak yoktur. */
+    public static final RegistryObject<Block> MEMORY_PROP = BLOCKS.register("memory_prop", MemoryPropBlock::new);
+    public static final RegistryObject<Block> MEMORY_WALL = BLOCKS.register("memory_wall", MemoryWallBlock::new);
+    public static final RegistryObject<EntityType<MemoryPersonEntity>> MEMORY_PERSON = ENTITIES.register("memory_person",
+            () -> EntityType.Builder.<MemoryPersonEntity>of(MemoryPersonEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.8F).clientTrackingRange(6).updateInterval(2).noSave().noSummon().build(ID + ":memory_person"));
+    /** Anıların sesleri: okulda çocuklar, beşikte müzik kutusu, cenazede çan... (vanilla seslerden, sounds.json). */
+    public static final RegistryObject<SoundEvent> MEM_MONITOR = sound("scp3000.mem.monitor");
+    public static final RegistryObject<SoundEvent> MEM_FLATLINE = sound("scp3000.mem.flatline");
+    public static final RegistryObject<SoundEvent> MEM_BREATH = sound("scp3000.mem.breath");
+    public static final RegistryObject<SoundEvent> MEM_DOCTORS = sound("scp3000.mem.doctors");
+    public static final RegistryObject<SoundEvent> MEM_RAILS = sound("scp3000.mem.rails");
+    public static final RegistryObject<SoundEvent> MEM_WHISTLE = sound("scp3000.mem.whistle");
+    public static final RegistryObject<SoundEvent> MEM_APPLAUSE = sound("scp3000.mem.applause");
+    public static final RegistryObject<SoundEvent> MEM_KNOCKS = sound("scp3000.mem.knocks");
+    public static final RegistryObject<SoundEvent> MEM_COUGH = sound("scp3000.mem.cough");
+    public static final RegistryObject<SoundEvent> MEM_FIRE = sound("scp3000.mem.fire");
+    public static final RegistryObject<SoundEvent> MEM_WIND = sound("scp3000.mem.wind");
+    public static final RegistryObject<SoundEvent> MEM_RADIO = sound("scp3000.mem.radio");
+    public static final RegistryObject<SoundEvent> MEM_WALTZ = sound("scp3000.mem.waltz");
+    public static final RegistryObject<SoundEvent> MEM_GUESTS = sound("scp3000.mem.guests");
+    public static final RegistryObject<SoundEvent> MEM_TOAST = sound("scp3000.mem.toast");
+    public static final RegistryObject<SoundEvent> MEM_KIDS = sound("scp3000.mem.kids");
+    public static final RegistryObject<SoundEvent> MEM_GIGGLE = sound("scp3000.mem.giggle");
+    public static final RegistryObject<SoundEvent> MEM_BELL = sound("scp3000.mem.bell");
+    public static final RegistryObject<SoundEvent> MEM_TOLL = sound("scp3000.mem.toll");
+    public static final RegistryObject<SoundEvent> MEM_SOB = sound("scp3000.mem.sob");
+    public static final RegistryObject<SoundEvent> MEM_ORGAN = sound("scp3000.mem.organ");
+    public static final RegistryObject<SoundEvent> MEM_CHIME = sound("scp3000.mem.chime");
+    public static final RegistryObject<SoundEvent> MEM_GIANT = sound("scp3000.mem.giant");
+    public static final RegistryObject<SoundEvent> MEM_MURMUR = sound("scp3000.mem.murmur");
+    public static final RegistryObject<SoundEvent> MEM_CLINK = sound("scp3000.mem.clink");
+    public static final RegistryObject<SoundEvent> MEM_CLOCK = sound("scp3000.mem.clock");
+    public static final RegistryObject<SoundEvent> MEM_LAUGH = sound("scp3000.mem.laugh");
+    public static final RegistryObject<SoundEvent> MEM_WAVE = sound("scp3000.mem.wave");
+    public static final RegistryObject<SoundEvent> MEM_CHALK = sound("scp3000.mem.chalk");
+    public static final RegistryObject<SoundEvent> MEM_BIRD = sound("scp3000.mem.bird");
+    public static final RegistryObject<SoundEvent> MEM_RAIN = sound("scp3000.mem.rain");
+    /** Y-909: tok başın sızdırdığı sıvının birikintisi; boş şişeyle toplanır. */
+    public static final RegistryObject<Block> Y909_BLOB = BLOCKS.register("y909_blob", JellyBlock::new);
+    /** Şişedeki Y-909: simya standında hafıza silici iksire dönüşür; çiğ içen kendini unutup ölür. */
+    public static final RegistryObject<Item> Y909_BOTTLE = ITEMS.register("y909_bottle", () -> new AmnesticItem(AmnesticItem.Kind.RAW,
+            new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).craftRemainder(Items.GLASS_BOTTLE)));
+    public static final RegistryObject<Item> AMNESTIC = ITEMS.register("amnestic", () -> new AmnesticItem(AmnesticItem.Kind.POTION,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).craftRemainder(Items.GLASS_BOTTLE)));
+    public static final RegistryObject<Item> SPLASH_AMNESTIC = ITEMS.register("splash_amnestic", () -> new AmnesticItem(AmnesticItem.Kind.SPLASH,
+            new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<EntityType<ThrownAmnestic>> THROWN_AMNESTIC = ENTITIES.register("thrown_amnestic",
+            () -> EntityType.Builder.<ThrownAmnestic>of(ThrownAmnestic::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10).build(ID + ":thrown_amnestic"));
+    public static final RegistryObject<EntityType<AmnesticCloud>> AMNESTIC_CLOUD = ENTITIES.register("amnestic_cloud",
+            () -> EntityType.Builder.<AmnesticCloud>of(AmnesticCloud::new, MobCategory.MISC)
+                    .sized(6.0F, 0.5F).clientTrackingRange(10).updateInterval(Integer.MAX_VALUE).fireImmune().build(ID + ":amnestic_cloud"));
+    public static final ResourceKey<DamageType> SCP3000_RAW_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp3000_raw"));
+
     // ---- SCP-990 ----
     /** Rüyadaki tepe ve şehir (bkz. scp990.Overlook). Blokların eşyası yok. */
     public static final RegistryObject<Codec<DreamGenerator>> SCP990_GENERATOR = GENERATORS.register("scp990_dream", () -> DreamGenerator.CODEC);
@@ -274,6 +370,9 @@ public final class ModRegistry {
                 out.accept(BONE_REMAINS_ITEM.get());
                 out.accept(CALCIUM_PLASTER_ITEM.get());
                 out.accept(DIVING_SUIT.get());
+                out.accept(Y909_BOTTLE.get());
+                out.accept(AMNESTIC.get());
+                out.accept(SPLASH_AMNESTIC.get());
             })
             .build());
 
@@ -308,6 +407,7 @@ public final class ModRegistry {
         TABS.register(modBus);
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
+        FEATURES.register(modBus);
         GENERATORS.register(modBus);
     }
 }

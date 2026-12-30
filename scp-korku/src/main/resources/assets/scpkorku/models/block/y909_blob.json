@@ -1,0 +1,144 @@
+{
+  "textures": {
+    "jelly": "scpkorku:block/y909_blob",
+    "particle": "scpkorku:block/y909_blob"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        3,
+        14
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#jelly"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#jelly"
+        },
+        "north": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#jelly"
+        },
+        "south": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#jelly"
+        },
+        "west": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#jelly"
+        },
+        "east": {
+          "uv": [
+            2,
+            13,
+            14,
+            16
+          ],
+          "texture": "#jelly"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        3,
+        5
+      ],
+      "to": [
+        11,
+        5,
+        12
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            4,
+            5,
+            11,
+            12
+          ],
+          "texture": "#jelly"
+        },
+        "down": {
+          "uv": [
+            4,
+            5,
+            11,
+            12
+          ],
+          "texture": "#jelly"
+        },
+        "north": {
+          "uv": [
+            4,
+            11,
+            11,
+            13
+          ],
+          "texture": "#jelly"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            11,
+            13
+          ],
+          "texture": "#jelly"
+        },
+        "west": {
+          "uv": [
+            4,
+            11,
+            11,
+            13
+          ],
+          "texture": "#jelly"
+        },
+        "east": {
+          "uv": [
+            4,
+            11,
+            11,
+            13
+          ],
+          "texture": "#jelly"
+        }
+      }
+    }
+  ]
+}

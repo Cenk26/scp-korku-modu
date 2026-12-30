@@ -1,6 +1,7 @@
 package com.scpkorku.scp1861;
 
 import com.scpkorku.ModRegistry;
+import com.scpkorku.scp3000.Amnesia;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -219,8 +220,13 @@ public class DiverEntity extends PathfinderMob {
 
     /** Karşısındakine kendi adıyla konuşur; eski kendisine başka şeyler söyler. */
     boolean speakPersonally(Player to) {
-        if (identity == null) return false;
+        if (!knows(to)) return false;
         return identity.id().equals(to.getUUID()) ? say("self", identity.keepsake() == null ? 7 : 8) : say("friend", 6);
+    }
+
+    /** Adını taşıyan dalgıç, hafıza silici iksir içmiş birini tanımaz; ona öteki dalgıçlar gibi davranır. */
+    boolean knows(Player to) {
+        return identity != null && !Amnesia.isStranger(to);
     }
 
     boolean hasIdentity() {

@@ -1,0 +1,215 @@
+{
+  "ambientocclusion": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "white_cloth": "scpkorku:block/memory/white_cloth",
+    "patchwork": "scpkorku:block/memory/patchwork",
+    "particle": "scpkorku:block/memory/white_cloth"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            3
+          ],
+          "texture": "#white_cloth"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#white_cloth"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            16.0
+          ],
+          "texture": "#white_cloth"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        3,
+        1
+      ],
+      "to": [
+        16,
+        4.2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4.2
+          ],
+          "texture": "#patchwork"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            3,
+            16.0,
+            4.2
+          ],
+          "texture": "#patchwork"
+        },
+        "west": {
+          "uv": [
+            2,
+            3,
+            16,
+            4.2
+          ],
+          "texture": "#patchwork"
+        },
+        "east": {
+          "uv": [
+            2,
+            3,
+            16,
+            4.2
+          ],
+          "texture": "#patchwork"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            16
+          ],
+          "texture": "#patchwork"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            2,
+            16.0,
+            16
+          ],
+          "texture": "#patchwork"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4.2,
+        4
+      ],
+      "to": [
+        12,
+        4.9,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            6,
+            16,
+            6.7
+          ],
+          "texture": "#patchwork"
+        },
+        "south": {
+          "uv": [
+            8,
+            6,
+            16,
+            6.7
+          ],
+          "texture": "#patchwork"
+        },
+        "west": {
+          "uv": [
+            7,
+            6,
+            16,
+            6.7
+          ],
+          "texture": "#patchwork"
+        },
+        "east": {
+          "uv": [
+            7,
+            6,
+            16,
+            6.7
+          ],
+          "texture": "#patchwork"
+        },
+        "up": {
+          "uv": [
+            8,
+            6,
+            16,
+            15
+          ],
+          "texture": "#patchwork"
+        },
+        "down": {
+          "uv": [
+            8,
+            6,
+            16,
+            15
+          ],
+          "texture": "#patchwork"
+        }
+      }
+    }
+  ]
+}

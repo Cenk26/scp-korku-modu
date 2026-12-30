@@ -1,0 +1,353 @@
+{
+  "ambientocclusion": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "leather": "scpkorku:block/memory/leather",
+    "wood_light": "scpkorku:block/memory/wood_light",
+    "stripe_red": "scpkorku:block/memory/stripe_red",
+    "leaves": "scpkorku:block/memory/leaves",
+    "particle": "scpkorku:block/memory/leather"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        4
+      ],
+      "to": [
+        13,
+        6,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            10,
+            6
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            10,
+            6
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            8,
+            6
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            8,
+            6
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            10,
+            8
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "from": [
+        2.6,
+        6,
+        3.6
+      ],
+      "to": [
+        13.4,
+        7,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            3,
+            15.8,
+            4
+          ],
+          "texture": "#wood_light"
+        },
+        "south": {
+          "uv": [
+            5,
+            3,
+            15.8,
+            4
+          ],
+          "texture": "#wood_light"
+        },
+        "west": {
+          "uv": [
+            5,
+            3,
+            13.8,
+            4
+          ],
+          "texture": "#wood_light"
+        },
+        "east": {
+          "uv": [
+            5,
+            3,
+            13.8,
+            4
+          ],
+          "texture": "#wood_light"
+        },
+        "up": {
+          "uv": [
+            5,
+            3,
+            15.8,
+            11.8
+          ],
+          "texture": "#wood_light"
+        },
+        "down": {
+          "uv": [
+            5,
+            3,
+            15.8,
+            11.8
+          ],
+          "texture": "#wood_light"
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        7,
+        7.4
+      ],
+      "to": [
+        8.6,
+        11,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            10
+          ],
+          "texture": "#wood_light"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            10
+          ],
+          "texture": "#wood_light"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            10
+          ],
+          "texture": "#wood_light"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            10
+          ],
+          "texture": "#wood_light"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            7.2
+          ],
+          "texture": "#wood_light"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            7.2
+          ],
+          "texture": "#wood_light"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        6.4,
+        5
+      ],
+      "to": [
+        8,
+        8,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            9,
+            16,
+            10.6
+          ],
+          "texture": "#stripe_red"
+        },
+        "south": {
+          "uv": [
+            12,
+            9,
+            16,
+            10.6
+          ],
+          "texture": "#stripe_red"
+        },
+        "west": {
+          "uv": [
+            10,
+            9,
+            16,
+            10.6
+          ],
+          "texture": "#stripe_red"
+        },
+        "east": {
+          "uv": [
+            10,
+            9,
+            16,
+            10.6
+          ],
+          "texture": "#stripe_red"
+        },
+        "up": {
+          "uv": [
+            12,
+            9,
+            16,
+            15
+          ],
+          "texture": "#stripe_red"
+        },
+        "down": {
+          "uv": [
+            12,
+            9,
+            16,
+            15
+          ],
+          "texture": "#stripe_red"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        6,
+        6
+      ],
+      "to": [
+        11.4,
+        11,
+        7.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            11,
+            5.4,
+            16
+          ],
+          "texture": "#leaves"
+        },
+        "south": {
+          "uv": [
+            4,
+            11,
+            5.4,
+            16
+          ],
+          "texture": "#leaves"
+        },
+        "west": {
+          "uv": [
+            4,
+            11,
+            5.4,
+            16
+          ],
+          "texture": "#leaves"
+        },
+        "east": {
+          "uv": [
+            4,
+            11,
+            5.4,
+            16
+          ],
+          "texture": "#leaves"
+        },
+        "up": {
+          "uv": [
+            4,
+            12,
+            5.4,
+            13.4
+          ],
+          "texture": "#leaves"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            5.4,
+            13.4
+          ],
+          "texture": "#leaves"
+        }
+      }
+    }
+  ]
+}

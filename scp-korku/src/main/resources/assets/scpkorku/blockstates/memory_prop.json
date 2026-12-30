@@ -1,0 +1,1084 @@
+{
+  "variants": {
+    "facing=north,kind=desk": {
+      "model": "scpkorku:block/memory/desk"
+    },
+    "facing=east,kind=desk": {
+      "model": "scpkorku:block/memory/desk",
+      "y": 90
+    },
+    "facing=south,kind=desk": {
+      "model": "scpkorku:block/memory/desk",
+      "y": 180
+    },
+    "facing=west,kind=desk": {
+      "model": "scpkorku:block/memory/desk",
+      "y": 270
+    },
+    "facing=north,kind=bench": {
+      "model": "scpkorku:block/memory/bench"
+    },
+    "facing=east,kind=bench": {
+      "model": "scpkorku:block/memory/bench",
+      "y": 90
+    },
+    "facing=south,kind=bench": {
+      "model": "scpkorku:block/memory/bench",
+      "y": 180
+    },
+    "facing=west,kind=bench": {
+      "model": "scpkorku:block/memory/bench",
+      "y": 270
+    },
+    "facing=north,kind=teacher_desk": {
+      "model": "scpkorku:block/memory/teacher_desk"
+    },
+    "facing=east,kind=teacher_desk": {
+      "model": "scpkorku:block/memory/teacher_desk",
+      "y": 90
+    },
+    "facing=south,kind=teacher_desk": {
+      "model": "scpkorku:block/memory/teacher_desk",
+      "y": 180
+    },
+    "facing=west,kind=teacher_desk": {
+      "model": "scpkorku:block/memory/teacher_desk",
+      "y": 270
+    },
+    "facing=north,kind=globe": {
+      "model": "scpkorku:block/memory/globe"
+    },
+    "facing=east,kind=globe": {
+      "model": "scpkorku:block/memory/globe",
+      "y": 90
+    },
+    "facing=south,kind=globe": {
+      "model": "scpkorku:block/memory/globe",
+      "y": 180
+    },
+    "facing=west,kind=globe": {
+      "model": "scpkorku:block/memory/globe",
+      "y": 270
+    },
+    "facing=north,kind=board": {
+      "model": "scpkorku:block/memory/board"
+    },
+    "facing=east,kind=board": {
+      "model": "scpkorku:block/memory/board",
+      "y": 90
+    },
+    "facing=south,kind=board": {
+      "model": "scpkorku:block/memory/board",
+      "y": 180
+    },
+    "facing=west,kind=board": {
+      "model": "scpkorku:block/memory/board",
+      "y": 270
+    },
+    "facing=north,kind=map": {
+      "model": "scpkorku:block/memory/map"
+    },
+    "facing=east,kind=map": {
+      "model": "scpkorku:block/memory/map",
+      "y": 90
+    },
+    "facing=south,kind=map": {
+      "model": "scpkorku:block/memory/map",
+      "y": 180
+    },
+    "facing=west,kind=map": {
+      "model": "scpkorku:block/memory/map",
+      "y": 270
+    },
+    "facing=north,kind=clock": {
+      "model": "scpkorku:block/memory/clock"
+    },
+    "facing=east,kind=clock": {
+      "model": "scpkorku:block/memory/clock",
+      "y": 90
+    },
+    "facing=south,kind=clock": {
+      "model": "scpkorku:block/memory/clock",
+      "y": 180
+    },
+    "facing=west,kind=clock": {
+      "model": "scpkorku:block/memory/clock",
+      "y": 270
+    },
+    "facing=north,kind=portrait": {
+      "model": "scpkorku:block/memory/portrait"
+    },
+    "facing=east,kind=portrait": {
+      "model": "scpkorku:block/memory/portrait",
+      "y": 90
+    },
+    "facing=south,kind=portrait": {
+      "model": "scpkorku:block/memory/portrait",
+      "y": 180
+    },
+    "facing=west,kind=portrait": {
+      "model": "scpkorku:block/memory/portrait",
+      "y": 270
+    },
+    "facing=north,kind=radiator": {
+      "model": "scpkorku:block/memory/radiator"
+    },
+    "facing=east,kind=radiator": {
+      "model": "scpkorku:block/memory/radiator",
+      "y": 90
+    },
+    "facing=south,kind=radiator": {
+      "model": "scpkorku:block/memory/radiator",
+      "y": 180
+    },
+    "facing=west,kind=radiator": {
+      "model": "scpkorku:block/memory/radiator",
+      "y": 270
+    },
+    "facing=north,kind=window_day": {
+      "model": "scpkorku:block/memory/window_day"
+    },
+    "facing=east,kind=window_day": {
+      "model": "scpkorku:block/memory/window_day",
+      "y": 90
+    },
+    "facing=south,kind=window_day": {
+      "model": "scpkorku:block/memory/window_day",
+      "y": 180
+    },
+    "facing=west,kind=window_day": {
+      "model": "scpkorku:block/memory/window_day",
+      "y": 270
+    },
+    "facing=north,kind=window_night": {
+      "model": "scpkorku:block/memory/window_night"
+    },
+    "facing=east,kind=window_night": {
+      "model": "scpkorku:block/memory/window_night",
+      "y": 90
+    },
+    "facing=south,kind=window_night": {
+      "model": "scpkorku:block/memory/window_night",
+      "y": 180
+    },
+    "facing=west,kind=window_night": {
+      "model": "scpkorku:block/memory/window_night",
+      "y": 270
+    },
+    "facing=north,kind=window_lit": {
+      "model": "scpkorku:block/memory/window_lit"
+    },
+    "facing=east,kind=window_lit": {
+      "model": "scpkorku:block/memory/window_lit",
+      "y": 90
+    },
+    "facing=south,kind=window_lit": {
+      "model": "scpkorku:block/memory/window_lit",
+      "y": 180
+    },
+    "facing=west,kind=window_lit": {
+      "model": "scpkorku:block/memory/window_lit",
+      "y": 270
+    },
+    "facing=north,kind=curtain": {
+      "model": "scpkorku:block/memory/curtain"
+    },
+    "facing=east,kind=curtain": {
+      "model": "scpkorku:block/memory/curtain",
+      "y": 90
+    },
+    "facing=south,kind=curtain": {
+      "model": "scpkorku:block/memory/curtain",
+      "y": 180
+    },
+    "facing=west,kind=curtain": {
+      "model": "scpkorku:block/memory/curtain",
+      "y": 270
+    },
+    "facing=north,kind=curtain_rose": {
+      "model": "scpkorku:block/memory/curtain_rose"
+    },
+    "facing=east,kind=curtain_rose": {
+      "model": "scpkorku:block/memory/curtain_rose",
+      "y": 90
+    },
+    "facing=south,kind=curtain_rose": {
+      "model": "scpkorku:block/memory/curtain_rose",
+      "y": 180
+    },
+    "facing=west,kind=curtain_rose": {
+      "model": "scpkorku:block/memory/curtain_rose",
+      "y": 270
+    },
+    "facing=north,kind=curtain_stage": {
+      "model": "scpkorku:block/memory/curtain_stage"
+    },
+    "facing=east,kind=curtain_stage": {
+      "model": "scpkorku:block/memory/curtain_stage",
+      "y": 90
+    },
+    "facing=south,kind=curtain_stage": {
+      "model": "scpkorku:block/memory/curtain_stage",
+      "y": 180
+    },
+    "facing=west,kind=curtain_stage": {
+      "model": "scpkorku:block/memory/curtain_stage",
+      "y": 270
+    },
+    "facing=north,kind=curtain_clinic": {
+      "model": "scpkorku:block/memory/curtain_clinic"
+    },
+    "facing=east,kind=curtain_clinic": {
+      "model": "scpkorku:block/memory/curtain_clinic",
+      "y": 90
+    },
+    "facing=south,kind=curtain_clinic": {
+      "model": "scpkorku:block/memory/curtain_clinic",
+      "y": 180
+    },
+    "facing=west,kind=curtain_clinic": {
+      "model": "scpkorku:block/memory/curtain_clinic",
+      "y": 270
+    },
+    "facing=north,kind=valance": {
+      "model": "scpkorku:block/memory/valance"
+    },
+    "facing=east,kind=valance": {
+      "model": "scpkorku:block/memory/valance",
+      "y": 90
+    },
+    "facing=south,kind=valance": {
+      "model": "scpkorku:block/memory/valance",
+      "y": 180
+    },
+    "facing=west,kind=valance": {
+      "model": "scpkorku:block/memory/valance",
+      "y": 270
+    },
+    "facing=north,kind=crib_side": {
+      "model": "scpkorku:block/memory/crib_side"
+    },
+    "facing=east,kind=crib_side": {
+      "model": "scpkorku:block/memory/crib_side",
+      "y": 90
+    },
+    "facing=south,kind=crib_side": {
+      "model": "scpkorku:block/memory/crib_side",
+      "y": 180
+    },
+    "facing=west,kind=crib_side": {
+      "model": "scpkorku:block/memory/crib_side",
+      "y": 270
+    },
+    "facing=north,kind=crib_corner": {
+      "model": "scpkorku:block/memory/crib_corner"
+    },
+    "facing=east,kind=crib_corner": {
+      "model": "scpkorku:block/memory/crib_corner",
+      "y": 90
+    },
+    "facing=south,kind=crib_corner": {
+      "model": "scpkorku:block/memory/crib_corner",
+      "y": 180
+    },
+    "facing=west,kind=crib_corner": {
+      "model": "scpkorku:block/memory/crib_corner",
+      "y": 270
+    },
+    "facing=north,kind=mattress": {
+      "model": "scpkorku:block/memory/mattress"
+    },
+    "facing=east,kind=mattress": {
+      "model": "scpkorku:block/memory/mattress",
+      "y": 90
+    },
+    "facing=south,kind=mattress": {
+      "model": "scpkorku:block/memory/mattress",
+      "y": 180
+    },
+    "facing=west,kind=mattress": {
+      "model": "scpkorku:block/memory/mattress",
+      "y": 270
+    },
+    "facing=north,kind=quilt": {
+      "model": "scpkorku:block/memory/quilt"
+    },
+    "facing=east,kind=quilt": {
+      "model": "scpkorku:block/memory/quilt",
+      "y": 90
+    },
+    "facing=south,kind=quilt": {
+      "model": "scpkorku:block/memory/quilt",
+      "y": 180
+    },
+    "facing=west,kind=quilt": {
+      "model": "scpkorku:block/memory/quilt",
+      "y": 270
+    },
+    "facing=north,kind=mobile": {
+      "model": "scpkorku:block/memory/mobile"
+    },
+    "facing=east,kind=mobile": {
+      "model": "scpkorku:block/memory/mobile",
+      "y": 90
+    },
+    "facing=south,kind=mobile": {
+      "model": "scpkorku:block/memory/mobile",
+      "y": 180
+    },
+    "facing=west,kind=mobile": {
+      "model": "scpkorku:block/memory/mobile",
+      "y": 270
+    },
+    "facing=north,kind=rocking_horse": {
+      "model": "scpkorku:block/memory/rocking_horse"
+    },
+    "facing=east,kind=rocking_horse": {
+      "model": "scpkorku:block/memory/rocking_horse",
+      "y": 90
+    },
+    "facing=south,kind=rocking_horse": {
+      "model": "scpkorku:block/memory/rocking_horse",
+      "y": 180
+    },
+    "facing=west,kind=rocking_horse": {
+      "model": "scpkorku:block/memory/rocking_horse",
+      "y": 270
+    },
+    "facing=north,kind=teddy": {
+      "model": "scpkorku:block/memory/teddy"
+    },
+    "facing=east,kind=teddy": {
+      "model": "scpkorku:block/memory/teddy",
+      "y": 90
+    },
+    "facing=south,kind=teddy": {
+      "model": "scpkorku:block/memory/teddy",
+      "y": 180
+    },
+    "facing=west,kind=teddy": {
+      "model": "scpkorku:block/memory/teddy",
+      "y": 270
+    },
+    "facing=north,kind=dresser": {
+      "model": "scpkorku:block/memory/dresser"
+    },
+    "facing=east,kind=dresser": {
+      "model": "scpkorku:block/memory/dresser",
+      "y": 90
+    },
+    "facing=south,kind=dresser": {
+      "model": "scpkorku:block/memory/dresser",
+      "y": 180
+    },
+    "facing=west,kind=dresser": {
+      "model": "scpkorku:block/memory/dresser",
+      "y": 270
+    },
+    "facing=north,kind=coffin": {
+      "model": "scpkorku:block/memory/coffin"
+    },
+    "facing=east,kind=coffin": {
+      "model": "scpkorku:block/memory/coffin",
+      "y": 90
+    },
+    "facing=south,kind=coffin": {
+      "model": "scpkorku:block/memory/coffin",
+      "y": 180
+    },
+    "facing=west,kind=coffin": {
+      "model": "scpkorku:block/memory/coffin",
+      "y": 270
+    },
+    "facing=north,kind=coffin_lid": {
+      "model": "scpkorku:block/memory/coffin_lid"
+    },
+    "facing=east,kind=coffin_lid": {
+      "model": "scpkorku:block/memory/coffin_lid",
+      "y": 90
+    },
+    "facing=south,kind=coffin_lid": {
+      "model": "scpkorku:block/memory/coffin_lid",
+      "y": 180
+    },
+    "facing=west,kind=coffin_lid": {
+      "model": "scpkorku:block/memory/coffin_lid",
+      "y": 270
+    },
+    "facing=north,kind=wreath": {
+      "model": "scpkorku:block/memory/wreath"
+    },
+    "facing=east,kind=wreath": {
+      "model": "scpkorku:block/memory/wreath",
+      "y": 90
+    },
+    "facing=south,kind=wreath": {
+      "model": "scpkorku:block/memory/wreath",
+      "y": 180
+    },
+    "facing=west,kind=wreath": {
+      "model": "scpkorku:block/memory/wreath",
+      "y": 270
+    },
+    "facing=north,kind=candelabra": {
+      "model": "scpkorku:block/memory/candelabra"
+    },
+    "facing=east,kind=candelabra": {
+      "model": "scpkorku:block/memory/candelabra",
+      "y": 90
+    },
+    "facing=south,kind=candelabra": {
+      "model": "scpkorku:block/memory/candelabra",
+      "y": 180
+    },
+    "facing=west,kind=candelabra": {
+      "model": "scpkorku:block/memory/candelabra",
+      "y": 270
+    },
+    "facing=north,kind=bouquet": {
+      "model": "scpkorku:block/memory/bouquet"
+    },
+    "facing=east,kind=bouquet": {
+      "model": "scpkorku:block/memory/bouquet",
+      "y": 90
+    },
+    "facing=south,kind=bouquet": {
+      "model": "scpkorku:block/memory/bouquet",
+      "y": 180
+    },
+    "facing=west,kind=bouquet": {
+      "model": "scpkorku:block/memory/bouquet",
+      "y": 270
+    },
+    "facing=north,kind=pew": {
+      "model": "scpkorku:block/memory/pew"
+    },
+    "facing=east,kind=pew": {
+      "model": "scpkorku:block/memory/pew",
+      "y": 90
+    },
+    "facing=south,kind=pew": {
+      "model": "scpkorku:block/memory/pew",
+      "y": 180
+    },
+    "facing=west,kind=pew": {
+      "model": "scpkorku:block/memory/pew",
+      "y": 270
+    },
+    "facing=north,kind=pew_end": {
+      "model": "scpkorku:block/memory/pew_end"
+    },
+    "facing=east,kind=pew_end": {
+      "model": "scpkorku:block/memory/pew_end",
+      "y": 90
+    },
+    "facing=south,kind=pew_end": {
+      "model": "scpkorku:block/memory/pew_end",
+      "y": 180
+    },
+    "facing=west,kind=pew_end": {
+      "model": "scpkorku:block/memory/pew_end",
+      "y": 270
+    },
+    "facing=north,kind=chair": {
+      "model": "scpkorku:block/memory/chair"
+    },
+    "facing=east,kind=chair": {
+      "model": "scpkorku:block/memory/chair",
+      "y": 90
+    },
+    "facing=south,kind=chair": {
+      "model": "scpkorku:block/memory/chair",
+      "y": 180
+    },
+    "facing=west,kind=chair": {
+      "model": "scpkorku:block/memory/chair",
+      "y": 270
+    },
+    "facing=north,kind=table_set": {
+      "model": "scpkorku:block/memory/table_set"
+    },
+    "facing=east,kind=table_set": {
+      "model": "scpkorku:block/memory/table_set",
+      "y": 90
+    },
+    "facing=south,kind=table_set": {
+      "model": "scpkorku:block/memory/table_set",
+      "y": 180
+    },
+    "facing=west,kind=table_set": {
+      "model": "scpkorku:block/memory/table_set",
+      "y": 270
+    },
+    "facing=north,kind=table_roast": {
+      "model": "scpkorku:block/memory/table_roast"
+    },
+    "facing=east,kind=table_roast": {
+      "model": "scpkorku:block/memory/table_roast",
+      "y": 90
+    },
+    "facing=south,kind=table_roast": {
+      "model": "scpkorku:block/memory/table_roast",
+      "y": 180
+    },
+    "facing=west,kind=table_roast": {
+      "model": "scpkorku:block/memory/table_roast",
+      "y": 270
+    },
+    "facing=north,kind=table_end": {
+      "model": "scpkorku:block/memory/table_end"
+    },
+    "facing=east,kind=table_end": {
+      "model": "scpkorku:block/memory/table_end",
+      "y": 90
+    },
+    "facing=south,kind=table_end": {
+      "model": "scpkorku:block/memory/table_end",
+      "y": 180
+    },
+    "facing=west,kind=table_end": {
+      "model": "scpkorku:block/memory/table_end",
+      "y": 270
+    },
+    "facing=north,kind=pendant": {
+      "model": "scpkorku:block/memory/pendant"
+    },
+    "facing=east,kind=pendant": {
+      "model": "scpkorku:block/memory/pendant",
+      "y": 90
+    },
+    "facing=south,kind=pendant": {
+      "model": "scpkorku:block/memory/pendant",
+      "y": 180
+    },
+    "facing=west,kind=pendant": {
+      "model": "scpkorku:block/memory/pendant",
+      "y": 270
+    },
+    "facing=north,kind=cabinet": {
+      "model": "scpkorku:block/memory/cabinet"
+    },
+    "facing=east,kind=cabinet": {
+      "model": "scpkorku:block/memory/cabinet",
+      "y": 90
+    },
+    "facing=south,kind=cabinet": {
+      "model": "scpkorku:block/memory/cabinet",
+      "y": 180
+    },
+    "facing=west,kind=cabinet": {
+      "model": "scpkorku:block/memory/cabinet",
+      "y": 270
+    },
+    "facing=north,kind=umbrella": {
+      "model": "scpkorku:block/memory/umbrella"
+    },
+    "facing=east,kind=umbrella": {
+      "model": "scpkorku:block/memory/umbrella",
+      "y": 90
+    },
+    "facing=south,kind=umbrella": {
+      "model": "scpkorku:block/memory/umbrella",
+      "y": 180
+    },
+    "facing=west,kind=umbrella": {
+      "model": "scpkorku:block/memory/umbrella",
+      "y": 270
+    },
+    "facing=north,kind=towel": {
+      "model": "scpkorku:block/memory/towel"
+    },
+    "facing=east,kind=towel": {
+      "model": "scpkorku:block/memory/towel",
+      "y": 90
+    },
+    "facing=south,kind=towel": {
+      "model": "scpkorku:block/memory/towel",
+      "y": 180
+    },
+    "facing=west,kind=towel": {
+      "model": "scpkorku:block/memory/towel",
+      "y": 270
+    },
+    "facing=north,kind=basket": {
+      "model": "scpkorku:block/memory/basket"
+    },
+    "facing=east,kind=basket": {
+      "model": "scpkorku:block/memory/basket",
+      "y": 90
+    },
+    "facing=south,kind=basket": {
+      "model": "scpkorku:block/memory/basket",
+      "y": 180
+    },
+    "facing=west,kind=basket": {
+      "model": "scpkorku:block/memory/basket",
+      "y": 270
+    },
+    "facing=north,kind=boat": {
+      "model": "scpkorku:block/memory/boat"
+    },
+    "facing=east,kind=boat": {
+      "model": "scpkorku:block/memory/boat",
+      "y": 90
+    },
+    "facing=south,kind=boat": {
+      "model": "scpkorku:block/memory/boat",
+      "y": 180
+    },
+    "facing=west,kind=boat": {
+      "model": "scpkorku:block/memory/boat",
+      "y": 270
+    },
+    "facing=north,kind=sandcastle": {
+      "model": "scpkorku:block/memory/sandcastle"
+    },
+    "facing=east,kind=sandcastle": {
+      "model": "scpkorku:block/memory/sandcastle",
+      "y": 90
+    },
+    "facing=south,kind=sandcastle": {
+      "model": "scpkorku:block/memory/sandcastle",
+      "y": 180
+    },
+    "facing=west,kind=sandcastle": {
+      "model": "scpkorku:block/memory/sandcastle",
+      "y": 270
+    },
+    "facing=north,kind=hospital_bed": {
+      "model": "scpkorku:block/memory/hospital_bed"
+    },
+    "facing=east,kind=hospital_bed": {
+      "model": "scpkorku:block/memory/hospital_bed",
+      "y": 90
+    },
+    "facing=south,kind=hospital_bed": {
+      "model": "scpkorku:block/memory/hospital_bed",
+      "y": 180
+    },
+    "facing=west,kind=hospital_bed": {
+      "model": "scpkorku:block/memory/hospital_bed",
+      "y": 270
+    },
+    "facing=north,kind=iv_stand": {
+      "model": "scpkorku:block/memory/iv_stand"
+    },
+    "facing=east,kind=iv_stand": {
+      "model": "scpkorku:block/memory/iv_stand",
+      "y": 90
+    },
+    "facing=south,kind=iv_stand": {
+      "model": "scpkorku:block/memory/iv_stand",
+      "y": 180
+    },
+    "facing=west,kind=iv_stand": {
+      "model": "scpkorku:block/memory/iv_stand",
+      "y": 270
+    },
+    "facing=north,kind=monitor": {
+      "model": "scpkorku:block/memory/monitor"
+    },
+    "facing=east,kind=monitor": {
+      "model": "scpkorku:block/memory/monitor",
+      "y": 90
+    },
+    "facing=south,kind=monitor": {
+      "model": "scpkorku:block/memory/monitor",
+      "y": 180
+    },
+    "facing=west,kind=monitor": {
+      "model": "scpkorku:block/memory/monitor",
+      "y": 270
+    },
+    "facing=north,kind=surgical_lamp": {
+      "model": "scpkorku:block/memory/surgical_lamp"
+    },
+    "facing=east,kind=surgical_lamp": {
+      "model": "scpkorku:block/memory/surgical_lamp",
+      "y": 90
+    },
+    "facing=south,kind=surgical_lamp": {
+      "model": "scpkorku:block/memory/surgical_lamp",
+      "y": 180
+    },
+    "facing=west,kind=surgical_lamp": {
+      "model": "scpkorku:block/memory/surgical_lamp",
+      "y": 270
+    },
+    "facing=north,kind=tray": {
+      "model": "scpkorku:block/memory/tray"
+    },
+    "facing=east,kind=tray": {
+      "model": "scpkorku:block/memory/tray",
+      "y": 90
+    },
+    "facing=south,kind=tray": {
+      "model": "scpkorku:block/memory/tray",
+      "y": 180
+    },
+    "facing=west,kind=tray": {
+      "model": "scpkorku:block/memory/tray",
+      "y": 270
+    },
+    "facing=north,kind=train_seat": {
+      "model": "scpkorku:block/memory/train_seat"
+    },
+    "facing=east,kind=train_seat": {
+      "model": "scpkorku:block/memory/train_seat",
+      "y": 90
+    },
+    "facing=south,kind=train_seat": {
+      "model": "scpkorku:block/memory/train_seat",
+      "y": 180
+    },
+    "facing=west,kind=train_seat": {
+      "model": "scpkorku:block/memory/train_seat",
+      "y": 270
+    },
+    "facing=north,kind=luggage_rack": {
+      "model": "scpkorku:block/memory/luggage_rack"
+    },
+    "facing=east,kind=luggage_rack": {
+      "model": "scpkorku:block/memory/luggage_rack",
+      "y": 90
+    },
+    "facing=south,kind=luggage_rack": {
+      "model": "scpkorku:block/memory/luggage_rack",
+      "y": 180
+    },
+    "facing=west,kind=luggage_rack": {
+      "model": "scpkorku:block/memory/luggage_rack",
+      "y": 270
+    },
+    "facing=north,kind=train_window": {
+      "model": "scpkorku:block/memory/train_window"
+    },
+    "facing=east,kind=train_window": {
+      "model": "scpkorku:block/memory/train_window",
+      "y": 90
+    },
+    "facing=south,kind=train_window": {
+      "model": "scpkorku:block/memory/train_window",
+      "y": 180
+    },
+    "facing=west,kind=train_window": {
+      "model": "scpkorku:block/memory/train_window",
+      "y": 270
+    },
+    "facing=north,kind=train_window_top": {
+      "model": "scpkorku:block/memory/train_window_top"
+    },
+    "facing=east,kind=train_window_top": {
+      "model": "scpkorku:block/memory/train_window_top",
+      "y": 90
+    },
+    "facing=south,kind=train_window_top": {
+      "model": "scpkorku:block/memory/train_window_top",
+      "y": 180
+    },
+    "facing=west,kind=train_window_top": {
+      "model": "scpkorku:block/memory/train_window_top",
+      "y": 270
+    },
+    "facing=north,kind=train_window_top_r": {
+      "model": "scpkorku:block/memory/train_window_top_r"
+    },
+    "facing=east,kind=train_window_top_r": {
+      "model": "scpkorku:block/memory/train_window_top_r",
+      "y": 90
+    },
+    "facing=south,kind=train_window_top_r": {
+      "model": "scpkorku:block/memory/train_window_top_r",
+      "y": 180
+    },
+    "facing=west,kind=train_window_top_r": {
+      "model": "scpkorku:block/memory/train_window_top_r",
+      "y": 270
+    },
+    "facing=north,kind=train_table": {
+      "model": "scpkorku:block/memory/train_table"
+    },
+    "facing=east,kind=train_table": {
+      "model": "scpkorku:block/memory/train_table",
+      "y": 90
+    },
+    "facing=south,kind=train_table": {
+      "model": "scpkorku:block/memory/train_table",
+      "y": 180
+    },
+    "facing=west,kind=train_table": {
+      "model": "scpkorku:block/memory/train_table",
+      "y": 270
+    },
+    "facing=north,kind=train_door": {
+      "model": "scpkorku:block/memory/train_door"
+    },
+    "facing=east,kind=train_door": {
+      "model": "scpkorku:block/memory/train_door",
+      "y": 90
+    },
+    "facing=south,kind=train_door": {
+      "model": "scpkorku:block/memory/train_door",
+      "y": 180
+    },
+    "facing=west,kind=train_door": {
+      "model": "scpkorku:block/memory/train_door",
+      "y": 270
+    },
+    "facing=north,kind=theatre_seat": {
+      "model": "scpkorku:block/memory/theatre_seat"
+    },
+    "facing=east,kind=theatre_seat": {
+      "model": "scpkorku:block/memory/theatre_seat",
+      "y": 90
+    },
+    "facing=south,kind=theatre_seat": {
+      "model": "scpkorku:block/memory/theatre_seat",
+      "y": 180
+    },
+    "facing=west,kind=theatre_seat": {
+      "model": "scpkorku:block/memory/theatre_seat",
+      "y": 270
+    },
+    "facing=north,kind=footlight": {
+      "model": "scpkorku:block/memory/footlight"
+    },
+    "facing=east,kind=footlight": {
+      "model": "scpkorku:block/memory/footlight",
+      "y": 90
+    },
+    "facing=south,kind=footlight": {
+      "model": "scpkorku:block/memory/footlight",
+      "y": 180
+    },
+    "facing=west,kind=footlight": {
+      "model": "scpkorku:block/memory/footlight",
+      "y": 270
+    },
+    "facing=north,kind=microphone": {
+      "model": "scpkorku:block/memory/microphone"
+    },
+    "facing=east,kind=microphone": {
+      "model": "scpkorku:block/memory/microphone",
+      "y": 90
+    },
+    "facing=south,kind=microphone": {
+      "model": "scpkorku:block/memory/microphone",
+      "y": 180
+    },
+    "facing=west,kind=microphone": {
+      "model": "scpkorku:block/memory/microphone",
+      "y": 270
+    },
+    "facing=north,kind=chandelier": {
+      "model": "scpkorku:block/memory/chandelier"
+    },
+    "facing=east,kind=chandelier": {
+      "model": "scpkorku:block/memory/chandelier",
+      "y": 90
+    },
+    "facing=south,kind=chandelier": {
+      "model": "scpkorku:block/memory/chandelier",
+      "y": 180
+    },
+    "facing=west,kind=chandelier": {
+      "model": "scpkorku:block/memory/chandelier",
+      "y": 270
+    },
+    "facing=north,kind=stove": {
+      "model": "scpkorku:block/memory/stove"
+    },
+    "facing=east,kind=stove": {
+      "model": "scpkorku:block/memory/stove",
+      "y": 90
+    },
+    "facing=south,kind=stove": {
+      "model": "scpkorku:block/memory/stove",
+      "y": 180
+    },
+    "facing=west,kind=stove": {
+      "model": "scpkorku:block/memory/stove",
+      "y": 270
+    },
+    "facing=north,kind=stove_pipe": {
+      "model": "scpkorku:block/memory/stove_pipe"
+    },
+    "facing=east,kind=stove_pipe": {
+      "model": "scpkorku:block/memory/stove_pipe",
+      "y": 90
+    },
+    "facing=south,kind=stove_pipe": {
+      "model": "scpkorku:block/memory/stove_pipe",
+      "y": 180
+    },
+    "facing=west,kind=stove_pipe": {
+      "model": "scpkorku:block/memory/stove_pipe",
+      "y": 270
+    },
+    "facing=north,kind=divan": {
+      "model": "scpkorku:block/memory/divan"
+    },
+    "facing=east,kind=divan": {
+      "model": "scpkorku:block/memory/divan",
+      "y": 90
+    },
+    "facing=south,kind=divan": {
+      "model": "scpkorku:block/memory/divan",
+      "y": 180
+    },
+    "facing=west,kind=divan": {
+      "model": "scpkorku:block/memory/divan",
+      "y": 270
+    },
+    "facing=north,kind=radio": {
+      "model": "scpkorku:block/memory/radio"
+    },
+    "facing=east,kind=radio": {
+      "model": "scpkorku:block/memory/radio",
+      "y": 90
+    },
+    "facing=south,kind=radio": {
+      "model": "scpkorku:block/memory/radio",
+      "y": 180
+    },
+    "facing=west,kind=radio": {
+      "model": "scpkorku:block/memory/radio",
+      "y": 270
+    },
+    "facing=north,kind=tapestry": {
+      "model": "scpkorku:block/memory/tapestry"
+    },
+    "facing=east,kind=tapestry": {
+      "model": "scpkorku:block/memory/tapestry",
+      "y": 90
+    },
+    "facing=south,kind=tapestry": {
+      "model": "scpkorku:block/memory/tapestry",
+      "y": 180
+    },
+    "facing=west,kind=tapestry": {
+      "model": "scpkorku:block/memory/tapestry",
+      "y": 270
+    },
+    "facing=north,kind=shelf_lamp": {
+      "model": "scpkorku:block/memory/shelf_lamp"
+    },
+    "facing=east,kind=shelf_lamp": {
+      "model": "scpkorku:block/memory/shelf_lamp",
+      "y": 90
+    },
+    "facing=south,kind=shelf_lamp": {
+      "model": "scpkorku:block/memory/shelf_lamp",
+      "y": 180
+    },
+    "facing=west,kind=shelf_lamp": {
+      "model": "scpkorku:block/memory/shelf_lamp",
+      "y": 270
+    },
+    "facing=north,kind=arch": {
+      "model": "scpkorku:block/memory/arch"
+    },
+    "facing=east,kind=arch": {
+      "model": "scpkorku:block/memory/arch",
+      "y": 90
+    },
+    "facing=south,kind=arch": {
+      "model": "scpkorku:block/memory/arch",
+      "y": 180
+    },
+    "facing=west,kind=arch": {
+      "model": "scpkorku:block/memory/arch",
+      "y": 270
+    },
+    "facing=north,kind=string_lights": {
+      "model": "scpkorku:block/memory/string_lights"
+    },
+    "facing=east,kind=string_lights": {
+      "model": "scpkorku:block/memory/string_lights",
+      "y": 90
+    },
+    "facing=south,kind=string_lights": {
+      "model": "scpkorku:block/memory/string_lights",
+      "y": 180
+    },
+    "facing=west,kind=string_lights": {
+      "model": "scpkorku:block/memory/string_lights",
+      "y": 270
+    },
+    "facing=north,kind=cake": {
+      "model": "scpkorku:block/memory/cake"
+    },
+    "facing=east,kind=cake": {
+      "model": "scpkorku:block/memory/cake",
+      "y": 90
+    },
+    "facing=south,kind=cake": {
+      "model": "scpkorku:block/memory/cake",
+      "y": 180
+    },
+    "facing=west,kind=cake": {
+      "model": "scpkorku:block/memory/cake",
+      "y": 270
+    },
+    "facing=north,kind=gramophone": {
+      "model": "scpkorku:block/memory/gramophone"
+    },
+    "facing=east,kind=gramophone": {
+      "model": "scpkorku:block/memory/gramophone",
+      "y": 90
+    },
+    "facing=south,kind=gramophone": {
+      "model": "scpkorku:block/memory/gramophone",
+      "y": 180
+    },
+    "facing=west,kind=gramophone": {
+      "model": "scpkorku:block/memory/gramophone",
+      "y": 270
+    },
+    "facing=north,kind=party_table": {
+      "model": "scpkorku:block/memory/party_table"
+    },
+    "facing=east,kind=party_table": {
+      "model": "scpkorku:block/memory/party_table",
+      "y": 90
+    },
+    "facing=south,kind=party_table": {
+      "model": "scpkorku:block/memory/party_table",
+      "y": 180
+    },
+    "facing=west,kind=party_table": {
+      "model": "scpkorku:block/memory/party_table",
+      "y": 270
+    },
+    "facing=north,kind=rug_red": {
+      "model": "scpkorku:block/memory/rug_red"
+    },
+    "facing=east,kind=rug_red": {
+      "model": "scpkorku:block/memory/rug_red",
+      "y": 90
+    },
+    "facing=south,kind=rug_red": {
+      "model": "scpkorku:block/memory/rug_red",
+      "y": 180
+    },
+    "facing=west,kind=rug_red": {
+      "model": "scpkorku:block/memory/rug_red",
+      "y": 270
+    },
+    "facing=north,kind=rug_blue": {
+      "model": "scpkorku:block/memory/rug_blue"
+    },
+    "facing=east,kind=rug_blue": {
+      "model": "scpkorku:block/memory/rug_blue",
+      "y": 90
+    },
+    "facing=south,kind=rug_blue": {
+      "model": "scpkorku:block/memory/rug_blue",
+      "y": 180
+    },
+    "facing=west,kind=rug_blue": {
+      "model": "scpkorku:block/memory/rug_blue",
+      "y": 270
+    }
+  }
+}
