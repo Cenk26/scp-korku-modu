@@ -2,6 +2,8 @@ package com.scpkorku.client;
 
 import com.scpkorku.DeathRecord;
 import com.scpkorku.ScpKorku;
+import com.scpkorku.casefile.CaseFiles;
+import com.scpkorku.casefile.ScpCase;
 import com.scpkorku.scp3000.Amnesia;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -31,6 +33,7 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
             new ScpDossier("scp009", "SCP-009", "death.attack.scpkorku.red_ice", 3),
             new ScpDossier("scp575", "SCP-575", "death.attack.scpkorku.predatory_darkness", 1),
             new ScpDossier("scp1861", "SCP-1861", "death.attack.scpkorku.scp1861", 1),
+            new ScpDossier("scp469", "SCP-469", "death.attack.scpkorku.scp469", 1),
             new ScpDossier("scp3000", "SCP-3000", "death.attack.scpkorku.scp3000", 1));
 
     /**
@@ -107,6 +110,13 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
             out.append(keep ? word : "\u2588".repeat(Math.max(1, word.length() * 3 / 4)));
         }
         return Component.literal(out.toString());
+    }
+
+    /** Bu bölümün kanıtı daha bulunmadı mı? Bulunmadıysa dosyada karalanmış görünür. */
+    public boolean isHidden(String part) {
+        ScpCase c = ScpCase.byId(id);
+        return c != null && c.clues().stream().anyMatch(
+                clue -> clue.reveals().equals(part) && !CaseFiles.known(id).clues().contains(clue.id()));
     }
 
     private boolean matches(String key) {

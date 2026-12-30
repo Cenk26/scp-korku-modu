@@ -16,6 +16,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.StructurePiece;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
+import org.jetbrains.annotations.Nullable;
+import java.util.Map;
+import java.util.Optional;
+import java.util.WeakHashMap;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -48,6 +56,9 @@ public final class Scp575 {
     /** Ortaya çıktığı yapılar: insan yapıları, ev, malikâne, kale, maden... */
     public static final TagKey<Structure> HAUNTS =
             TagKey.create(Registries.STRUCTURE, new ResourceLocation(ScpKorku.MODID, "scp575_haunts"));
+    /** Her zaman yuva olan yapılar (kullanıcı, 2026-12-21: iglo ve tesis). Ötekilerde yapı başına tek bir ev, oda yuvadır. */
+    public static final TagKey<Structure> ALWAYS_HAUNTS =
+            TagKey.create(Registries.STRUCTURE, new ResourceLocation(ScpKorku.MODID, "scp575_always_haunts"));
     /** Kenardan söndürdüğü ışıklar: zayıflar hep, güçlüler arada bir söner. */
     public static final TagKey<Block> WEAK_LIGHTS =
             TagKey.create(Registries.BLOCK, new ResourceLocation(ScpKorku.MODID, "scp575_weak_lights"));
@@ -92,7 +103,72 @@ public final class Scp575 {
     }
 
     public static boolean inHaunt(ServerLevel level, BlockPos pos) {
-        return level.structureManager().getStructureWithPieceAt(pos, HAUNTS).isValid();
+        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, HAUNTS);
+        return start.isValid() && hauntedPiece(level, start, pos);
+    }
+
+    /**
+     * Bu konum karanlığın yuvası mı? İglo ve tesis baştan sona; ötekilerde (köy, malikâne, kale...) yalnız yapının tek
+     * yuva parçası (kullanıcı, 2026-12-21: yapı başına en çok bir; bkz. {@link #nestPiece}).
+     */
+    public static boolean hauntedPiece(ServerLevel level, StructureStart start, BlockPos pos) {
+        if (always(level, start)) return true;
+        BoundingBox nest = nestPiece(level, start);
+        return nest != null && nest.isInside(pos);
+    }
+
+    private static boolean always(ServerLevel level, StructureStart start) {
+        return level.registryAccess().registryOrThrow(Registries.STRUCTURE).wrapAsHolder(start.getStructure()).is(ALWAYS_HAUNTS);
+    }
+
+    private static final Map<StructureStart, Optional<BoundingBox>> NESTS = new WeakHashMap<>();
+
+    /**
+     * Yapının yuva parçası: köyde evlerden biri (yol, süs, kuyu değil), başka yapılarda yeterince büyük bir oda. Seçim
+     * dünya tohumuna ve parçanın yerine bağlı: aynı yapıda hep aynı ev. İglo ve tesiste en büyük parça (kemik yığını için).
+     */
+    @Nullable
+    public static BoundingBox nestPiece(ServerLevel level, StructureStart start) {
+        return NESTS.computeIfAbsent(start, s -> Optional.ofNullable(pickNest(level, s))).orElse(null);
+    }
+
+    @Nullable
+    private static BoundingBox pickNest(ServerLevel level, StructureStart start) {
+        boolean always = always(level, start);
+        BoundingBox best = null;
+        double bestKey = Double.NEGATIVE_INFINITY;
+        // Önce büyük evler (kemik yığını sığsın), sonra küçükler, en son herhangi bir parça. Büyük ev daha olası
+        // (ağırlıklı rastgele seçim, ağırlık taban alanı); tarla, ağıl, yol, süs, meydan sayılmaz (üstü açık).
+        for (int pass = 0; pass < 3 && best == null; pass++) {
+            int min = pass == 0 ? 8 : 5;
+            for (StructurePiece piece : start.getPieces()) {
+                BoundingBox b = piece.getBoundingBox();
+                if (pass < 2 && (b.getXSpan() < min || b.getZSpan() < min || b.getYSpan() < 4)) continue;
+                if (pass < 2 && piece instanceof PoolElementStructurePiece pool) {
+                    String e = pool.getElement().toString();
+                    if (e.contains("street") || e.contains("decor") || e.contains("terminator") || e.contains("town_center")
+                            || e.contains("farm") || e.contains("pen") || e.contains("meeting")) continue;
+                }
+                double key;
+                if (always) key = (double) b.getXSpan() * b.getYSpan() * b.getZSpan();
+                else {
+                    double u = ((mix(level.getSeed() ^ BlockPos.asLong(b.minX(), b.minY(), b.minZ())) >>> 11) + 1) / (double) (1L << 53);
+                    key = Math.log(u) / ((double) b.getXSpan() * b.getZSpan());
+                }
+                if (key > bestKey) {
+                    best = b;
+                    bestKey = key;
+                }
+            }
+        }
+        return best;
+    }
+
+    private static long mix(long h) {
+        h *= 0x9E3779B97F4A7C15L;
+        h = (h ^ h >>> 30) * 0xBF58476D1CE4E5B9L;
+        h = (h ^ h >>> 27) * 0x94D049BB133111EBL;
+        return h ^ h >>> 31;
     }
 
     /** Ana elde ışık (meşale, fener, ışıltı taşı...). Sol el sayılmaz: ışık ile silah arasında seçim yapılır. */

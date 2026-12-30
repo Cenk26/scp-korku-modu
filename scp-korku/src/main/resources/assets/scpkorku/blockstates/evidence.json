@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "scpkorku:block/evidence"
+      },
+      {
+        "model": "scpkorku:block/evidence",
+        "y": 90
+      },
+      {
+        "model": "scpkorku:block/evidence",
+        "y": 180
+      },
+      {
+        "model": "scpkorku:block/evidence",
+        "y": 270
+      }
+    ]
+  }
+}

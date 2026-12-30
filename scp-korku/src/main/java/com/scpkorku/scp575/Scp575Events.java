@@ -1,5 +1,9 @@
 package com.scpkorku.scp575;
 
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import com.scpkorku.ModRegistry;
 import com.scpkorku.ScpKorku;
 import net.minecraft.core.BlockPos;
@@ -12,6 +16,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
@@ -32,6 +37,8 @@ public final class Scp575Events {
         int notice;
         boolean haunt;
         Stalker stalker;
+        /** Avı tetikleyen iglonun kuyusu: oyuncu merdivene tutununca kırılır. */
+        IglooTrap.Shaft shaft;
     }
 
     private static final Map<UUID, Watch> WATCHES = new HashMap<>();
@@ -49,7 +56,15 @@ public final class Scp575Events {
         Watch w = WATCHES.computeIfAbsent(player.getUUID(), id -> new Watch());
         // Karanlığın kalsiyum tuzağında hapsedildiği yapı artık yuva sayılmaz: orada ne fark eder ne kemik biriktirir.
         if (player.tickCount % 10 == 0) w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
-        if (w.stalker == null) {
+        IglooTrap.Shaft basement = w.stalker == null && player.tickCount % 10 == 0
+                ? IglooTrap.untriggeredBasement(level, player) : null;
+        if (basement != null && (w.stalker = Stalker.spawn(player)) != null) {
+            // #player_in_an_igloo (kullanıcının kararı): iglonun alt odasına inen oyuncu için av karanlık beklemeden
+            // başlar, her iglo için bir kere. Bodrum meşalelerle aydınlık; karanlık önce onları söndürür.
+            IglooTrap.markTriggered(level, basement);
+            w.shaft = basement;
+            w.notice = 0;
+        } else if (w.stalker == null) {
             // Fark etmesi için bir yapının zifiri karanlık köşesi gerekir.
             boolean noticed = w.haunt && Scp575.inDarkness(player);
             w.notice = noticed ? w.notice + 1 : Math.max(0, w.notice - 2);
@@ -57,14 +72,41 @@ public final class Scp575Events {
                 w.stalker = Stalker.spawn(player);
                 w.notice = 0;
             }
+        } else if (w.shaft != null && IglooTrap.grabbing(player, w.shaft)) {
+            // Kaçmak için merdivene tutundu: kuyunun bütün merdivenleri kopar (kullanıcının kararı).
+            IglooTrap.collapse(level, w.shaft);
+            w.shaft = null;
         } else if (Scp575.inDaylight(player) || !w.stalker.tick(level, Scp575.inShadow(player))) {
             // Bir kez peşine düştü mü yapının dışına da izler; yalnız gün ışığı dağıtır ya da kalsiyum tuzağı yok eder.
             w.stalker = null;
+            w.shaft = null;
             w.haunt = CalciumTrap.inLiveHaunt(level, player.blockPosition());
             player.removeEffect(ModRegistry.PREDATORY_DARKNESS.get());
         }
 
         if (w.haunt && player.tickCount % 40 == 0) BoneRemainsBlock.scatterNest(level, player);
+        // Yuva yapısına ilk girişte, görmediği bir yere büyük kemik yığını (yapı başına bir kez)
+        if (player.tickCount % 40 == 20) BonePileBlock.nest(level, player);
+    }
+
+    @SubscribeEvent
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase == TickEvent.Phase.END && event.level instanceof ServerLevel level && level.getGameTime() % 20 == 0) {
+            Cells.tick(level);
+        }
+    }
+
+    /** Hücresinden kaçan karanlık en yakındaki oyuncunun peşine düşer. Kimse yoksa yuvasına döner. */
+    static void release(ServerLevel level, Vec3 at) {
+        if (!level.getGameRules().getBoolean(ModRegistry.RULE_SCP575_HUNT)) return;
+        ServerPlayer near = null;
+        for (ServerPlayer p : level.players()) {
+            if (Scp575.canBeHunted(p) && p.distanceToSqr(at) < 48 * 48
+                    && (near == null || p.distanceToSqr(at) < near.distanceToSqr(at))) near = p;
+        }
+        if (near == null) return;
+        Watch w = WATCHES.computeIfAbsent(near.getUUID(), id -> new Watch());
+        if (w.stalker == null) w.stalker = Stalker.escaped(near, at);
     }
 
     private static void forget(ServerPlayer player) {
@@ -93,6 +135,18 @@ public final class Scp575Events {
         if (event.getPlacedBlock().getLightEmission() < 10) return;
         Watch w = WATCHES.get(player.getUUID());
         if (w != null && w.stalker != null) w.stalker.lightPlaced(level, event.getPos());
+    }
+
+    /**
+     * Yuvada canavar doğmaz (kullanıcı, 2026-12-21): karanlıkta vuran her şey 575 olsun; görünmez darbeyle iskeletin oku
+     * karışmasın. Karanlık orada yaşayanı zaten yer. Yalnız doğal doğma; kafesler ve büyücüler etkilenmez.
+     */
+    @SubscribeEvent
+    public static void onSpawnCheck(MobSpawnEvent.PositionCheck event) {
+        if (event.getSpawnType() != MobSpawnType.NATURAL || !(event.getEntity() instanceof Enemy)) return;
+        ServerLevel level = event.getLevel().getLevel();
+        if (!level.getGameRules().getBoolean(ModRegistry.RULE_SCP575_HUNT)) return;
+        if (CalciumTrap.inLiveHaunt(level, BlockPos.containing(event.getX(), event.getY(), event.getZ()))) event.setResult(Event.Result.DENY);
     }
 
     /** Karanlığın öldürdüğü canlıdan geriye yalnız kemik ve kemik kalıntısı kalır. */

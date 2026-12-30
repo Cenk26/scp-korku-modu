@@ -1,5 +1,13 @@
 package com.scpkorku;
 
+import com.scpkorku.casefile.CaseBoardBlock;
+import com.scpkorku.casefile.EvidenceBlock;
+import com.scpkorku.casefile.EvidenceBlockEntity;
+import com.scpkorku.casefile.FacilityMainPiece;
+import com.scpkorku.casefile.FacilityStructure;
+import com.scpkorku.casefile.FacilitySurfacePiece;
+import com.scpkorku.casefile.TesisPiece;
+import com.scpkorku.casefile.OutsideFacilityFilter;
 import com.scpkorku.scp009.CoolerBlock;
 import com.scpkorku.scp009.FilledSampleContainerItem;
 import com.scpkorku.scp009.FrozenStatueEntity;
@@ -29,6 +37,9 @@ import com.scpkorku.scp3000.MemoryWallBlock;
 import com.scpkorku.scp3000.ThrownAmnestic;
 import com.scpkorku.scp3000.TrenchFeature;
 import com.scpkorku.scp575.BoneRemainsBlock;
+import com.scpkorku.scp575.DarkenedLightBlock;
+import com.scpkorku.scp575.DarkenedLightBlockEntity;
+import com.scpkorku.scp575.DarkenedLightItem;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
 import com.scpkorku.scp990.DreamBlock;
 import com.scpkorku.scp990.DreamGenerator;
@@ -57,6 +68,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -66,6 +78,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -89,6 +103,32 @@ public final class ModRegistry {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ID);
+
+    public static final DeferredRegister<PlacementModifierType<?>> PLACEMENTS = DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, ID);
+
+    // ---- Vaka panosu ----
+    public static final RegistryObject<Block> CASE_BOARD = BLOCKS.register("case_board", CaseBoardBlock::new);
+    public static final RegistryObject<Item> CASE_BOARD_ITEM = ITEMS.register("case_board",
+            () -> tooltipBlockItem(CASE_BOARD.get(), Rarity.UNCOMMON, "tooltip.scpkorku.case_board", ChatFormatting.GRAY));
+    /** Sağ tıklanınca okunan kanıt belgesi (tesiste). */
+    public static final RegistryObject<Block> EVIDENCE = BLOCKS.register("evidence", EvidenceBlock::new);
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<EvidenceBlockEntity>> EVIDENCE_ENTITY = BLOCK_ENTITIES.register("evidence",
+            () -> BlockEntityType.Builder.of(EvidenceBlockEntity::new, EVIDENCE.get()).build(null));
+    /** Terk edilmiş tesis: panonun bulunduğu yapı. */
+    public static final RegistryObject<StructureType<FacilityStructure>> FACILITY =
+            STRUCTURES.register("facility", () -> () -> FacilityStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> FACILITY_SURFACE =
+            STRUCTURE_PIECES.register("facility_surface", () -> (StructurePieceType.ContextlessType) FacilitySurfacePiece::new);
+    public static final RegistryObject<StructurePieceType> FACILITY_MAIN =
+            STRUCTURE_PIECES.register("facility_main", () -> (StructurePieceType.ContextlessType) FacilityMainPiece::new);
+    /** Tesisin şablon parçası (kullanıcının atölyede yaptığı). */
+    public static final RegistryObject<StructurePieceType> TESIS =
+            STRUCTURE_PIECES.register("tesis", () -> (StructurePieceType.StructureTemplateType) TesisPiece::new);
+    public static final RegistryObject<PlacementModifierType<OutsideFacilityFilter>> OUTSIDE_FACILITY =
+            PLACEMENTS.register("outside_facility", () -> () -> OutsideFacilityFilter.CODEC);
+
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, ID);
 
     public static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS = DeferredRegister.create(Registries.CHUNK_GENERATOR, ID);
@@ -139,12 +179,24 @@ public final class ModRegistry {
     public static final RegistryObject<Block> BONE_REMAINS = BLOCKS.register("bone_remains", BoneRemainsBlock::new);
     public static final RegistryObject<Item> BONE_REMAINS_ITEM = ITEMS.register("bone_remains",
             () -> tooltipBlockItem(BONE_REMAINS.get(), Rarity.COMMON, "tooltip.scpkorku.bone_remains", ChatFormatting.GRAY));
+    /** Büyük kemik yığını (3x3): yuvayı belli eder, yapı başına bir. */
+    public static final RegistryObject<Block> BONE_PILE = BLOCKS.register("bone_pile", com.scpkorku.scp575.BonePileBlock::new);
+    public static final RegistryObject<Item> BONE_PILE_ITEM = ITEMS.register("bone_pile",
+            () -> new com.scpkorku.scp575.BonePileBlock.Item(BONE_PILE.get(), new Item.Properties().rarity(Rarity.UNCOMMON)));
     /** Kalsiyum sıvası: kemik tozuyla yapılan ucuz kalsiyum bloğu. SCP-575 içinden geçemez (scp575_calcium etiketi). */
     public static final RegistryObject<Block> CALCIUM_PLASTER = BLOCKS.register("calcium_plaster",
             () -> new Block(Block.Properties.of().mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops().strength(1.5F, 6.0F).sound(SoundType.CALCITE)));
     public static final RegistryObject<Item> CALCIUM_PLASTER_ITEM = ITEMS.register("calcium_plaster",
             () -> tooltipBlockItem(CALCIUM_PLASTER.get(), Rarity.COMMON, "tooltip.scpkorku.calcium_plaster", ChatFormatting.GRAY));
+
+    /** Karanlığın kırmadan kararttığı pahalı ya da nadir ışık (fener, ışıltı taşı...). Gün ışığında kendine gelir. */
+    public static final RegistryObject<Block> DARKENED_LIGHT = BLOCKS.register("darkened_light", DarkenedLightBlock::new);
+    public static final RegistryObject<Item> DARKENED_LIGHT_ITEM = ITEMS.register("darkened_light",
+            () -> new DarkenedLightItem(DARKENED_LIGHT.get(), new Item.Properties()));
+    @SuppressWarnings("DataFlowIssue")
+    public static final RegistryObject<BlockEntityType<DarkenedLightBlockEntity>> DARKENED_LIGHT_ENTITY = BLOCK_ENTITIES.register("darkened_light",
+            () -> BlockEntityType.Builder.of(DarkenedLightBlockEntity::new, DARKENED_LIGHT.get()).build(null));
 
     public static final RegistryObject<MobEffect> PREDATORY_DARKNESS = EFFECTS.register("predatory_darkness", PredatoryDarknessEffect::new);
 
@@ -250,6 +302,58 @@ public final class ModRegistry {
     /** /gamerule scp1861Rain false  ->  kanlı yağmur kendiliğinden başlamaz. */
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP1861_RAIN =
             GameRules.register("scp1861Rain", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
+
+    // ---- SCP-469 ----
+    /** Yankısız Panel: sessiz odanın kaplaması. Üstünde adım duyulmaz, sesi yutar (scpkorku:anechoic etiketi). */
+    public static final RegistryObject<Block> ANECHOIC_PANEL = BLOCKS.register("anechoic_panel",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.9F, 3.0F).sound(com.scpkorku.scp469.Hush.PANEL)));
+    public static final RegistryObject<Item> ANECHOIC_PANEL_ITEM = ITEMS.register("anechoic_panel",
+            () -> tooltipBlockItem(ANECHOIC_PANEL.get(), Rarity.COMMON, "tooltip.scpkorku.anechoic_panel", ChatFormatting.GRAY));
+    /** Yere dökülmüş beyaz tüyler; eğilmeden geçen hışırdatır. */
+    public static final RegistryObject<Block> ANGEL_FEATHER = BLOCKS.register("angel_feather", com.scpkorku.scp469.AngelFeatherBlock::new);
+    public static final RegistryObject<Item> ANGEL_FEATHER_ITEM = ITEMS.register("angel_feather",
+            () -> tooltipBlockItem(ANGEL_FEATHER.get(), Rarity.UNCOMMON, "tooltip.scpkorku.angel_feather", ChatFormatting.GRAY));
+    /** Sessiz köyün bezlere sarılı çanı. Eşyası yok: kırınca gerçek çan düşer. */
+    public static final RegistryObject<Block> MUFFLED_BELL = BLOCKS.register("muffled_bell", com.scpkorku.scp469.MuffledBellBlock::new);
+
+    public static final RegistryObject<EntityType<com.scpkorku.scp469.AngelEntity>> ANGEL = ENTITIES.register("many_winged_angel",
+            () -> EntityType.Builder.<com.scpkorku.scp469.AngelEntity>of(com.scpkorku.scp469.AngelEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 3.0F).clientTrackingRange(14).updateInterval(2).fireImmune().build(ID + ":many_winged_angel"));
+    /** Sesin sahibine uçan tüy. */
+    public static final RegistryObject<EntityType<com.scpkorku.scp469.FeatherEntity>> WHITE_FEATHER_ENTITY = ENTITIES.register("angel_feather",
+            () -> EntityType.Builder.<com.scpkorku.scp469.FeatherEntity>of(com.scpkorku.scp469.FeatherEntity::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(1).fireImmune().noSave().noSummon().build(ID + ":angel_feather"));
+    public static final RegistryObject<SimpleParticleType> WHITE_FEATHER = PARTICLES.register("white_feather", () -> new SimpleParticleType(true));
+
+    /** Gökten düştüğü yer ve yanındaki sessiz köy. */
+    public static final RegistryObject<StructureType<com.scpkorku.scp469.AngelHutStructure>> FALLEN_ANGEL =
+            STRUCTURES.register("fallen_angel", () -> () -> com.scpkorku.scp469.AngelHutStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> FALLEN_ANGEL_HUT = STRUCTURE_PIECES.register("fallen_angel_hut",
+            () -> (StructurePieceType.ContextlessType) com.scpkorku.scp469.AngelHutPiece::new);
+
+    public static final ResourceKey<DamageType> SCP469_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp469"));
+
+    /** Koronun katmanları burada yok: istemci onları kendisi, birbirine kilitli çalar (client.AngelChoir). */
+    public static final RegistryObject<SoundEvent> SCP469_WEEP = sound("scp469.weep");
+    public static final RegistryObject<SoundEvent> SCP469_RUSTLE = sound("scp469.rustle");
+    public static final RegistryObject<SoundEvent> SCP469_QUILL = sound("scp469.quill");
+    public static final RegistryObject<SoundEvent> SCP469_UNFOLD = sound("scp469.unfold");
+    public static final RegistryObject<SoundEvent> SCP469_STRIKE = sound("scp469.strike");
+    public static final RegistryObject<SoundEvent> SCP469_THUD = sound("scp469.thud");
+    public static final RegistryObject<SoundEvent> SCP469_PIERCE = sound("scp469.pierce");
+    public static final RegistryObject<SoundEvent> SCP469_SCREAM = sound("scp469.scream");
+    public static final RegistryObject<SoundEvent> SCP469_WRAP = sound("scp469.wrap");
+    public static final RegistryObject<SoundEvent> SCP469_JOINED = sound("scp469.joined");
+    public static final RegistryObject<SoundEvent> SCP469_SURGE = sound("scp469.surge");
+    public static final RegistryObject<SoundEvent> SCP469_FLAP = sound("scp469.flap");
+    public static final RegistryObject<SoundEvent> SCP469_CRASH = sound("scp469.crash");
+    public static final RegistryObject<SoundEvent> SCP469_TEAR = sound("scp469.tear");
+    public static final RegistryObject<SoundEvent> SCP469_MUFFLED_BELL = sound("scp469.muffled_bell");
+
+    /** /gamerule scp469Wake false  ->  SCP-469 hiçbir şey duymaz, koro çalmaz. */
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP469_WAKE =
+            GameRules.register("scp469Wake", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
 
     // ---- SCP-3000 ----
     /** Dünyadaki tek hendeği oyar (bütün üst dünya biyomlarına eklenir, bkz. forge/biome_modifier/scp3000_trench.json). */
@@ -360,6 +464,7 @@ public final class ModRegistry {
             .title(Component.translatable("itemGroup.scpkorku"))
             .icon(() -> new ItemStack(FILLED_SAMPLE_CONTAINER.get()))
             .displayItems((params, out) -> {
+                out.accept(CASE_BOARD_ITEM.get());
                 out.accept(RED_ICE_ITEM.get());
                 out.accept(RED_ICE_ICICLE_ITEM.get());
                 out.accept(FILLED_SAMPLE_CONTAINER.get());
@@ -368,8 +473,11 @@ public final class ModRegistry {
                 out.accept(GAS_MASK.get());
                 out.accept(HAZMAT_BOOTS.get());
                 out.accept(BONE_REMAINS_ITEM.get());
+                out.accept(BONE_PILE_ITEM.get());
                 out.accept(CALCIUM_PLASTER_ITEM.get());
                 out.accept(DIVING_SUIT.get());
+                out.accept(ANECHOIC_PANEL_ITEM.get());
+                out.accept(ANGEL_FEATHER_ITEM.get());
                 out.accept(Y909_BOTTLE.get());
                 out.accept(AMNESTIC.get());
                 out.accept(SPLASH_AMNESTIC.get());
@@ -399,6 +507,7 @@ public final class ModRegistry {
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         STRUCTURES.register(modBus);
@@ -407,6 +516,7 @@ public final class ModRegistry {
         TABS.register(modBus);
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
+        PLACEMENTS.register(modBus);
         FEATURES.register(modBus);
         GENERATORS.register(modBus);
     }

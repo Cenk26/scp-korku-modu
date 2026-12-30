@@ -1,0 +1,22 @@
+{
+  "parent": "scpkorku:case/root",
+  "display": {
+    "icon": {
+      "item": "scpkorku:calcium_plaster"
+    },
+    "title": {
+      "translate": "advancement.scpkorku.case.scp575"
+    },
+    "description": {
+      "translate": "advancement.scpkorku.case.scp575.desc"
+    },
+    "frame": "goal",
+    "hidden": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

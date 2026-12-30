@@ -11,6 +11,7 @@
 | `photo_scp575.png` | Karanlık ahşap koridor, SS-out (kendi çektiği fotoğraf) | CC BY-SA 3.0 | Mod katkıcısı, https://github.com/SS-out |
 | `photo_scp1861.png` | "Wintershimer2018.jpg" (SCP-1861 sayfasındaki denizaltı) | CC BY 2.0 | https://scp-wiki.wikidot.com/scp-1861 |
 | (yukarıdakinin aslı) | Flickr fotoğrafı, Hector Sanchez | CC BY 2.0 | https://www.flickr.com/photos/troubleshots/219749619/ |
+| `photo_scp469.png` | Orman toprağında beyaz tüy; fotoğraf değil, `tools/RenderScp469Photo.java` ile baştan çizildi | CC BY-SA 3.0 | Bu mod |
 | `photo_scp3000.png` | "gaslight.png" (SCP-3000 sayfasındaki, Atzak Protokolü sırasında SCP-3000 ve dalgıç), djkaktus, Jens Petersen, Bernard DUPONT | CC BY-SA 3.0 | https://scp-wiki.wikidot.com/scp-3000 |
 | (yukarıdakinin aslı) | "Gymnothorax fimbriatus.JPG", Jens Petersen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Gymnothorax_fimbriatus.JPG |
 | (yukarıdakinin aslı) | "Long-nosed Tree Snake (Ahaetulla nasuta)", Bernard DUPONT | CC BY-SA 2.0 | https://www.flickr.com/photos/berniedup/7815812252/ |
@@ -29,6 +30,7 @@
 SCP-009 metni: "SCP-009", Chameleon X, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-009
 SCP-575 metni: "SCP-575", Dr Gears, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-575
 SCP-1861 metni: "SCP-1861 - The Crew of the HMS Wintersheimer", PeppersGhost, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-1861
+SCP-469 metni: "SCP-469", ProfSnider, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-469
 SCP-3000 metni: "SCP-3000 - Anantashesha", A Random Day, djkaktus, Joreth, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-3000
 SCP-990 metni: "SCP-990 - Dream Man", Dave Rapp, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-990 (rüyanın manzarası sayfadaki çizimden esinlenerek bloklarla yeniden kuruldu; çizim moda konmadı).
 
@@ -38,7 +40,7 @@ Daktilo yazı tipi: Courier Prime, The Courier Prime Project Authors, SIL Open F
 
 # Ses kaynakları
 
-`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java` üretir; `scp990/` altındakiler aşağıda). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
+`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java`, `scp469/` altındakileri `tools/GenerateScp469Sounds.java` üretir; `scp990/` altındakiler aşağıda). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
 
 | Dosya | Eser ve sahibi | Lisans | Kaynak |
 |---|---|---|---|

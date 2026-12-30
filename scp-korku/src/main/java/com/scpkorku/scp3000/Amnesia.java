@@ -66,6 +66,7 @@ public final class Amnesia {
             "scpkorku.red_ice", "scp009",
             "scpkorku.predatory_darkness", "scp575",
             "scpkorku.scp1861", "scp1861",
+            "scpkorku.scp469", "scp469",
             "scpkorku.scp3000", "scp3000");
     private static final List<String> PARTS = List.of("description", "containment", "effect");
     /** Her içişte bütün eşyaların bu kadarı, taşınanların yarısı, bilinen tariflerin üçte biri, üç dosya satırı. */

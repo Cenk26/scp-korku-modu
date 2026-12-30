@@ -1,0 +1,6 @@
+{
+  "parent": "scpkorku:block/case_board",
+  "textures": {
+    "board": "scpkorku:block/case_board_empty"
+  }
+}

@@ -1,4 +1,4 @@
-# Olum ekranindaki masa, dosya, sekme ve atac gorsellerini dossier_scene.html'den uretir (Edge gerekir).
+# Olum ekranindaki masa, dosya, sekme, atac ve vaka panosu gorsellerini dossier_scene.html'den uretir (Edge gerekir).
 # Kullanim:  .\tools\render_dossier.ps1            (hepsi)
 #            .\tools\render_dossier.ps1 desk cover (yalnizca bunlar)
 param([string[]] $Only)
@@ -20,7 +20,10 @@ $jobs = @(
     @('page_1', 780, 900, 780, $true),
     @('page_2', 780, 900, 780, $true),
     @('page_3', 780, 900, 780, $true),
-    @('page_back', 780, 900, 780, $true)
+    @('page_back', 780, 900, 780, $true),
+    @('board', 1920, 1080, 1920, $false),
+    @('note', 600, 380, 600, $true),
+    @('pin', 96, 96, 96, $true)
 )
 if ($Only) { $jobs = @($jobs | Where-Object { $Only -contains $_[0] }) }
 foreach ($j in $jobs) {

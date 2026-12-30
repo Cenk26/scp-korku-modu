@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "scpkorku:block/muffled_bell"
+    },
+    "facing=east": {
+      "model": "scpkorku:block/muffled_bell",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "scpkorku:block/muffled_bell",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "scpkorku:block/muffled_bell",
+      "y": 270
+    }
+  }
+}

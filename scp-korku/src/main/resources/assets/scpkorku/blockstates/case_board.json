@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,notes=true": {
+      "model": "scpkorku:block/case_board"
+    },
+    "facing=north,notes=false": {
+      "model": "scpkorku:block/case_board_empty"
+    },
+    "facing=east,notes=true": {
+      "model": "scpkorku:block/case_board",
+      "y": 90
+    },
+    "facing=east,notes=false": {
+      "model": "scpkorku:block/case_board_empty",
+      "y": 90
+    },
+    "facing=south,notes=true": {
+      "model": "scpkorku:block/case_board",
+      "y": 180
+    },
+    "facing=south,notes=false": {
+      "model": "scpkorku:block/case_board_empty",
+      "y": 180
+    },
+    "facing=west,notes=true": {
+      "model": "scpkorku:block/case_board",
+      "y": 270
+    },
+    "facing=west,notes=false": {
+      "model": "scpkorku:block/case_board_empty",
+      "y": 270
+    }
+  }
+}

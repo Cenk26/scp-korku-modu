@@ -1,5 +1,6 @@
 package com.scpkorku;
 
+import com.scpkorku.casefile.CaseFiles;
 import com.scpkorku.scp1861.Scp1861Network;
 import com.scpkorku.scp3000.Amnesia;
 import com.scpkorku.scp3000.Scp3000Network;
@@ -18,6 +19,7 @@ public class ScpKorku {
         FMLJavaModLoadingContext.get().getModEventBus().addListener((FMLCommonSetupEvent event) -> event.enqueueWork(Amnesia::registerBrewing));
         Scp575Network.register();
         DeathRecord.register();
+        CaseFiles.register();
         Scp1861Network.register();
         Scp3000Network.register();
         DreamNetwork.register();

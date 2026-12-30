@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "scpkorku:block/bone_pile_0"
+    },
+    "part=1": {
+      "model": "scpkorku:block/bone_pile_1"
+    },
+    "part=2": {
+      "model": "scpkorku:block/bone_pile_2"
+    },
+    "part=3": {
+      "model": "scpkorku:block/bone_pile_3"
+    },
+    "part=4": {
+      "model": "scpkorku:block/bone_pile_4"
+    },
+    "part=5": {
+      "model": "scpkorku:block/bone_pile_5"
+    },
+    "part=6": {
+      "model": "scpkorku:block/bone_pile_6"
+    },
+    "part=7": {
+      "model": "scpkorku:block/bone_pile_7"
+    },
+    "part=8": {
+      "model": "scpkorku:block/bone_pile_8"
+    }
+  }
+}

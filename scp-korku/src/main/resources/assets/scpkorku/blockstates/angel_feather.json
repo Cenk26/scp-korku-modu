@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "scpkorku:block/angel_feather"
+      },
+      {
+        "model": "scpkorku:block/angel_feather",
+        "y": 90
+      },
+      {
+        "model": "scpkorku:block/angel_feather",
+        "y": 180
+      },
+      {
+        "model": "scpkorku:block/angel_feather",
+        "y": 270
+      }
+    ]
+  }
+}

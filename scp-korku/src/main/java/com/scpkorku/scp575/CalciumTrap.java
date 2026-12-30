@@ -29,8 +29,8 @@ import java.util.Set;
 /**
  * Kalsiyum tuzağı: SCP-575'i yenmenin yolu (kullanıcının kararı). Oyuncu avlanan karanlığı her yanı kalsiyum
  * olan bir odaya (zemin, duvarlar, tavan ve girişi kapatan blok) çeker; karanlık içerideyken odanın içine ışık
- * konur ya da içerideki bir lamba yanarsa karanlık hapsolur ve yok olur. Yakalandığı yapı bir daha karanlık
- * üretmez (bkz. {@link ContainedHaunts}).
+ * konur ya da içerideki bir lamba yanarsa karanlık hapsolur ve dağılır. Yakalandığı yapı karanlık üretmez
+ * (bkz. {@link ContainedHaunts}); oda onun hücresi olur, ışığı sönerse kaçabilir (bkz. {@link Cells}).
  */
 public final class CalciumTrap {
     /** Kapalı sayılan hacmin üst sınırı (blok). Bunu aşan doldurma "dışarı sızdı" sayılır. */
@@ -92,6 +92,7 @@ public final class CalciumTrap {
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), true);
         String key = hauntKey(level, BlockPos.containing(at));
         if (key != null) ContainedHaunts.get(level).add(key);
+        Cells.add(level, BlockPos.containing(at), key); // oda artık onun hücresi
     }
 
     /**
@@ -99,6 +100,8 @@ public final class CalciumTrap {
      * hapsedildiği yapılar sayılmaz.
      */
     public static boolean inLiveHaunt(ServerLevel level, BlockPos pos) {
+        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, Scp575.HAUNTS);
+        if (!start.isValid() || !Scp575.hauntedPiece(level, start, pos)) return false; // bu ev, bu oda yuva değil
         String key = hauntKey(level, pos);
         return key != null && !ContainedHaunts.get(level).contains(key);
     }
@@ -107,7 +110,10 @@ public final class CalciumTrap {
     @Nullable
     private static String hauntKey(ServerLevel level, BlockPos pos) {
         StructureStart start = level.structureManager().getStructureWithPieceAt(pos, Scp575.HAUNTS);
-        if (!start.isValid()) return null;
+        return start.isValid() ? hauntKey(level, start) : null;
+    }
+
+    static String hauntKey(ServerLevel level, StructureStart start) {
         ResourceLocation id = level.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(start.getStructure());
         return (id == null ? "?" : id.toString()) + "@" + start.getChunkPos().toLong();
     }
@@ -134,6 +140,11 @@ public final class CalciumTrap {
 
         public void add(String key) {
             if (haunts.add(key)) setDirty();
+        }
+
+        /** Hücresinden kaçtı: yapı yeniden yuva olur. */
+        public void remove(String key) {
+            if (haunts.remove(key)) setDirty();
         }
 
         @Override

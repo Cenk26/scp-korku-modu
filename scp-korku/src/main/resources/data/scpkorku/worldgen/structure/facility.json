@@ -1,0 +1,7 @@
+{
+  "type": "scpkorku:facility",
+  "biomes": "#scpkorku:has_structure/facility",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

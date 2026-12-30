@@ -1,5 +1,7 @@
 package com.scpkorku.client;
 
+import org.joml.Matrix4f;
+import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
@@ -154,11 +156,18 @@ public final class BloodRainSky extends DimensionSpecialEffects.OverworldEffects
         return true;
     }
 
+    /** SCP-469'un kulübesinin çevresinde gök seçilmez: yerini sisin karası alır. */
+    @Override
+    public boolean renderSky(ClientLevel world, int ticks, float partial, PoseStack pose, Camera camera, Matrix4f projection, boolean foggy, Runnable setupFog) {
+        return AngelGloom.level(partial) > 0.8F;
+    }
+
     /** Gökten gelen ışık kızıllaşır ve loşlaşır; meşale ışığı olduğu gibi kalır. */
     @Override
     public void adjustLightmapColors(ClientLevel world, float partial, float skyDarken, float blockFlicker, float skyLight, int blockX, int skyY, Vector3f colors) {
         float k = strength(partial) * skyY / 15.0F * (1.0F - blockX / 15.0F * 0.8F);
         if (k > 0.0F) colors.mul(1.0F - 0.18F * k, 1.0F - 0.58F * k, 1.0F - 0.74F * k);
+        AngelGloom.dim(partial, blockX, skyY, colors); // SCP-469'un kulübesinin çevresi
         // Dönen dalgıç karanlıkta da görür: başlığının solgun ışığı.
         if (SubmarineInside.returned()) colors.set(Math.max(colors.x, 0.17F), Math.max(colors.y, 0.19F), Math.max(colors.z, 0.16F));
     }
