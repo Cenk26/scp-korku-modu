@@ -1,0 +1,352 @@
+{
+  "ambientocclusion": true,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "wood_dark": "scpkorku:block/memory/wood_dark",
+    "rose_drape": "scpkorku:block/memory/rose_drape",
+    "brass": "scpkorku:block/memory/brass",
+    "particle": "scpkorku:block/memory/wood_dark"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        14,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            2
+          ],
+          "texture": "#wood_dark"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            2
+          ],
+          "texture": "#wood_dark"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#wood_dark"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#wood_dark"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            2
+          ],
+          "texture": "#wood_dark"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16.0,
+            2
+          ],
+          "texture": "#wood_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        14.4
+      ],
+      "to": [
+        1.2,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            0.0,
+            6.2,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "south": {
+          "uv": [
+            5,
+            0.0,
+            6.2,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "west": {
+          "uv": [
+            5,
+            0.0,
+            6.6,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "east": {
+          "uv": [
+            5,
+            0.0,
+            6.6,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "up": {
+          "uv": [
+            5,
+            3,
+            6.2,
+            4.6
+          ],
+          "texture": "#wood_dark"
+        },
+        "down": {
+          "uv": [
+            5,
+            3,
+            6.2,
+            4.6
+          ],
+          "texture": "#wood_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        14.8,
+        0,
+        14.4
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            0.0,
+            11.2,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "south": {
+          "uv": [
+            10,
+            0.0,
+            11.2,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "west": {
+          "uv": [
+            10,
+            0.0,
+            11.6,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "east": {
+          "uv": [
+            10,
+            0.0,
+            11.6,
+            16.0
+          ],
+          "texture": "#wood_dark"
+        },
+        "up": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            7.6
+          ],
+          "texture": "#wood_dark"
+        },
+        "down": {
+          "uv": [
+            10,
+            6,
+            11.2,
+            7.6
+          ],
+          "texture": "#wood_dark"
+        }
+      }
+    },
+    {
+      "from": [
+        12,
+        -9,
+        13
+      ],
+      "to": [
+        15.6,
+        14,
+        14.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.4,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#rose_drape"
+        },
+        "south": {
+          "uv": [
+            12.4,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#rose_drape"
+        },
+        "west": {
+          "uv": [
+            14.8,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#rose_drape"
+        },
+        "east": {
+          "uv": [
+            14.8,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#rose_drape"
+        },
+        "up": {
+          "uv": [
+            12.4,
+            9,
+            16.0,
+            10.2
+          ],
+          "texture": "#rose_drape"
+        },
+        "down": {
+          "uv": [
+            12.4,
+            9,
+            16.0,
+            10.2
+          ],
+          "texture": "#rose_drape"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        13,
+        12.6
+      ],
+      "to": [
+        16,
+        14,
+        14.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            12,
+            16.0,
+            13
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            12,
+            16.0,
+            13
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4,
+            12,
+            5.8,
+            13
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4,
+            12,
+            5.8,
+            13
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            12,
+            16.0,
+            13.8
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            12,
+            16.0,
+            13.8
+          ],
+          "texture": "#brass"
+        }
+      }
+    }
+  ]
+}

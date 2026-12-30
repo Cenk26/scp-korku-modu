@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "kind=bookcase": {
+      "model": "scpkorku:block/memory/wall_bookcase"
+    },
+    "kind=wallpaper_green": {
+      "model": "scpkorku:block/memory/wall_wallpaper_green"
+    },
+    "kind=wallpaper_rose": {
+      "model": "scpkorku:block/memory/wall_wallpaper_rose"
+    },
+    "kind=wallpaper_blue": {
+      "model": "scpkorku:block/memory/wall_wallpaper_blue"
+    },
+    "kind=wallpaper_ochre": {
+      "model": "scpkorku:block/memory/wall_wallpaper_ochre"
+    },
+    "kind=wainscot": {
+      "model": "scpkorku:block/memory/wall_wainscot"
+    },
+    "kind=wainscot_dark": {
+      "model": "scpkorku:block/memory/wall_wainscot_dark"
+    },
+    "kind=plaster": {
+      "model": "scpkorku:block/memory/wall_plaster"
+    },
+    "kind=plaster_white": {
+      "model": "scpkorku:block/memory/wall_plaster_white"
+    },
+    "kind=school_paint": {
+      "model": "scpkorku:block/memory/wall_school_paint"
+    },
+    "kind=clinic_tile": {
+      "model": "scpkorku:block/memory/wall_clinic_tile"
+    },
+    "kind=clinic_floor": {
+      "model": "scpkorku:block/memory/wall_clinic_floor"
+    },
+    "kind=check_floor": {
+      "model": "scpkorku:block/memory/wall_check_floor"
+    },
+    "kind=parquet": {
+      "model": "scpkorku:block/memory/wall_parquet"
+    },
+    "kind=floor_dark": {
+      "model": "scpkorku:block/memory/wall_floor_dark"
+    },
+    "kind=floor_light": {
+      "model": "scpkorku:block/memory/wall_floor_light"
+    },
+    "kind=stage_floor": {
+      "model": "scpkorku:block/memory/wall_stage_floor"
+    },
+    "kind=stone": {
+      "model": "scpkorku:block/memory/wall_stone"
+    },
+    "kind=train_panel": {
+      "model": "scpkorku:block/memory/wall_train_panel"
+    },
+    "kind=ceiling": {
+      "model": "scpkorku:block/memory/wall_ceiling"
+    },
+    "kind=beams": {
+      "model": "scpkorku:block/memory/wall_beams"
+    },
+    "kind=school_base": {
+      "model": "scpkorku:block/memory/wall_school_base"
+    },
+    "kind=red_carpet": {
+      "model": "scpkorku:block/memory/wall_red_carpet"
+    },
+    "kind=night": {
+      "model": "scpkorku:block/memory/wall_night"
+    },
+    "kind=velvet": {
+      "model": "scpkorku:block/memory/wall_velvet"
+    }
+  }
+}

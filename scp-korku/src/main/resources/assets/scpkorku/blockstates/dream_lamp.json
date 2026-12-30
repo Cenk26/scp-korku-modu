@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "scpkorku:block/dream_lamp_0"
+    },
+    "part=1": {
+      "model": "scpkorku:block/dream_lamp_1"
+    },
+    "part=2": {
+      "model": "scpkorku:block/dream_lamp_2"
+    }
+  }
+}

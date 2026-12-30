@@ -2,6 +2,8 @@ package com.scpkorku.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.scpkorku.ModRegistry;
+import net.minecraft.client.renderer.entity.NoopRenderer;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
@@ -15,6 +17,7 @@ import com.scpkorku.ScpKorku;
 import com.scpkorku.scp009.Scp009;
 import com.scpkorku.scp1861.Depths;
 import com.scpkorku.scp1861.SubmarineInterior;
+import com.scpkorku.scp990.Dreams;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -29,6 +32,7 @@ import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 public final class ClientEvents {
@@ -57,12 +61,20 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModRegistry.ANGEL.get(), AngelRenderer::new);
             event.registerEntityRenderer(ModRegistry.WHITE_FEATHER_ENTITY.get(), AngelFeatherRenderer::new);
             event.registerBlockEntityRenderer(ModRegistry.DARKENED_LIGHT_ENTITY.get(), DarkenedLightRenderer::new);
+            event.registerEntityRenderer(ModRegistry.SCP3000_HEAD.get(), Scp3000HeadRenderer::new);
+            event.registerEntityRenderer(ModRegistry.THROWN_AMNESTIC.get(), ThrownItemRenderer::new);
+            event.registerEntityRenderer(ModRegistry.AMNESTIC_CLOUD.get(), NoopRenderer::new);
+            event.registerEntityRenderer(ModRegistry.MEMORY_PERSON.get(), MemoryPersonRenderer::new);
+            event.registerEntityRenderer(ModRegistry.SCP990.get(), DreamManRenderer::new);
         }
 
         @SubscribeEvent
         public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(DiverModel.LAYER, DiverModel::createLayer);
             event.registerLayerDefinition(RemainsRenderer.TOOTH, RemainsRenderer::createTooth);
+            event.registerLayerDefinition(Scp3000HeadModel.LAYER, Scp3000HeadModel::createLayer);
+            event.registerLayerDefinition(MemoryPersonModel.LAYER, MemoryPersonModel::createLayer);
+            event.registerLayerDefinition(DreamManModel.LAYER, DreamManModel::createLayer);
         }
 
         @SubscribeEvent
@@ -77,6 +89,7 @@ public final class ClientEvents {
             event.register(BuiltinDimensionTypes.OVERWORLD_EFFECTS, new BloodRainSky());
             event.register(SubmarineInterior.DIMENSION.location(), new SubmarineInside());
             event.register(Depths.DIMENSION.location(), new DepthsView());
+            event.register(Dreams.DIMENSION.location(), new DreamSky());
         }
 
         @SubscribeEvent
@@ -84,6 +97,15 @@ public final class ClientEvents {
             event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "diving_helmet", SubmarineInside::renderHelmet);
             event.registerAboveAll("submarine_fade", SubmarineInside::renderFade);
             event.registerAboveAll("angel_wings", CaughtView::render);
+            event.registerAboveAll("scp3000_memory", MemoryView::renderOverlay);
+            event.registerAboveAll("scp3000_scene", MemorySceneView::render);
+            event.registerAboveAll("scp990_dream", DreamView::render);
+        }
+
+        /** SCP-3000'in yakınında pusula ve saat şaşırır. */
+        @SubscribeEvent
+        public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(MemoryView::registerItemProperties);
         }
     }
 
