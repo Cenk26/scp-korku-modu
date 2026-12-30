@@ -15,6 +15,7 @@ import com.scpkorku.ScpKorku;
 import com.scpkorku.scp009.Scp009;
 import com.scpkorku.scp1861.Depths;
 import com.scpkorku.scp1861.SubmarineInterior;
+import com.scpkorku.scp990.Dreams;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.DeathScreen;
@@ -54,12 +55,14 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModRegistry.SUBMARINE.get(), SubmarineRenderer::new);
             event.registerEntityRenderer(ModRegistry.BODY.get(), BodyRenderer::new);
             event.registerEntityRenderer(ModRegistry.REMAINS.get(), RemainsRenderer::new);
+            event.registerEntityRenderer(ModRegistry.SCP990.get(), DreamManRenderer::new);
         }
 
         @SubscribeEvent
         public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
             event.registerLayerDefinition(DiverModel.LAYER, DiverModel::createLayer);
             event.registerLayerDefinition(RemainsRenderer.TOOTH, RemainsRenderer::createTooth);
+            event.registerLayerDefinition(DreamManModel.LAYER, DreamManModel::createLayer);
         }
 
         @SubscribeEvent
@@ -73,12 +76,14 @@ public final class ClientEvents {
             event.register(BuiltinDimensionTypes.OVERWORLD_EFFECTS, new BloodRainSky());
             event.register(SubmarineInterior.DIMENSION.location(), new SubmarineInside());
             event.register(Depths.DIMENSION.location(), new DepthsView());
+            event.register(Dreams.DIMENSION.location(), new DreamSky());
         }
 
         @SubscribeEvent
         public static void registerOverlays(RegisterGuiOverlaysEvent event) {
             event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "diving_helmet", SubmarineInside::renderHelmet);
             event.registerAboveAll("submarine_fade", SubmarineInside::renderFade);
+            event.registerAboveAll("scp990_dream", DreamView::render);
         }
     }
 

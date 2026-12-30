@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "scpkorku:block/dream_roof",
+    "top": "scpkorku:block/dream_roof",
+    "side": "scpkorku:block/dream_roof"
+  }
+}

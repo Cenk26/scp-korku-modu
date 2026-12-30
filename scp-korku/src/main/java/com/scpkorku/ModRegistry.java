@@ -20,6 +20,9 @@ import com.scpkorku.scp1861.RemainsEntity;
 import com.scpkorku.scp1861.SubmarineEntity;
 import com.scpkorku.scp575.BoneRemainsBlock;
 import com.scpkorku.scp575.PredatoryDarknessEffect;
+import com.scpkorku.scp990.DreamBlock;
+import com.scpkorku.scp990.DreamGenerator;
+import com.scpkorku.scp990.DreamManEntity;
 import com.mojang.serialization.Codec;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -46,6 +49,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.material.MapColor;
@@ -72,6 +76,7 @@ public final class ModRegistry {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, ID);
     public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(ForgeRegistries.PARTICLE_TYPES, ID);
+    public static final DeferredRegister<Codec<? extends ChunkGenerator>> GENERATORS = DeferredRegister.create(Registries.CHUNK_GENERATOR, ID);
 
     // ---- SCP-009 ----
     public static final RegistryObject<Block> RED_ICE = BLOCKS.register("red_ice", RedIceBlock::new);
@@ -231,6 +236,30 @@ public final class ModRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP1861_RAIN =
             GameRules.register("scp1861Rain", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
+    // ---- SCP-990 ----
+    /** Rüyadaki tepe ve şehir (bkz. scp990.Overlook). Blokların eşyası yok. */
+    public static final RegistryObject<Codec<DreamGenerator>> SCP990_GENERATOR = GENERATORS.register("scp990_dream", () -> DreamGenerator.CODEC);
+    public static final RegistryObject<Block> DREAM_BENCH = BLOCKS.register("dream_bench", () -> new DreamBlock.Part(DreamBlock.prop()));
+    public static final RegistryObject<Block> DREAM_LAMP = BLOCKS.register("dream_lamp",
+            () -> new DreamBlock.Part(DreamBlock.prop().lightLevel(s -> s.getValue(DreamBlock.Part.PART) == 2 ? 13 : 0)));
+    public static final RegistryObject<Block> DREAM_RAIL = BLOCKS.register("dream_rail", () -> new DreamBlock(DreamBlock.prop()));
+    public static final RegistryObject<Block> DREAM_BIN = BLOCKS.register("dream_bin", () -> new DreamBlock(DreamBlock.prop()));
+    public static final RegistryObject<Block> DREAM_LITTER = BLOCKS.register("dream_litter", () -> new DreamBlock(DreamBlock.prop()));
+    public static final RegistryObject<Block> DREAM_PATH = BLOCKS.register("dream_path", () -> new DreamBlock(DreamBlock.solid()));
+    public static final RegistryObject<Block> DREAM_BEACON = BLOCKS.register("dream_beacon", () -> new DreamBlock(DreamBlock.prop().lightLevel(s -> 5)));
+    public static final RegistryObject<Block> DREAM_ROOF = BLOCKS.register("dream_roof", DreamBlock.Roof::new);
+    public static final RegistryObject<Block> DREAM_PANEL = BLOCKS.register("dream_panel", DreamBlock.Facade::new);
+    public static final RegistryObject<Block> DREAM_PLASTER = BLOCKS.register("dream_plaster", DreamBlock.Facade::new);
+    public static final RegistryObject<Block> DREAM_BRICK = BLOCKS.register("dream_brick", DreamBlock.Facade::new);
+    public static final RegistryObject<Block> DREAM_TOWER = BLOCKS.register("dream_tower", DreamBlock.Facade::new);
+    /** Rüya Adam ve arkadaki karaltısı. Kaydedilmez. */
+    public static final RegistryObject<EntityType<DreamManEntity>> SCP990 = ENTITIES.register("scp990",
+            () -> EntityType.Builder.<DreamManEntity>of(DreamManEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.9F).clientTrackingRange(6).updateInterval(1).fireImmune().noSave().noSummon().build(ID + ":scp990"));
+    /** /gamerule scp990Dreams false  ->  SCP-990 kimsenin rüyasına girmez. */
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP990_DREAMS =
+            GameRules.register("scp990Dreams", GameRules.Category.PLAYER, GameRules.BooleanValue.create(true));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.scpkorku"))
             .icon(() -> new ItemStack(FILLED_SAMPLE_CONTAINER.get()))
@@ -279,5 +308,6 @@ public final class ModRegistry {
         TABS.register(modBus);
         SOUNDS.register(modBus);
         PARTICLES.register(modBus);
+        GENERATORS.register(modBus);
     }
 }

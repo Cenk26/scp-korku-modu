@@ -7,6 +7,7 @@ import zlib
 
 import scp1861_interior
 import scp1861_textures
+import scp990_assets
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 ASSETS = os.path.join(ROOT, "assets", "scpkorku")
@@ -524,6 +525,7 @@ def main():
     red_ice_cave(d)
     scp575(d)
     scp1861(tex)
+    scp990_assets.generate(ASSETS, DATA, write_png, write_json)
     print("ok")
 
 

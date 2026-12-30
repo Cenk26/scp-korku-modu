@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "scpkorku:block/dream_litter"
+      },
+      {
+        "model": "scpkorku:block/dream_litter",
+        "y": 90
+      },
+      {
+        "model": "scpkorku:block/dream_litter",
+        "y": 180
+      },
+      {
+        "model": "scpkorku:block/dream_litter",
+        "y": 270
+      }
+    ]
+  }
+}

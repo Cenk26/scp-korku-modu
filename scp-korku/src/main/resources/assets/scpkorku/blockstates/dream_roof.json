@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "scpkorku:block/dream_roof"
+    },
+    "facing=south": {
+      "model": "scpkorku:block/dream_roof",
+      "y": 90,
+      "uvlock": true
+    },
+    "facing=west": {
+      "model": "scpkorku:block/dream_roof",
+      "y": 180,
+      "uvlock": true
+    },
+    "facing=north": {
+      "model": "scpkorku:block/dream_roof",
+      "y": 270,
+      "uvlock": true
+    }
+  }
+}

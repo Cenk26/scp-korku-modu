@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "look=0": {
+      "model": "scpkorku:block/dream_panel_0"
+    },
+    "look=1": {
+      "model": "scpkorku:block/dream_panel_1"
+    },
+    "look=2": {
+      "model": "scpkorku:block/dream_panel_2"
+    },
+    "look=3": {
+      "model": "scpkorku:block/dream_panel_3"
+    },
+    "look=4": {
+      "model": "scpkorku:block/dream_panel_4"
+    },
+    "look=5": {
+      "model": "scpkorku:block/dream_panel_5"
+    }
+  }
+}

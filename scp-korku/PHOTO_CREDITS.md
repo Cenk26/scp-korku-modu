@@ -26,6 +26,7 @@
 SCP-009 metni: "SCP-009", Chameleon X, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-009
 SCP-575 metni: "SCP-575", Dr Gears, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-575
 SCP-1861 metni: "SCP-1861 - The Crew of the HMS Wintersheimer", PeppersGhost, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-1861
+SCP-990 metni: "SCP-990 - Dream Man", Dave Rapp, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-990 (rüyanın manzarası sayfadaki çizimden esinlenerek bloklarla yeniden kuruldu; çizim moda konmadı).
 
 Dosya kapağındaki SCP amblemi: Aelanna, CC BY-SA 3.0, https://en.wikipedia.org/wiki/File:SCP_Foundation_(emblem).svg (tasarıma bakılarak yeniden çizildi, aşınmış baskı görünümü verildi).
 
@@ -33,7 +34,7 @@ Daktilo yazı tipi: Courier Prime, The Courier Prime Project Authors, SIL Open F
 
 # Ses kaynakları
 
-`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java` üretir). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
+`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java` üretir; `scp990/` altındakiler aşağıda). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
 
 | Dosya | Eser ve sahibi | Lisans | Kaynak |
 |---|---|---|---|
@@ -41,3 +42,7 @@ Daktilo yazı tipi: Courier Prime, The Courier Prime Project Authors, SIL Open F
 | `scp575/scream2.ogg` | "High pitch scream sounds(2)", pauliuw (yankılı sürüm) | CC0 | https://opengameart.org/content/high-pitch-scream-sounds2 |
 | `scp575/drone.ogg` | "Insistent: background loop", yd | CC0 | https://opengameart.org/node/12158 |
 | `scp575/awaken.ogg` | Uyanış sesi, SS-out (yapay zeka aracıyla üretildi; baştaki sessizlik kırpıldı, stereo bırakıldı) | CC BY-SA 3.0 | Mod katkıcısı, https://github.com/SS-out |
+
+SCP-990 (Rüya Adam'ın sesi): `sounds/scp990/voice/` altındaki konuşmalar, SCP: Containment Breach v1.3.11'deki SCP-990 (Cold War Man) kaydının kesilip yeniden dizilmiş hâlidir (karaltının sözleri dışında, aşağıda). Oyun: Regalis (Joonas Rikkonen) ve ekibi, https://github.com/Regalis11/scpcb, CC BY-SA 3.0; bu dosyalar da aynı lisanstadır. Seslendirenin adı oyunun Credits.txt dosyasında ayrıca belirtilmemiş. Kayıt `tools/scp990_recording.wav`, kesen betikler `tools/make_scp990_voice.py` ve `tools/GenerateScp990Sounds.java`.
+
+SCP-990'ın rüyasındaki karaltının sesi (`scp3000_*_1`, `_2`, `_3.ogg`): yapay zekayla okutuldu. Kokoro-82M v1.0 (hexgrad, Apache 2.0, https://huggingface.co/hexgrad/Kokoro-82M), hazır ses `bm_george`, sherpa-onnx v2.0.4 (Apache 2.0) ile; `tools/Scp990Shade.java` gırtlak sesine çevirdi. Gerçek bir kişinin sesinin kopyası değildir.
