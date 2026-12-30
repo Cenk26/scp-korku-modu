@@ -123,7 +123,8 @@ public class BodyRenderer extends EntityRenderer<BodyEntity> {
 
     // ------------------------------------------------------------------ silinmiş yüz
 
-    private static ResourceLocation erased(ResourceLocation skin) {
+    /** Aynı kaplama, yüzü silinmiş (anıdaki tanımadık insanlar da böyle). */
+    static ResourceLocation erased(ResourceLocation skin) {
         return ERASED.computeIfAbsent(skin, s -> erase(s, false));
     }
 

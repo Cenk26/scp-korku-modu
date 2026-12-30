@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=true": {
+      "model": "scpkorku:block/y909_blob"
+    },
+    "waterlogged=false": {
+      "model": "scpkorku:block/y909_blob"
+    }
+  }
+}

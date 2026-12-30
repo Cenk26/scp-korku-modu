@@ -278,5 +278,341 @@
     "sounds": [
       { "name": "scpkorku:scp1861/music", "stream": true }
     ]
-  }
+  },
+  "scp3000.hum": {
+    "subtitle": "subtitles.scpkorku.scp3000.hum",
+    "sounds": [
+      {"name": "minecraft:entity.elder_guardian.ambient", "type": "event", "pitch": 0.45},
+      {"name": "minecraft:block.conduit.ambient", "type": "event", "pitch": 0.5}
+    ]
+  },
+  "scp3000.gills": {
+    "subtitle": "subtitles.scpkorku.scp3000.gills",
+    "sounds": [
+      {"name": "minecraft:block.bubble_column.whirlpool_ambient", "type": "event", "pitch": 0.5},
+      {"name": "minecraft:block.bubble_column.upwards_ambient", "type": "event", "pitch": 0.5}
+    ]
+  },
+  "scp3000.strike": {
+    "subtitle": "subtitles.scpkorku.scp3000.strike",
+    "sounds": [
+      {"name": "minecraft:entity.ravager.roar", "type": "event", "pitch": 0.55},
+      {"name": "minecraft:entity.elder_guardian.curse", "type": "event", "pitch": 0.5}
+    ]
+  },
+  "scp3000.bite": {
+    "subtitle": "subtitles.scpkorku.scp3000.bite",
+    "sounds": [
+      {"name": "minecraft:entity.evoker_fangs.attack", "type": "event", "pitch": 0.45},
+      {"name": "minecraft:entity.ravager.attack", "type": "event", "pitch": 0.5}
+    ]
+  },
+  "scp3000.swallow": {
+    "subtitle": "subtitles.scpkorku.scp3000.swallow",
+    "sounds": [
+      {"name": "minecraft:entity.generic.drink", "type": "event", "pitch": 0.3},
+      {"name": "minecraft:entity.warden.sonic_charge", "type": "event", "pitch": 0.4}
+    ]
+  },
+  "scp3000.retreat": {
+    "subtitle": "subtitles.scpkorku.scp3000.retreat",
+    "sounds": [
+      {"name": "minecraft:entity.elder_guardian.hurt", "type": "event", "pitch": 0.5}
+    ]
+  },
+  "scp3000.heartbeat": {
+    "subtitle": "subtitles.scpkorku.scp3000.heartbeat",
+    "sounds": [
+      {"name": "minecraft:entity.warden.heartbeat", "type": "event", "pitch": 0.6}
+    ]
+  },
+  "scp3000.whisper": {
+    "subtitle": "subtitles.scpkorku.scp3000.whisper",
+    "sounds": [
+      {"name": "minecraft:ambient.underwater.loop.additions.rare", "type": "event", "pitch": 0.6},
+      {"name": "minecraft:ambient.soul_sand_valley.mood", "type": "event", "pitch": 0.7, "volume": 0.6}
+    ]
+  },
+  "scp3000.seep": {
+    "subtitle": "subtitles.scpkorku.scp3000.seep",
+    "sounds": [
+      {"name": "minecraft:block.honey_block.slide", "type": "event", "pitch": 0.5},
+      {"name": "minecraft:block.bubble_column.upwards_ambient", "type": "event", "pitch": 0.6, "volume": 0.7},
+      {"name": "minecraft:entity.slime.squish", "type": "event", "pitch": 0.5, "volume": 0.6}
+    ]
+  },
+  "scp3000.plea": {
+    "subtitle": "subtitles.scpkorku.scp3000.plea",
+    "sounds": [
+      {"name": "minecraft:entity.villager.no", "type": "event", "pitch": 0.9},
+      {"name": "minecraft:entity.villager.ambient", "type": "event", "pitch": 0.8},
+      {"name": "minecraft:entity.villager.hurt", "type": "event", "pitch": 0.85, "volume": 0.7}
+    ]
+  },
+  "scp3000.scream": {
+    "subtitle": "subtitles.scpkorku.scp3000.scream",
+    "sounds": [
+      {"name": "minecraft:entity.villager.hurt", "type": "event", "pitch": 1.4},
+      {"name": "minecraft:entity.villager.death", "type": "event", "pitch": 1.3},
+      {"name": "minecraft:entity.witch.hurt", "type": "event", "pitch": 1.5, "volume": 0.8}
+    ]
+  },
+  "scp3000.mem.monitor": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.monitor",
+    "sounds": [
+      {"name": "scpkorku:scp3000/beep"}
+    ]
+  },
+  "scp3000.mem.flatline": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.flatline",
+    "sounds": [
+      {"name": "scpkorku:scp3000/flatline"}
+    ]
+  },
+  "scp3000.mem.breath": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.breath",
+    "sounds": [
+      {"name": "scpkorku:scp3000/breath", "stream": true}
+    ]
+  },
+  "scp3000.mem.doctors": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.doctors",
+    "sounds": [
+      {"name": "scpkorku:scp3000/doctors", "stream": true}
+    ]
+  },
+  "scp3000.mem.rails": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.rails",
+    "sounds": [
+      {"name": "scpkorku:scp3000/rails", "stream": true}
+    ]
+  },
+  "scp3000.mem.whistle": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.whistle",
+    "sounds": [
+      {"name": "scpkorku:scp3000/whistle"}
+    ]
+  },
+  "scp3000.mem.applause": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.applause",
+    "sounds": [
+      {"name": "scpkorku:scp3000/applause", "stream": true}
+    ]
+  },
+  "scp3000.mem.knocks": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.knocks",
+    "sounds": [
+      {"name": "scpkorku:scp3000/knocks"}
+    ]
+  },
+  "scp3000.mem.cough": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.cough",
+    "sounds": [
+      {"name": "scpkorku:scp3000/cough1"},
+      {"name": "scpkorku:scp3000/cough2"}
+    ]
+  },
+  "scp3000.mem.fire": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.fire",
+    "sounds": [
+      {"name": "scpkorku:scp3000/fire", "stream": true}
+    ]
+  },
+  "scp3000.mem.wind": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.wind",
+    "sounds": [
+      {"name": "scpkorku:scp3000/wind", "stream": true}
+    ]
+  },
+  "scp3000.mem.radio": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.radio",
+    "sounds": [
+      {"name": "scpkorku:scp3000/radio"}
+    ]
+  },
+  "scp3000.mem.waltz": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.waltz",
+    "sounds": [
+      {"name": "scpkorku:scp3000/waltz", "stream": true}
+    ]
+  },
+  "scp3000.mem.guests": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.guests",
+    "sounds": [
+      {"name": "scpkorku:scp3000/guests", "stream": true}
+    ]
+  },
+  "scp3000.mem.toast": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.toast",
+    "sounds": [
+      {"name": "scpkorku:scp3000/toast1"},
+      {"name": "scpkorku:scp3000/toast2"}
+    ]
+  },
+  "scp3000.mem.kids": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.kids",
+    "sounds": [
+      {"name": "scpkorku:scp3000/class", "stream": true}
+    ]
+  },
+  "scp3000.mem.giggle": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.giggle",
+    "sounds": [
+      {"name": "scpkorku:scp3000/giggle"}
+    ]
+  },
+  "scp3000.mem.chalk": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.chalk",
+    "sounds": [
+      {"name": "scpkorku:scp3000/chalk1"},
+      {"name": "scpkorku:scp3000/chalk2"}
+    ]
+  },
+  "scp3000.mem.bell": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.bell",
+    "sounds": [
+      {"name": "scpkorku:scp3000/bell"}
+    ]
+  },
+  "scp3000.mem.toll": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.toll",
+    "sounds": [
+      {"name": "scpkorku:scp3000/toll", "stream": true}
+    ]
+  },
+  "scp3000.mem.organ": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.organ",
+    "sounds": [
+      {"name": "scpkorku:scp3000/organ", "stream": true}
+    ]
+  },
+  "scp3000.mem.rain": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.rain",
+    "sounds": [
+      {"name": "scpkorku:scp3000/rain", "stream": true}
+    ]
+  },
+  "scp3000.mem.sob": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.sob",
+    "sounds": [
+      {"name": "scpkorku:scp3000/sob1"},
+      {"name": "scpkorku:scp3000/sob2"},
+      {"name": "scpkorku:scp3000/sob3"}
+    ]
+  },
+  "scp3000.mem.chime": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.chime",
+    "sounds": [
+      {"name": "scpkorku:scp3000/lullaby", "stream": true}
+    ]
+  },
+  "scp3000.mem.giant": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.giant",
+    "sounds": [
+      {"name": "scpkorku:scp3000/giant1"},
+      {"name": "scpkorku:scp3000/giant2"},
+      {"name": "scpkorku:scp3000/giant3"}
+    ]
+  },
+  "scp3000.mem.murmur": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.murmur",
+    "sounds": [
+      {"name": "scpkorku:scp3000/dinner", "stream": true}
+    ]
+  },
+  "scp3000.mem.clock": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.clock",
+    "sounds": [
+      {"name": "scpkorku:scp3000/clock", "stream": true}
+    ]
+  },
+  "scp3000.mem.clink": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.clink",
+    "sounds": [
+      {"name": "scpkorku:scp3000/clink1"},
+      {"name": "scpkorku:scp3000/clink2"},
+      {"name": "scpkorku:scp3000/clink3"},
+      {"name": "scpkorku:scp3000/clink4"}
+    ]
+  },
+  "scp3000.mem.laugh": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.laugh",
+    "sounds": [
+      {"name": "scpkorku:scp3000/laugh"}
+    ]
+  },
+  "scp3000.mem.wave": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.wave",
+    "sounds": [
+      {"name": "scpkorku:scp3000/waves", "stream": true}
+    ]
+  },
+  "scp3000.mem.bird": {
+    "subtitle": "subtitles.scpkorku.scp3000.mem.bird",
+    "sounds": [
+      {"name": "scpkorku:scp3000/gull1"},
+      {"name": "scpkorku:scp3000/gull2"},
+      {"name": "scpkorku:scp3000/gull3"}
+    ]
+  },
+  "scp990.overlook": {"sounds": [{"name": "scpkorku:scp990/overlook", "stream": true}]},
+  "scp990.fall": {"sounds": [{"name": "scpkorku:scp990/fall"}]},
+  "scp990.blink": {"sounds": [{"name": "scpkorku:scp990/blink"}]},
+  "scp990.swap": {"sounds": [{"name": "scpkorku:scp990/swap"}]},
+  "scp990.siren": {"sounds": [{"name": "scpkorku:scp990/siren", "stream": true}]},
+  "scp990.blast": {"sounds": [{"name": "scpkorku:scp990/blast"}]},
+  "scp990.alarm": {"sounds": [{"name": "scpkorku:scp990/alarm"}]},
+  "scp990.voice.close1.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close1_1", "stream": true}]},
+  "scp990.voice.close1.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close1_2", "stream": true}]},
+  "scp990.voice.close1.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close1_3", "stream": true}]},
+  "scp990.voice.close2.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close2_1", "stream": true}]},
+  "scp990.voice.close2.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close2_2", "stream": true}]},
+  "scp990.voice.close3.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close3_1", "stream": true}]},
+  "scp990.voice.close3.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close3_2", "stream": true}]},
+  "scp990.voice.close4.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close4_1", "stream": true}]},
+  "scp990.voice.close4.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/close4_2", "stream": true}]},
+  "scp990.voice.open1.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open1_1", "stream": true}]},
+  "scp990.voice.open1.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open1_2", "stream": true}]},
+  "scp990.voice.open1.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open1_3", "stream": true}]},
+  "scp990.voice.open2.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open2_1", "stream": true}]},
+  "scp990.voice.open2.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open2_2", "stream": true}]},
+  "scp990.voice.open2.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open2_3", "stream": true}]},
+  "scp990.voice.open3.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open3_1", "stream": true}]},
+  "scp990.voice.open3.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open3_2", "stream": true}]},
+  "scp990.voice.open3.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open3_3", "stream": true}]},
+  "scp990.voice.open4.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open4_1", "stream": true}]},
+  "scp990.voice.open4.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open4_2", "stream": true}]},
+  "scp990.voice.open4.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/open4_3", "stream": true}]},
+  "scp990.voice.scp3000_1.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_1_1", "stream": true}]},
+  "scp990.voice.scp3000_1.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_1_2", "stream": true}]},
+  "scp990.voice.scp3000_1.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_1_3", "stream": true}]},
+  "scp990.voice.scp3000_1.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_1_4", "stream": true}]},
+  "scp990.voice.scp3000_2.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_2_1", "stream": true}]},
+  "scp990.voice.scp3000_2.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_2_2", "stream": true}]},
+  "scp990.voice.scp3000_2.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_2_3", "stream": true}]},
+  "scp990.voice.scp3000_2.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_2_4", "stream": true}]},
+  "scp990.voice.scp3000_3.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_3_1", "stream": true}]},
+  "scp990.voice.scp3000_3.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_3_2", "stream": true}]},
+  "scp990.voice.scp3000_3.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_3_3", "stream": true}]},
+  "scp990.voice.scp3000_3.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_3_4", "stream": true}]},
+  "scp990.voice.scp3000_4.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_4_1", "stream": true}]},
+  "scp990.voice.scp3000_4.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_4_2", "stream": true}]},
+  "scp990.voice.scp3000_4.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_4_3", "stream": true}]},
+  "scp990.voice.scp3000_4.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_4_4", "stream": true}]},
+  "scp990.voice.scp3000_5.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_5_1", "stream": true}]},
+  "scp990.voice.scp3000_5.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_5_2", "stream": true}]},
+  "scp990.voice.scp3000_5.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_5_3", "stream": true}]},
+  "scp990.voice.scp3000_5.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_5_4", "stream": true}]},
+  "scp990.voice.scp3000_6.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_6_1", "stream": true}]},
+  "scp990.voice.scp3000_6.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_6_2", "stream": true}]},
+  "scp990.voice.scp3000_6.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_6_3", "stream": true}]},
+  "scp990.voice.scp3000_6.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_6_4", "stream": true}]},
+  "scp990.voice.scp3000_7.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_7_1", "stream": true}]},
+  "scp990.voice.scp3000_7.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_7_2", "stream": true}]},
+  "scp990.voice.scp3000_7.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_7_3", "stream": true}]},
+  "scp990.voice.scp3000_7.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_7_4", "stream": true}]},
+  "scp990.voice.scp3000_8.1": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_8_1", "stream": true}]},
+  "scp990.voice.scp3000_8.2": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_8_2", "stream": true}]},
+  "scp990.voice.scp3000_8.3": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_8_3", "stream": true}]},
+  "scp990.voice.scp3000_8.4": {"subtitle": "subtitles.scpkorku.scp990.voice", "sounds": [{"name": "scpkorku:scp990/voice/scp3000_8_4", "stream": true}]}
 }

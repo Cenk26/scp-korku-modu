@@ -1,0 +1,10 @@
+{
+  "type": "scpkorku:scp990_dream",
+  "generator": {
+    "type": "scpkorku:scp990_dream",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "scpkorku:scp990_dream"
+    }
+  }
+}

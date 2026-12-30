@@ -2,6 +2,7 @@ package com.scpkorku.client;
 
 import com.scpkorku.DeathRecord;
 import com.scpkorku.ScpKorku;
+import com.scpkorku.scp3000.Amnesia;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
@@ -29,7 +30,8 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
     public static final List<ScpDossier> ALL = List.of(
             new ScpDossier("scp009", "SCP-009", "death.attack.scpkorku.red_ice", 3),
             new ScpDossier("scp575", "SCP-575", "death.attack.scpkorku.predatory_darkness", 1),
-            new ScpDossier("scp1861", "SCP-1861", "death.attack.scpkorku.scp1861", 1));
+            new ScpDossier("scp1861", "SCP-1861", "death.attack.scpkorku.scp1861", 1),
+            new ScpDossier("scp3000", "SCP-3000", "death.attack.scpkorku.scp3000", 1));
 
     /**
      * Masaya gelecek dosyalar; ilki açık olarak gelir. SCP öldürdüyse onun dosyası, yoksa "Doğal nedenler".
@@ -90,8 +92,21 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
         return new ResourceLocation(ScpKorku.MODID, "textures/gui/dossier/photo_" + id + suffix + ".png");
     }
 
+    /** Hafıza silici iksirle unutulan satırlar karalanmış görünür. */
     public Component text(String part) {
-        return Component.translatable("dossier.scpkorku." + id + "." + part);
+        Component text = Component.translatable("dossier.scpkorku." + id + "." + part);
+        return Amnesia.Client.forgotNote(id, part) ? redacted(text.getString()) : text;
+    }
+
+    /** Kelimelerin çoğunun üstü kapatılır; hangileri olduğu metne göre sabittir. */
+    private static Component redacted(String text) {
+        StringBuilder out = new StringBuilder();
+        for (String word : text.split(" ")) {
+            if (out.length() > 0) out.append(' ');
+            boolean keep = Math.floorMod(word.hashCode() * 31 + out.length(), 5) == 0;
+            out.append(keep ? word : "\u2588".repeat(Math.max(1, word.length() * 3 / 4)));
+        }
+        return Component.literal(out.toString());
     }
 
     private boolean matches(String key) {

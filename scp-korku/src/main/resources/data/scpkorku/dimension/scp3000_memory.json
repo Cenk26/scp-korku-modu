@@ -1,0 +1,13 @@
+{
+  "type": "scpkorku:scp3000_memory",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "scpkorku:scp3000_memory",
+      "features": false,
+      "lakes": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}
