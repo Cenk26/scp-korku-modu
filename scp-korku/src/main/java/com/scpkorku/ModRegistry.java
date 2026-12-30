@@ -282,6 +282,58 @@ public final class ModRegistry {
     public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP1861_RAIN =
             GameRules.register("scp1861Rain", GameRules.Category.SPAWNING, GameRules.BooleanValue.create(true));
 
+    // ---- SCP-469 ----
+    /** Yankısız Panel: sessiz odanın kaplaması. Üstünde adım duyulmaz, sesi yutar (scpkorku:anechoic etiketi). */
+    public static final RegistryObject<Block> ANECHOIC_PANEL = BLOCKS.register("anechoic_panel",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.9F, 3.0F).sound(com.scpkorku.scp469.Hush.PANEL)));
+    public static final RegistryObject<Item> ANECHOIC_PANEL_ITEM = ITEMS.register("anechoic_panel",
+            () -> tooltipBlockItem(ANECHOIC_PANEL.get(), Rarity.COMMON, "tooltip.scpkorku.anechoic_panel", ChatFormatting.GRAY));
+    /** Yere dökülmüş beyaz tüyler; eğilmeden geçen hışırdatır. */
+    public static final RegistryObject<Block> ANGEL_FEATHER = BLOCKS.register("angel_feather", com.scpkorku.scp469.AngelFeatherBlock::new);
+    public static final RegistryObject<Item> ANGEL_FEATHER_ITEM = ITEMS.register("angel_feather",
+            () -> tooltipBlockItem(ANGEL_FEATHER.get(), Rarity.UNCOMMON, "tooltip.scpkorku.angel_feather", ChatFormatting.GRAY));
+    /** Sessiz köyün bezlere sarılı çanı. Eşyası yok: kırınca gerçek çan düşer. */
+    public static final RegistryObject<Block> MUFFLED_BELL = BLOCKS.register("muffled_bell", com.scpkorku.scp469.MuffledBellBlock::new);
+
+    public static final RegistryObject<EntityType<com.scpkorku.scp469.AngelEntity>> ANGEL = ENTITIES.register("many_winged_angel",
+            () -> EntityType.Builder.<com.scpkorku.scp469.AngelEntity>of(com.scpkorku.scp469.AngelEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 3.0F).clientTrackingRange(14).updateInterval(2).fireImmune().build(ID + ":many_winged_angel"));
+    /** Sesin sahibine uçan tüy. */
+    public static final RegistryObject<EntityType<com.scpkorku.scp469.FeatherEntity>> WHITE_FEATHER_ENTITY = ENTITIES.register("angel_feather",
+            () -> EntityType.Builder.<com.scpkorku.scp469.FeatherEntity>of(com.scpkorku.scp469.FeatherEntity::new, MobCategory.MISC)
+                    .sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(1).fireImmune().noSave().noSummon().build(ID + ":angel_feather"));
+    public static final RegistryObject<SimpleParticleType> WHITE_FEATHER = PARTICLES.register("white_feather", () -> new SimpleParticleType(true));
+
+    /** Gökten düştüğü yer ve yanındaki sessiz köy. */
+    public static final RegistryObject<StructureType<com.scpkorku.scp469.AngelHutStructure>> FALLEN_ANGEL =
+            STRUCTURES.register("fallen_angel", () -> () -> com.scpkorku.scp469.AngelHutStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> FALLEN_ANGEL_HUT = STRUCTURE_PIECES.register("fallen_angel_hut",
+            () -> (StructurePieceType.ContextlessType) com.scpkorku.scp469.AngelHutPiece::new);
+
+    public static final ResourceKey<DamageType> SCP469_DAMAGE =
+            ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(ID, "scp469"));
+
+    /** Koronun katmanları burada yok: istemci onları kendisi, birbirine kilitli çalar (client.AngelChoir). */
+    public static final RegistryObject<SoundEvent> SCP469_WEEP = sound("scp469.weep");
+    public static final RegistryObject<SoundEvent> SCP469_RUSTLE = sound("scp469.rustle");
+    public static final RegistryObject<SoundEvent> SCP469_QUILL = sound("scp469.quill");
+    public static final RegistryObject<SoundEvent> SCP469_UNFOLD = sound("scp469.unfold");
+    public static final RegistryObject<SoundEvent> SCP469_STRIKE = sound("scp469.strike");
+    public static final RegistryObject<SoundEvent> SCP469_THUD = sound("scp469.thud");
+    public static final RegistryObject<SoundEvent> SCP469_PIERCE = sound("scp469.pierce");
+    public static final RegistryObject<SoundEvent> SCP469_SCREAM = sound("scp469.scream");
+    public static final RegistryObject<SoundEvent> SCP469_WRAP = sound("scp469.wrap");
+    public static final RegistryObject<SoundEvent> SCP469_JOINED = sound("scp469.joined");
+    public static final RegistryObject<SoundEvent> SCP469_SURGE = sound("scp469.surge");
+    public static final RegistryObject<SoundEvent> SCP469_FLAP = sound("scp469.flap");
+    public static final RegistryObject<SoundEvent> SCP469_CRASH = sound("scp469.crash");
+    public static final RegistryObject<SoundEvent> SCP469_TEAR = sound("scp469.tear");
+    public static final RegistryObject<SoundEvent> SCP469_MUFFLED_BELL = sound("scp469.muffled_bell");
+
+    /** /gamerule scp469Wake false  ->  SCP-469 hiçbir şey duymaz, koro çalmaz. */
+    public static final GameRules.Key<GameRules.BooleanValue> RULE_SCP469_WAKE =
+            GameRules.register("scp469Wake", GameRules.Category.MOBS, GameRules.BooleanValue.create(true));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.scpkorku"))
             .icon(() -> new ItemStack(FILLED_SAMPLE_CONTAINER.get()))
@@ -298,6 +350,8 @@ public final class ModRegistry {
                 out.accept(BONE_PILE_ITEM.get());
                 out.accept(CALCIUM_PLASTER_ITEM.get());
                 out.accept(DIVING_SUIT.get());
+                out.accept(ANECHOIC_PANEL_ITEM.get());
+                out.accept(ANGEL_FEATHER_ITEM.get());
             })
             .build());
 

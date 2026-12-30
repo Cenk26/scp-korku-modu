@@ -7,6 +7,7 @@ import zlib
 
 import scp1861_interior
 import scp1861_textures
+import scp469_assets
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources")
 ASSETS = os.path.join(ROOT, "assets", "scpkorku")
@@ -581,9 +582,10 @@ def main():
                {"exhaustion": 0.1, "message_id": "scpkorku.predatory_darkness", "scaling": "never"})
     for tag in ("bypasses_armor", "no_knockback"):
         write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", tag + ".json"),
-                   {"replace": False, "values": ["scpkorku:red_ice", "scpkorku:scp1861_drown", "scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
+                   {"replace": False, "values": ["scpkorku:red_ice", "scpkorku:scp1861_drown", "scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried",
+                                                "scpkorku:scp469"]})
     write_json(os.path.join(DATA, "minecraft", "tags", "damage_type", "bypasses_invulnerability.json"),
-               {"replace": False, "values": ["scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried"]})
+               {"replace": False, "values": ["scpkorku:scp1861_dissolve", "scpkorku:scp1861_lost", "scpkorku:scp1861_dried", "scpkorku:scp469"]})
 
     # tarifler
     r = os.path.join(d, "recipes")
@@ -614,6 +616,7 @@ def main():
     scp575(d)
     casefile(tex, d)
     scp1861(tex)
+    scp469_assets.generate(ASSETS, DATA, write_png, write_json)
     print("ok")
 
 
@@ -660,7 +663,7 @@ def casefile(tex, d):
         write_json(os.path.join(d, "advancements", "case", name + ".json"), dict(extra, **out))
     advancement("root", "scpkorku:case_board", "task", display={
         "background": "minecraft:textures/block/deepslate_tiles.png", "show_toast": False, "announce_to_chat": False})
-    for scp, icon in (("scp575", "scpkorku:calcium_plaster"),):
+    for scp, icon in (("scp575", "scpkorku:calcium_plaster"), ("scp469", "scpkorku:anechoic_panel")):
         advancement(scp, icon, "goal", parent="scpkorku:case/root", display={"hidden": True, "announce_to_chat": True})
 
     # tesis: vaka odasındaki fıçıda tesis defteri (metni dil dosyalarında) ve biraz malzeme

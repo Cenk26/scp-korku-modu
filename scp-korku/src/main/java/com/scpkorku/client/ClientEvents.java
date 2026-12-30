@@ -54,6 +54,8 @@ public final class ClientEvents {
             event.registerEntityRenderer(ModRegistry.SUBMARINE.get(), SubmarineRenderer::new);
             event.registerEntityRenderer(ModRegistry.BODY.get(), BodyRenderer::new);
             event.registerEntityRenderer(ModRegistry.REMAINS.get(), RemainsRenderer::new);
+            event.registerEntityRenderer(ModRegistry.ANGEL.get(), AngelRenderer::new);
+            event.registerEntityRenderer(ModRegistry.WHITE_FEATHER_ENTITY.get(), AngelFeatherRenderer::new);
             event.registerBlockEntityRenderer(ModRegistry.DARKENED_LIGHT_ENTITY.get(), DarkenedLightRenderer::new);
         }
 
@@ -66,6 +68,7 @@ public final class ClientEvents {
         @SubscribeEvent
         public static void registerParticles(RegisterParticleProvidersEvent event) {
             event.registerSpriteSet(ModRegistry.BLOOD_SPLASH.get(), BloodSplashParticle.Provider::new);
+            event.registerSpriteSet(ModRegistry.WHITE_FEATHER.get(), WhiteFeatherParticle.Provider::new);
         }
 
         /** Kanlı yağmur üst dünyanın yağmurunu, ışığını ve sisini değiştirir. */
@@ -80,6 +83,7 @@ public final class ClientEvents {
         public static void registerOverlays(RegisterGuiOverlaysEvent event) {
             event.registerAbove(VanillaGuiOverlay.VIGNETTE.id(), "diving_helmet", SubmarineInside::renderHelmet);
             event.registerAboveAll("submarine_fade", SubmarineInside::renderFade);
+            event.registerAboveAll("angel_wings", CaughtView::render);
         }
     }
 

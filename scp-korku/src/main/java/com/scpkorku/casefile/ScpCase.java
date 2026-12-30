@@ -25,6 +25,8 @@ public record ScpCase(String id, String deathId, List<Clue> clues) {
     public static final List<ScpCase> ALL = List.of(
             new ScpCase("scp575", "scpkorku.predatory_darkness", List.of(
                     new Clue("bones", "effect"), new Clue("light", "description"), new Clue("calcium", "containment"))),
+            new ScpCase("scp469", "scpkorku.scp469", List.of(
+                    new Clue("feather", "effect"), new Clue("bell", "description"), new Clue("room", "containment"))),
             new ScpCase("scp009", "scpkorku.red_ice", List.of()),
             new ScpCase("scp1861", "scpkorku.scp1861", List.of()));
 

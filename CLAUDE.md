@@ -10,6 +10,7 @@ Kullanıcıyla **Türkçe** konuş.
 - Önlem ve eşyalar **çok abartılmasın**. SCP-009'da tek gerçek önlem Soğutucu; kavanoz yetmez.
 - Korku atmosferi önemli: mesajlar, sesler, parçacıklar, ölüm sahnesi (ör. donmuş heykel).
 - Kullanıcı test oyununda (runClient) dener, sonra küçük düzeltmeler ister.
+- **Dünyadaki her şey Minecraft tarzında olmalı (kullanıcı, 2026-12-30: "minecraftsaldan çıkmasını sevmiyorum"):** varlıklar vanilla gibi düz küplerden, dokular 16 piksel/blok yoğunluğunda ve az renkli; pürüzsüz model, yumuşak ışıltı ve gerçekçi doku yok. İstisna, bilerek gerçekçi olan ölüm ekranı dosyasıdır.
 
 ## Proje
 - Kod `scp-korku/` klasöründe. Sürümler: **Forge 1.20.1 (47.4.0)**, official mappings, Java 17.
@@ -171,6 +172,27 @@ Kullanıcıyla **Türkçe** konuş.
 - **Üretilen dosyalar:** Dokular `tools/scp1861_textures.py`, denizaltının içi ve boyut JSON'ları `tools/scp1861_interior.py` (ikisini de `generate_assets.py` çağırır), sesler `tools/GenerateScp1861Sounds.java`.
 - **Ölüm ekranı dosyası:** Boğulunca açılır. Sonraki bölümlerdeki ölümler için de hasar türünün `message_id`'si `scpkorku.scp1861` (ya da `scpkorku.scp1861.<tür>`) olmalı.
 
+## SCP-469 (Çok Kanatlı Melek)
+- **Kullanıcının kararları:** Koro özgündür (hazır ilahi ya da var olan bir eser yok). Oyuncu ses çıkardıkça kutsal bir müzik gelir, yükseldikçe yükselir ve **ilk tüy saplandığı anda kesilir**. Çok nadirdir. Muhafazayı oyuncular kendileri yapar (tesiste hazır hücre yok), bloğu yün değil şık bir bloktur. Olabildiğince ürkütücü. Melek **insansıdır ve küplerdendir** (önce kanat yumağı, sonra pürüzsüz gerçekçi model reddedildi); top gibi hali yoktur; tüyleri koro yükseldikçe **derisinden çıkarken görülür**. Koro çalarken Minecraft müziği duyulmaz. Büyük krater ve köy yerine **uzun ağaçlı ormanda, karanlığın ortasında küçük, çanlı bir kulübede** oturur.
+- **Asıl fikir:** Müzik ne kadar güzelse tehlike o kadar büyüktür; ekranda gösterge yok. Müzik meleği beslemez, onu yalnız dünyadaki sesler besler. Kural hiçbir yerde açıkça yazmaz; oyuncu şarkıyı kendisinin başlattığını anlar.
+- **Varlık (`scp469.AngelEntity`):** Dizlerini karnına çekip oturan, kanatları omurgasından çıkan sıska bir insansı; öldürülemez. `alert` duyduğu ses, `swell` koronun yüksekliği (en hızlı 6 saniyede dolar, 12 saniyede söner). 3 saniye ses çıkmazsa yatışmaya başlar. Yürüyerek yaklaşık 30 saniyede dolar.
+  - Koro 2 saniye dolu kaldıktan sonraki **ilk ses** bir tüy çeker (`FeatherEntity`). O anda donup susan kurtulur. Tüy yapraklardan geçer, duvara saplanıp kalır. Yüzeyine değen, sessiz de olsa yakalanır.
+  - Tüy, arada direk ya da saçak varsa açık bir çıkış noktası ve hedef arar (`strike`, `muzzle`).
+  - Yakalanan içeri çekilir, meleğin yüzüyle göz göze gelir (`Scp469.GAZE`), sonra kanatlar önünde kapanır; 5 saniyede yutulur (`Scene` SEIZE), eşyaları dokunma uzaklığının dışına halka biçiminde dökülür. Yutulan her insan (oyuncu, köylü, akıncı) koroya kalıcı bir ses ekler (`voices`), melek büyür. Hayvanlar yalnız besler. Yakalanmışken oyundan çıkan da yutulur.
+  - Hareketli sahneler (`Scene`) baştan hesaplıdır: sunucu ile istemci aynı işlevi kullanır, konum paketi beklenmez, titreme olmaz.
+- **Bedeni (`client.AngelBody`, Minecraft'a bağlı değil):** Vanilla düzeninde dokulu küpler; 1 birim (meleğin boyutu) 28 model pikseli. Duruşlar kemik yönleriyle tanımlı (`FETAL` ... `EMBRACE`), `swell` ile karışır: ağlayan, doğrulan, diz çöken. Tüyler (`plumage`) kan noktasıyla başlar, ucu önde kayarak çıkar: önce sırt, sonra kollar, en son yüz. Alçak tavanda çömelir (`crouch`; sunucu kurbanı aynı yüksekliğe kaldırır), kanatlar duvara sığacak kadar açılır. Gözleri yalnız koro doluyken açılır. Küp yerleri değişirse `tools/scp469_assets.py` içindeki `atlas()` da değişmeli.
+- **Karanlık (`client.AngelGloom`, `BloodRainSky` çağırır):** Meleğin çevresinde gündüz bile gök ve ışık kararır, melek uçup gidince açılır.
+- **Duyma (`Hearing`, tablo orada):** Adım, koşma, zıplama, kapı, sandık, blok koyma ve kırma, hasar, patlama, boru, **sohbete yazmak**. Eğilerek yürümek sessizdir. Yün, halı ve Yankısız Panel adımı yutar. Başka canlıların yalnız gürültülüleri sayılır; bir tilkinin tavşan avlaması gibi oyuncunun karışmadığı ölümler sayılmaz.
+- **Çan:** 192 blok içindeki çan sesi onu ayağa kaldırır (5 saniye), beş kanat çırpışıyla uçar, tüy döker, çanın üstüne düşüp onu ezer. Düşünce %20 küçülür ve 45 saniye sağırdır (tavanı kapatma süresi). Yüklü olmayan yerdeki melek de duyar (`Angels`, `SavedData`).
+- **Ses katmanları (`client.AngelChoir`):** Dokuz döngü (tek ses, yanındakiler, kadınlar, erkekler, bütün koro, dört "yutulan" sesi) aynı örnekte başlatılır ve birbirine kilitli döner. Sessizken dünya boğuklaşır (`client.Muffle`), arada uzaktan bir ağlama gelir. 80 blok içinde oyunun müziği susar (`Muffle.music`). Tüyler çıkarken yakından deriyi delme sesi gelir (`scp469.quill`). Sesleri `tools/GenerateScp469Sounds.java` üretir; seçilmeyen müzikler `muzik-secenekleri/scp469/` klasöründe (koro ve org, koro ve uzak çanlar).
+- **Yankısız Panel (`anechoic_panel`):** 8 kum + 1 kömür → 8 panel. Her yüzü panel olan kapalı oda (en çok 2000 blok, `QuietRoom`) dışarının sesini geçirmez. Melek içeride 10 saniye ses duymazsa muhafaza altındadır, kıvrılıp uyur ve yavaşça küçülür. Oda ona dar gelirse ekranda bir ipucu çıkar.
+  - **Firar:** Odada koro dolarsa ya da 15 blok yakınında çan çalarsa tavanı yırtıp uçar (çan yoksa 120-250 blok öteye). Oda 60 saniye açık kalırsa da firar sayılır. Düşerken panelleri ezmez, kaçarken yırtar.
+- **Doğal yeri (`scpkorku:fallen_angel`, `AngelHutStructure`, `AngelHutPiece`):** Yalnız uzun ağaçlı iki taygada (`old_growth_pine_taiga`, `old_growth_spruce_taiga`): kapısı sökülmüş küçük bir kulübe, saçağında bezlere sarılı çan, unutulmuş bir patika, yerde beyaz tüyler. İçeride melek oturur. Yanında bir Vakıf gözlem kampı (fıçıda panel ve erzak). Kulübenin sahibi çancıdır. **Tabela yok (kullanıcı kaldırttı, 2026-12-30).** Sıklığı `structure_set/fallen_angels.json`; en yakını genelde 2000-5000 blok uzakta.
+- **Vaka panosu:** Kanıtlar yerdeki tüy (`feather`), susturulmuş çan (`bell`), kamptaki saha notu (`room`). Başarım "Çıt Yok".
+- **Ölüm:** `scpkorku.scp469`. Fotoğrafı çizimdir (`tools/RenderScp469Photo.java`).
+- **Dokular ve JSON:** `tools/scp469_assets.py` (`generate_assets.py` çağırır). Atlas `textures/entity/angel.png`.
+- **Komutlar:** `/locate structure scpkorku:fallen_angel`, `/scp469 summon [boyut]`, `wake`, `sleep`, `bell`, `grow <boyut>`, `voices <sayı>`, `where`, `status`. Kapatmak için `/gamerule scp469Wake false`.
+
 ## Öğrenilen tuzaklar
 - Forge `setupOverlayRenderState` HUD çizmeden önce shader rengini beyaza sıfırlar. HUD öğesini boyamak için Pre olayını iptal et, hazırlığı kendin yap, rengi ondan sonra ayarla ve çizimi çağır (bkz. `ClientEvents`).
 - Efekt tick'i (`applyEffectTick`) içinden başka efekt ekleme; aktif efekt listesi o sırada dolaşılıyor. Yavaşlatmayı attribute modifier ile yap.
@@ -180,3 +202,10 @@ Kullanıcıyla **Türkçe** konuş.
 - `GuiGraphics.fill` saydamlığı (blend) kapatıp bırakır. Ardından yarı saydam doku çizilecekse blend'i yeniden aç, yoksa doku beneklenir (bkz. `SubmarineInside.renderWater`).
 - Forge olay dinleyicileri paket + **kısa** sınıf adı + metot adı + olay ile ayırt edilir. Aynı pakette iki ayrı `X.Events` iç sınıfında aynı adlı metot olursa ikincisi sessizce birincisini çalıştırır. İç olay sınıflarına farklı ad ver (bkz. `SubmarineInside.InsideEvents`).
 - Dünya üretirken (`WorldGenRegion`) `startsForStructure`'a yalnızca üretilen chunk'ı (`region.getCenter()`) sor. Komşu chunk'ın gösterdiği yapı 9 chunk ötede başlıyor olabilir, oyun "chunk out of bound" diye çöker.
+- Vanilla, tek oyuncu taşıyan varlığı oyuncunun atı sanır: oyuncu çıkınca onunla birlikte kaydeder ve dünyadan siler. Oyuncuyu taşıyan ama at olmayan varlıkta `hasExactlyOnePlayerPassenger` false dönmeli (bkz. `AngelEntity`).
+- Birbirine kilitli çalacak ses katmanları ayrı anlarda yüklenir. Hepsi başlayınca ses iş parçacığında `alSourcePlayv` ile birlikte baştan başlat (`AngelChoir.together`). Sesi sıfır başlayan ses için `canStartSilent` true olmalı.
+- Yapı parçasında tek bir şeyi komşu bloğa koyarken onu kendi chunk'ına göre ayrıca denetle. Asıl blok başka chunk'taysa erken `return` ya da `continue`, tabela gibi ekleri sessizce atlar.
+- Yapı ağaç temizliyorsa, sonradan üretilen komşu chunk'ın ağaçları temizlenmiş yere taşar (büyük meşe 8 bloğa kadar dal uzatır). Kendi chunk'ının 10 blok çevresini de temizle (bkz. `AngelHutPiece.prune`).
+- Yapı türünün `findGenerationPoint`'i önce biyoma bakmalı, araziyi sonra ölçmeli. Tersi yapılırsa `/locate` binlerce chunk'ın yüksekliğini hesaplar ve sunucu donar (bkz. `AngelHutStructure`).
+- Oyunun müziğini susturmak için her tick `MusicManager.stopPlaying()` çağırma: müzik yeniden başlar ve arada duyulur (bkz. `Muffle.music`).
+- Ses ölçmek için: `ALSOFT_DRIVERS=wave` ve `ALSOFT_CONF` ile oyunun sesi .wav dosyasına yazılır; hoparlöre gerek kalmaz.

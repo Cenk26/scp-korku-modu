@@ -31,7 +31,8 @@ public record ScpDossier(String id, @Nullable String number, String deathKey, in
     public static final List<ScpDossier> ALL = List.of(
             new ScpDossier("scp009", "SCP-009", "death.attack.scpkorku.red_ice", 3),
             new ScpDossier("scp575", "SCP-575", "death.attack.scpkorku.predatory_darkness", 1),
-            new ScpDossier("scp1861", "SCP-1861", "death.attack.scpkorku.scp1861", 1));
+            new ScpDossier("scp1861", "SCP-1861", "death.attack.scpkorku.scp1861", 1),
+            new ScpDossier("scp469", "SCP-469", "death.attack.scpkorku.scp469", 1));
 
     /**
      * Masaya gelecek dosyalar; ilki açık olarak gelir. SCP öldürdüyse onun dosyası, yoksa "Doğal nedenler".

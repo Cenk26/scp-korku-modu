@@ -11,6 +11,7 @@
 | `photo_scp575.png` | Karanlık ahşap koridor, SS-out (kendi çektiği fotoğraf) | CC BY-SA 3.0 | Mod katkıcısı, https://github.com/SS-out |
 | `photo_scp1861.png` | "Wintershimer2018.jpg" (SCP-1861 sayfasındaki denizaltı) | CC BY 2.0 | https://scp-wiki.wikidot.com/scp-1861 |
 | (yukarıdakinin aslı) | Flickr fotoğrafı, Hector Sanchez | CC BY 2.0 | https://www.flickr.com/photos/troubleshots/219749619/ |
+| `photo_scp469.png` | Orman toprağında beyaz tüy; fotoğraf değil, `tools/RenderScp469Photo.java` ile baştan çizildi | CC BY-SA 3.0 | Bu mod |
 | `photo_natural_fall.png` | "February 2026 Cloud Inversion at Grand Canyon - 1539", Grand Canyon NPS | Public domain | https://commons.wikimedia.org/wiki/File:February_2026_Cloud_Inversion_at_Grand_Canyon_-_1539_(55097558475).jpg |
 | `photo_natural_fire.png` | "The Big Bench, Detroit area reseeded 1916-17, Santiam Forest", Douglas C. Ingram / NARA 299196 | Public domain | https://commons.wikimedia.org/wiki/File:The_Big_%22Bench%22,_Detroit_area_reseeded_1916-17,_Santiam_Forest,_or_1920._-_NARA_-_299196.jpg |
 | `photo_natural_water.png` | "A view of the wetland area on a foggy morning", NPS | Public domain | https://commons.wikimedia.org/wiki/File:A_view_of_the_wetland_area_on_a_foggy_morning._(a5df9acb-1dd8-b71c-078e-0e2cb994eafb).JPG |
@@ -26,6 +27,7 @@
 SCP-009 metni: "SCP-009", Chameleon X, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-009
 SCP-575 metni: "SCP-575", Dr Gears, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-575
 SCP-1861 metni: "SCP-1861 - The Crew of the HMS Wintersheimer", PeppersGhost, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-1861
+SCP-469 metni: "SCP-469", ProfSnider, SCP Wiki, CC BY-SA 3.0, https://scpwiki.com/scp-469
 
 Dosya kapağındaki SCP amblemi: Aelanna, CC BY-SA 3.0, https://en.wikipedia.org/wiki/File:SCP_Foundation_(emblem).svg (tasarıma bakılarak yeniden çizildi, aşınmış baskı görünümü verildi).
 
@@ -33,7 +35,7 @@ Daktilo yazı tipi: Courier Prime, The Courier Prime Project Authors, SIL Open F
 
 # Ses kaynakları
 
-`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java` üretir). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
+`assets/scpkorku/sounds/scp575/` altındaki sesler (`dossier/` altındakileri `tools/GenerateSounds.java`, `scp1861/` altındakileri `tools/GenerateScp1861Sounds.java`, `scp469/` altındakileri `tools/GenerateScp469Sounds.java` üretir). Hepsi Ogg Vorbis olarak yeniden kodlandı (`awaken.ogg` stereo, diğerleri mono); kırpıldı, sesi dengelendi ve sonları söndürüldü.
 
 | Dosya | Eser ve sahibi | Lisans | Kaynak |
 |---|---|---|---|

@@ -1,0 +1,7 @@
+{
+  "type": "scpkorku:fallen_angel",
+  "biomes": "#scpkorku:has_structure/fallen_angel",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -278,5 +278,152 @@
     "sounds": [
       { "name": "scpkorku:scp1861/music", "stream": true }
     ]
+  },
+  "scp469.choir_solo": {
+    "sounds": [
+      "scpkorku:scp469/choir_solo"
+    ]
+  },
+  "scp469.choir_near": {
+    "sounds": [
+      "scpkorku:scp469/choir_near"
+    ]
+  },
+  "scp469.choir_women": {
+    "sounds": [
+      "scpkorku:scp469/choir_women"
+    ]
+  },
+  "scp469.choir_men": {
+    "sounds": [
+      "scpkorku:scp469/choir_men"
+    ]
+  },
+  "scp469.choir_full": {
+    "sounds": [
+      "scpkorku:scp469/choir_full"
+    ]
+  },
+  "scp469.choir_lost1": {
+    "sounds": [
+      "scpkorku:scp469/choir_lost1"
+    ]
+  },
+  "scp469.choir_lost2": {
+    "sounds": [
+      "scpkorku:scp469/choir_lost2"
+    ]
+  },
+  "scp469.choir_lost3": {
+    "sounds": [
+      "scpkorku:scp469/choir_lost3"
+    ]
+  },
+  "scp469.choir_lost4": {
+    "sounds": [
+      "scpkorku:scp469/choir_lost4"
+    ]
+  },
+  "scp469.weep": {
+    "subtitle": "subtitles.scpkorku.scp469.weep",
+    "sounds": [
+      { "name": "scpkorku:scp469/weep1", "attenuation_distance": 52 },
+      { "name": "scpkorku:scp469/weep2", "attenuation_distance": 52 },
+      { "name": "scpkorku:scp469/weep3", "attenuation_distance": 52 },
+      { "name": "scpkorku:scp469/weep4", "attenuation_distance": 52 }
+    ]
+  },
+  "scp469.rustle": {
+    "subtitle": "subtitles.scpkorku.scp469.rustle",
+    "sounds": [
+      { "name": "scpkorku:scp469/rustle1", "attenuation_distance": 28 },
+      { "name": "scpkorku:scp469/rustle2", "attenuation_distance": 28 },
+      { "name": "scpkorku:scp469/rustle3", "attenuation_distance": 28 }
+    ]
+  },
+  "scp469.quill": {
+    "subtitle": "subtitles.scpkorku.scp469.quill",
+    "sounds": [
+      { "name": "scpkorku:scp469/quill1", "attenuation_distance": 14 },
+      { "name": "scpkorku:scp469/quill2", "attenuation_distance": 14 },
+      { "name": "scpkorku:scp469/quill3", "attenuation_distance": 14 }
+    ]
+  },
+  "scp469.unfold": {
+    "subtitle": "subtitles.scpkorku.scp469.unfold",
+    "sounds": [
+      "scpkorku:scp469/unfold"
+    ]
+  },
+  "scp469.strike": {
+    "subtitle": "subtitles.scpkorku.scp469.strike",
+    "sounds": [
+      "scpkorku:scp469/strike"
+    ]
+  },
+  "scp469.thud": {
+    "subtitle": "subtitles.scpkorku.scp469.thud",
+    "sounds": [
+      { "name": "minecraft:item.trident.hit_ground", "type": "event", "volume": 0.7 }
+    ]
+  },
+  "scp469.pierce": {
+    "subtitle": "subtitles.scpkorku.scp469.pierce",
+    "sounds": [
+      "scpkorku:scp469/pierce1",
+      "scpkorku:scp469/pierce2"
+    ]
+  },
+  "scp469.scream": {
+    "subtitle": "subtitles.scpkorku.scp469.scream",
+    "sounds": [
+      "scpkorku:scp469/scream1",
+      "scpkorku:scp469/scream2"
+    ]
+  },
+  "scp469.wrap": {
+    "subtitle": "subtitles.scpkorku.scp469.wrap",
+    "sounds": [
+      "scpkorku:scp469/wrap"
+    ]
+  },
+  "scp469.joined": {
+    "subtitle": "subtitles.scpkorku.scp469.joined",
+    "sounds": [
+      "scpkorku:scp469/joined"
+    ]
+  },
+  "scp469.surge": {
+    "subtitle": "subtitles.scpkorku.scp469.surge",
+    "sounds": [
+      "scpkorku:scp469/surge"
+    ]
+  },
+  "scp469.flap": {
+    "subtitle": "subtitles.scpkorku.scp469.flap",
+    "sounds": [
+      "scpkorku:scp469/flap1",
+      "scpkorku:scp469/flap2"
+    ]
+  },
+  "scp469.crash": {
+    "subtitle": "subtitles.scpkorku.scp469.crash",
+    "sounds": [
+      "scpkorku:scp469/crash"
+    ]
+  },
+  "scp469.tear": {
+    "subtitle": "subtitles.scpkorku.scp469.tear",
+    "sounds": [
+      "scpkorku:scp469/tear1",
+      "scpkorku:scp469/tear2"
+    ]
+  },
+  "scp469.muffled_bell": {
+    "subtitle": "subtitles.scpkorku.scp469.muffled_bell",
+    "sounds": [
+      "scpkorku:scp469/muffled_bell1",
+      "scpkorku:scp469/muffled_bell2"
+    ]
   }
 }
